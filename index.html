@@ -335,9 +335,9 @@
       .hearts svg{ width:20px; height:20px; }
       .q-count{ text-align:center; color:var(--muted); font-size:12px; margin:8px 0 4px; font-weight:700; }
       .ayat-card{ background:#fff; border-radius:24px; box-shadow:var(--soft); padding:16px 18px; text-align:center; margin-top:12px; }
-      .ayat-ar{ font-size:32px; line-height:1.95; color:var(--ink); margin:4px 0 2px; }
+      .ayat-ar{ font-size:32px; line-height:2.1; color:var(--ink); margin:4px 0 2px; }
       .ayat-ar .w{ border-radius:8px; padding:0 3px; transition:background .25s; }
-      .ayat-ar .w.hl{ background:var(--yellow); }
+      .ayat-ar .w.hl{ background:#FFE3B8; box-shadow:inset 0 0 0 1.5px rgba(234,88,12,.30); }
       .ayat-ar .w.hidden-word{ background:var(--lav); color:transparent; }
       .ayat-id{ font-size:16px; margin:8px 4px 0; }
       .ayat-lat{ font-size:14px; color:var(--muted); font-style:italic; margin:2px 0 0; }
@@ -2589,12 +2589,63 @@
 
       /* --- Dengar Ayat: pilihan qari & pengulangan --- */
       .qari-opt.on{ box-shadow:0 0 0 3px var(--purple), var(--glass-shadow); }
-      .qari-select{ width:100%; min-height:56px; border:none; border-radius:20px; background-color:#FFF7EA;
-        box-shadow:var(--soft); padding:12px 44px 12px 14px; font:inherit; font-size:15px; font-weight:600;
-        color:var(--ink); appearance:none; -webkit-appearance:none; cursor:pointer;
-        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23EA580C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-        background-repeat:no-repeat; background-position:right 16px center; }
-      .qari-select:focus-visible{ outline:3px solid var(--purple); outline-offset:2px; }
+      /* --- Dropdown Pilih Qari: tombol ringkas + panel
+         berkategori Anak dan Dewasa, baris pilihan besar dan
+         jelas untuk anak, tema oranye aplikasi --- */
+      .qdd{ position:relative; }
+      .qdd-btn{ width:100%; min-height:64px; display:flex; align-items:center; gap:12px; text-align:left;
+        background:#FFF7EA; border:2px solid transparent; border-radius:20px; box-shadow:var(--soft);
+        padding:10px 14px; font:inherit; color:var(--ink); cursor:pointer; }
+      .qdd.open .qdd-btn{ background:#fff; border-color:var(--purple); }
+      .qdd-btn:focus-visible{ outline:3px solid var(--purple); outline-offset:2px; }
+      .qdd-chip{ width:42px; height:42px; flex:none; border-radius:14px; display:grid; place-items:center; }
+      .qdd-chip svg{ width:21px; height:21px; }
+      .qdd-chip-a{ background:var(--glass-accent); color:#fff; }
+      .qdd-chip-b{ background:#E9F7E0; color:#3E7C1F; }
+      .qdd-chip-c{ background:var(--yellow-soft); color:#9A6B00; }
+      .qdd-txt{ flex:1; min-width:0; }
+      .qdd-txt b{ display:block; font-size:15px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .qdd-txt span{ display:block; font-size:12.5px; font-weight:600; color:var(--muted); line-height:1.35; margin-top:1px; }
+      .qdd-chev{ width:20px; height:20px; flex:none; color:var(--purple-dark); transition:transform .25s ease; }
+      .qdd.open .qdd-chev{ transform:rotate(180deg); }
+      .qdd-panel{ position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:50;
+        background:#fff; border-radius:22px; padding:8px 8px 10px;
+        box-shadow:0 20px 44px rgba(194,65,12,.18), 0 0 0 1px rgba(249,115,22,.14); }
+      .qdd.open .qdd-panel{ animation:qddIn .18s ease; }
+      @keyframes qddIn{ from{ opacity:0; transform:translateY(-6px) scale(.98); } to{ opacity:1; transform:none; } }
+      .qdd-cat{ display:flex; align-items:center; gap:10px; padding:10px 10px 6px; }
+      .qdd-cat span{ font-size:12px; font-weight:800; color:var(--purple-dark); background:var(--lav);
+        border-radius:999px; padding:4px 12px; }
+      .qdd-cat::after{ content:""; flex:1; height:2px; border-radius:99px; background:var(--lav); }
+      .qdd-opt{ width:100%; display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer;
+        background:transparent; border:2px solid transparent; border-radius:16px; padding:10px;
+        font:inherit; color:var(--ink); }
+      .qdd-opt:hover{ background:var(--lav-soft); }
+      .qdd-opt.on{ background:#FFF7EA; border-color:var(--purple); }
+      .qdd-opt .qdd-txt b{ white-space:normal; }
+      .qdd-badge{ flex:none; font-size:11px; font-weight:800; color:#fff; background:var(--glass-accent);
+        border:var(--glass-accent-border); border-radius:999px; padding:3px 10px; }
+      .qdd-check{ width:26px; height:26px; flex:none; border-radius:50%; background:var(--glass-accent);
+        color:#fff; display:grid; place-items:center; visibility:hidden; }
+      .qdd-check svg{ width:14px; height:14px; }
+      .qdd-opt.on .qdd-check{ visibility:visible; }
+      @media (prefers-reduced-motion: reduce){
+        .qdd.open .qdd-panel{ animation:none; }
+        .qdd-chev{ transition:none; }
+      }
+
+      /* --- Spektrum audio qari: batang bergerak selama suara
+         diputar, diam membeku rendah saat jeda atau berhenti --- */
+      .wave.spectrum{ margin-top:10px; }
+      #qariWave.spectrum, #playWave.spectrum{ height:40px; }
+      .wave.spectrum i{ animation:none; transition:height .16s ease; }
+
+      /* --- Ayat Arab: sorotan kata yang halus, teks lega
+         supaya harakat leluasa dan tampil sejajar rapi --- */
+      .hl-w{ background:#FFE3B8; border-radius:9px; padding:0 4px;
+        box-shadow:inset 0 0 0 1.5px rgba(234,88,12,.30);
+        -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+      #dengarAr{ padding:4px 2px; }
 
       /* --- Saran 1–5: qari anak default, Ikuti Aku, streak &
          stiker, dashboard ringkas, offline Juz 30 --- */
@@ -2794,7 +2845,7 @@
       .endmark{
         display:inline-flex; align-items:center; justify-content:center;
         width:1.5em; height:1.5em; padding:0; margin-inline-start:.22em;
-        font-size:.58em; line-height:1; vertical-align:-.3em;
+        font-size:.58em; line-height:1; vertical-align:-.22em;
         color:#C2410C; border-radius:50%;
         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23FFF7EA' stroke='%23EA580C' stroke-width='2'%3E%3Crect x='11' y='11' width='18' height='18' rx='4'/%3E%3Crect x='11' y='11' width='18' height='18' rx='4' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E");
         background-repeat:no-repeat; background-position:center; background-size:contain; }
@@ -3222,6 +3273,7 @@
 <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></symbol>
 <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-moon-star" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/><path d="M20 3v4"/><path d="M22 5h-4"/></symbol>
 <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-rotate-cw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
@@ -4094,7 +4146,7 @@
                     </div>
                     <p class="q-count" id="dengarAyatLabel" style="margin:10px 0 0">Ayat 2 dari 4 · Surah Al-Ikhlas</p>
                     <div class="ayat-card" style="padding:16px">
-                      <div class="ar" id="dengarAr" lang="ar" style="font-size:24px;line-height:1.9">ٱللَّهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱلصَّمَدُ</span><span class="endmark">٢</span></div>
+                      <div class="ar" id="dengarAr" lang="ar" style="font-size:26px;line-height:2.2">ٱللَّهُ <span class="hl-w">ٱلصَّمَدُ</span><span class="endmark">٢</span></div>
                       <p class="ayat-id" id="dengarId" style="font-size:14px;color:var(--muted);margin-top:4px">&ldquo;Allah tempat meminta segala sesuatu.&rdquo; · Ayat 2</p>
                     </div>
                     <div class="wave" id="playWave"></div>
@@ -4108,15 +4160,33 @@
                     </div>
                     <div class="set-row">
                       <span class="lbl">Pilih Qari</span>
-                      <select class="qari-select" id="qariSelect" aria-label="Pilih Qari">
-                        <optgroup label="Anak">
-                          <option value="thoha" selected>Muhammad Thoha Al Junayd · Qari anak · Default · murattal Juz 30, satu surah penuh</option>
-                        </optgroup>
-                        <optgroup label="Dewasa">
-                          <option value="husary">Al-Husary Muallim · Guru anak-anak · pelan, ayat per ayat</option>
-                          <option value="alafasy">Mishary Rashid Alafasy · Murattal · merdu dan tenang, ayat per ayat</option>
-                        </optgroup>
-                      </select>
+                      <div class="qdd" id="qariDropdown">
+                        <button class="qdd-btn" type="button" id="qariDDbtn" aria-haspopup="listbox" aria-expanded="false">
+                          <span class="qdd-chip qdd-chip-a" id="qariChip"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariChipUse" href="#i-user"/></svg></span>
+                          <span class="qdd-txt"><b id="qariDDname">Muhammad Thoha Al Junayd</b><span id="qariDDdesc">Qari anak · murattal Juz 30, satu surah penuh</span></span>
+                          <svg class="fa-ic qdd-chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
+                        </button>
+                        <div class="qdd-panel" id="qariPanel" role="listbox" aria-label="Pilih Qari" hidden>
+                          <div class="qdd-cat"><span>Anak</span></div>
+                          <button class="qdd-opt on" type="button" role="option" aria-selected="true" data-qvalue="thoha">
+                            <span class="qdd-chip qdd-chip-a"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
+                            <span class="qdd-txt"><b>Muhammad Thoha Al Junayd</b><span>Qari anak · murattal Juz 30, satu surah penuh</span></span>
+                            <span class="qdd-badge">Default</span>
+                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                          </button>
+                          <div class="qdd-cat"><span>Dewasa</span></div>
+                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="husary">
+                            <span class="qdd-chip qdd-chip-b"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></span>
+                            <span class="qdd-txt"><b>Al-Husary Muallim</b><span>Guru anak-anak · pelan, ayat per ayat</span></span>
+                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                          </button>
+                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="alafasy">
+                            <span class="qdd-chip qdd-chip-c"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg></span>
+                            <span class="qdd-txt"><b>Mishary Rashid Alafasy</b><span>Murattal · merdu dan tenang, ayat per ayat</span></span>
+                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
                     <div class="set-row">
                       <span class="lbl">Ulang ayat</span>
@@ -5424,6 +5494,39 @@
         });
       });
 
+      /* --- Spektrum audio qari: batang-batang pada gelombang
+         Dengar Ayat dan Hafalan bergerak naik turun selama
+         audio qari benar-benar diputar, dan kembali diam
+         rendah saat audio jeda, berhenti, atau selesai. --- */
+      function makeSpectrum(waveEl){
+        if(!waveEl){ return { sync:function(){} }; }
+        waveEl.classList.add("spectrum");
+        var bars = $$("i", waveEl);
+        var rafId = null, lastSwap = 0;
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function rest(){ bars.forEach(function(b){ b.style.height = "6px"; }); }
+        function tick(ts){
+          if(ts - lastSwap > 130){
+            lastSwap = ts;
+            bars.forEach(function(b){ b.style.height = (7 + Math.random() * 26).toFixed(1) + "px"; });
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+        rest();
+        return {
+          sync: function(playing){
+            if(playing && !reduced){
+              if(!rafId){ lastSwap = 0; rafId = requestAnimationFrame(tick); }
+            } else {
+              if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
+              rest();
+            }
+          }
+        };
+      }
+      var hafSpectrum = makeSpectrum($("#qariWave"));
+      var dengarSpectrum = makeSpectrum($("#playWave"));
+
       var phoneA = $("#phoneA"), scrollA = $("#scrollA");
       var toastA = makeToast($("#toastA"));
       var stateA = { ikhlasDone:false };
@@ -6382,6 +6485,11 @@
         husary:{ label:"Al-Husary Muallim", mode:"ayah" },
         alafasy:{ label:"Mishary Rashid Alafasy", mode:"ayah" }
       };
+      var QARI_UI = {
+        thoha:{ desc:"Qari anak \u00b7 murattal Juz 30, satu surah penuh", icon:"#i-user", chip:"qdd-chip-a" },
+        husary:{ desc:"Guru anak-anak \u00b7 pelan, ayat per ayat", icon:"#i-book-open", chip:"qdd-chip-b" },
+        alafasy:{ desc:"Murattal \u00b7 merdu dan tenang, ayat per ayat", icon:"#i-volume-2", chip:"qdd-chip-c" }
+      };
       var curQari = "thoha", curSpeed = 1;
       function qariUrl(qari, surah, ayat){
         if(qari === "thoha"){
@@ -6399,8 +6507,16 @@
       }
       function syncQariUI(){
         $$(".qari-opt").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-qari") === curQari); });
-        var qSel = $("#qariSelect");
-        if(qSel && qSel.value !== curQari){ qSel.value = curQari; }
+        var qName = $("#qariDDname"), qDesc = $("#qariDDdesc"), qChip = $("#qariChip"), qUse = $("#qariChipUse");
+        if(qName){ qName.textContent = QARI[curQari].label; }
+        if(qDesc){ qDesc.textContent = QARI_UI[curQari].desc; }
+        if(qChip){ qChip.className = "qdd-chip " + QARI_UI[curQari].chip; }
+        if(qUse){ qUse.setAttribute("href", QARI_UI[curQari].icon); }
+        $$(".qdd-opt").forEach(function(x){
+          var on = x.getAttribute("data-qvalue") === curQari;
+          x.classList.toggle("on", on);
+          x.setAttribute("aria-selected", on ? "true" : "false");
+        });
         $$("#hafQariSeg button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-hqari") === curQari); });
         var qn = $("#qariName");
         if(qn){ qn.textContent = QARI[curQari].label; }
@@ -6425,6 +6541,7 @@
         $("#qariBtnLbl").textContent = playingNow ? "Jeda" : "Dengar";
         $("#qariBtnIco").setAttribute("href", playingNow ? "#i-pause" : "#i-play");
         $("#qariWave").classList.toggle("playing", playingNow);
+        hafSpectrum.sync(playingNow);
       }
       function hafStop(){
         if(!hAudio.paused){ hAudio.pause(); }
@@ -6475,6 +6592,7 @@
           curQari = b.getAttribute("data-hqari");
           hafStop();
           stopDengarAudio();
+          dAudio.removeAttribute("data-src");
           syncQariUI();
         });
       });
@@ -6966,10 +7084,10 @@
       var dAudio = new Audio();
       dAudio.preload = "auto";
       var DENGAR_AYAT = [
-        { ar:'قُلْ هُوَ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱللَّهُ</span> أَحَدٌ<span class="endmark">١</span>', id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
-        { ar:'ٱللَّهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱلصَّمَدُ</span><span class="endmark">٢</span>', id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
-        { ar:'<span style="background:var(--yellow);border-radius:7px;padding:0 4px">لَمْ يَلِدْ</span> وَلَمْ يُولَدْ<span class="endmark">٣</span>', id:'\u201C(Allah) tidak beranak dan tidak pula diperanakkan.\u201D · Ayat 3' },
-        { ar:'وَلَمْ يَكُنْ لَهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">كُفُوًا</span> أَحَدٌ<span class="endmark">٤</span>', id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
+        { ar:'قُلْ هُوَ <span class="hl-w">ٱللَّهُ</span> أَحَدٌ<span class="endmark">١</span>', id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
+        { ar:'ٱللَّهُ <span class="hl-w">ٱلصَّمَدُ</span><span class="endmark">٢</span>', id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
+        { ar:'<span class="hl-w">لَمْ يَلِدْ</span> وَلَمْ يُولَدْ<span class="endmark">٣</span>', id:'\u201C(Allah) tidak beranak dan tidak pula diperanakkan.\u201D · Ayat 3' },
+        { ar:'وَلَمْ يَكُنْ لَهُ <span class="hl-w">كُفُوًا</span> أَحَدٌ<span class="endmark">٤</span>', id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
       ];
       var dengarIdx = 1;
       var repActive = false, repTarget = 1, repCount = 0;
@@ -6981,6 +7099,7 @@
         playBtn.setAttribute("aria-label", pl ? "Jeda" : "Putar");
         if(disc){ disc.classList.toggle("spin", pl); }
         playWave.classList.toggle("playing", pl);
+        dengarSpectrum.sync(pl);
       }
       function renderDengar(){
         $("#dengarAr").innerHTML = DENGAR_AYAT[dengarIdx].ar;
@@ -6991,6 +7110,15 @@
         $("#playDur").textContent = "00:00";
       }
       function dengarLoad(play){
+        /* Qari mode surah merekam satu surah penuh yang selalu
+           mulai dari ayat 1: samakan ayat yang tampil dengan
+           awal rekaman, supaya yang terdengar dan yang
+           terlihat tidak berbeda. Qari mode ayat memutar
+           berkas ayat yang sedang tampil itu sendiri. */
+        if(play && QARI[curQari].mode === "surah" && dengarIdx !== 0){
+          dengarIdx = 0;
+          renderDengar();
+        }
         var url = qariUrl(curQari, 112, dengarIdx + 1);
         if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return; }
         if(dAudio.getAttribute("data-src") !== url){
@@ -7089,6 +7217,7 @@
         if(repActive){ repShowStatus(); }
       });
       $("#ayatRepeat").addEventListener("click", function(){
+        if(QARI[curQari].mode === "surah" && dengarIdx !== 0){ dengarIdx = 0; renderDengar(); }
         if(!dAudio.getAttribute("data-src")){ dengarLoad(true); }
         else {
           dAudio.currentTime = 0;
@@ -7977,10 +8106,22 @@
          dari Archive.org, Al-Husary Muallim dan Alafasy per
          ayat dari EveryAyah), dan pilihan kecepatan mengatur
          laju putar audio yang sama di Dengar Ayat dan Hafalan. --- */
-      var qariSelect = $("#qariSelect");
-      if(qariSelect){
-        qariSelect.addEventListener("change", function(){
-          curQari = qariSelect.value;
+      var qdd = $("#qariDropdown"), qddBtn = $("#qariDDbtn"), qddPanel = $("#qariPanel");
+      function qddSetOpen(open){
+        if(!qdd || !qddBtn || !qddPanel){ return; }
+        qddPanel.hidden = !open;
+        qdd.classList.toggle("open", open);
+        qddBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      if(qddBtn){
+        qddBtn.addEventListener("click", function(){ qddSetOpen(qddPanel.hidden); });
+      }
+      $$(".qdd-opt").forEach(function(opt){
+        opt.addEventListener("click", function(){
+          var v = opt.getAttribute("data-qvalue");
+          qddSetOpen(false);
+          if(v === curQari){ return; }
+          curQari = v;
           var wasPlaying = dengarPlaying();
           if(!dAudio.paused){ dAudio.pause(); }
           dAudio.removeAttribute("data-src");
@@ -7988,7 +8129,13 @@
           syncQariUI();
           dengarLoad(wasPlaying);
         });
-      }
+      });
+      document.addEventListener("click", function(e){
+        if(qdd && qddPanel && !qddPanel.hidden && !qdd.contains(e.target)){ qddSetOpen(false); }
+      });
+      document.addEventListener("keydown", function(e){
+        if(e.key === "Escape" && qddPanel && !qddPanel.hidden){ qddSetOpen(false); if(qddBtn){ qddBtn.focus(); } }
+      });
       var repStartBtn = $("#repStart");
       if(repStartBtn){
         repStartBtn.addEventListener("click", function(){
