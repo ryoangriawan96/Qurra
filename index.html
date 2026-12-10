@@ -3298,6 +3298,54 @@
       .screen{ background:linear-gradient(180deg, #FFDCA8 0%, #FFE3C2 6%, #FFEDD5 12%, #FFE9CF 24%, #FFF7EA 36%, #FFFFFF 54%, #FFFFFF 100%);
         border-top:none; box-shadow:none; }
     </style>
+    <style>
+      /* ============================================================
+         BISMILLAH DI AWAL SURAH + AYAT DI TENGAH + NOMOR AYAT RAPI
+         + TAMPILAN AYAT MENGIKUTI QARI + PILIHAN AYAT HAFALAN
+         1) Setiap surah dibuka Bismillah (teks Arab berharakat
+            lengkap + artinya) di dalam kartu ayat, tepat sebelum
+            ayat pertama. Blok .bismillah hanya tampil saat ayat
+            pertama yang tampil; Surah At-Taubah (9) memang tanpa
+            Bismillah, diatur dari JS lewat surahHasBismillah().
+         2) Teks ayat Arab di Hafalan, Dengar Ayat, dan Sambung
+            Ayat kini di tengah, sejajar rapi, bukan rata kanan.
+         3) Nomor ayat (.endmark): angka Arab-Indic tampil besar
+            dan tepat di tengah ornamen bintang ganda, sejajar
+            tengah dengan teks Arab (vertical-align:middle),
+            tidak miring, tidak turun dari garis teks, dan tidak
+            terpotong (kotak ornamen diperbesar, angka ditebalkan,
+            overflow kartu ayat tetap terlihat).
+         4) Pilihan ayat Hafalan memakai cip .chip-btn yang sudah
+            ada, ditata membungkus rapi di bawah kartu ayat.
+         Isi ayat, terjemahan, warna utama, font, dan gambar
+         tidak berubah.
+         ============================================================ */
+      .bismillah{ text-align:center; margin:0 0 10px; padding:0 0 10px;
+        border-bottom:1.5px dashed rgba(234,88,12,.28); }
+      .bismillah .ar{ font-size:27px; line-height:2.1; color:var(--ink); display:block; }
+      .view[data-view="dengar"] .bismillah .ar{ font-size:24px; }
+      .bismillah-id{ font-size:12.5px; color:var(--muted); margin:2px 0 0; line-height:1.5; }
+      .bismillah[hidden]{ display:none; }
+
+      .view[data-view="hafalan"] .ayat-ar,
+      .view[data-view="sambung"] .ayat-ar{ text-align:center; }
+      #dengarAr{ text-align:center; }
+      #dengarAr .dw{ border-radius:8px; padding:0 2px; }
+
+      .ayat-card{ overflow:visible; }
+      .endmark{
+        display:inline-flex; align-items:center; justify-content:center;
+        width:1.7em; height:1.7em; padding:0 0 .1em; margin-inline-start:.3em;
+        font-size:.62em; font-weight:700; line-height:1;
+        vertical-align:middle; transform:none; position:relative;
+        color:#C2410C; border-radius:50%;
+        background-size:100% 100%; background-position:center; background-repeat:no-repeat; }
+
+      .haf-pick{ margin-top:14px; text-align:left; }
+      .haf-pick-lbl{ font-weight:700; font-size:14px; display:block; margin-bottom:8px; }
+      .haf-pick-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+      .haf-pick-note{ font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.55; }
+    </style>
   </head>
   <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4097,12 +4145,28 @@
                     <p class="scr-sub">Baca ayat ini pelan-pelan, lalu rekam suaramu.</p>
                     <div class="q-count" id="qCount">Soal 9 dari 10 · Ayat 1</div>
                     <div class="ayat-card">
+                      <div class="bismillah" id="hafBismillah">
+                        <span class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+                        <p class="bismillah-id">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+                      </div>
                       <div class="ar ayat-ar" id="ayatWords" lang="ar">
                         <span class="w">قُلْ</span> <span class="w">هُوَ</span> <span class="w">ٱللَّهُ</span> <span class="w">أَحَدٌ</span><span class="endmark">١</span>
                       </div>
-                      <p class="ayat-id">&ldquo;Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.&rdquo;</p>
-                      <p class="ayat-lat">Qul huwallahu ahad</p>
+                      <p class="ayat-id" id="ayatIdText">&ldquo;Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.&rdquo;</p>
+                      <p class="ayat-lat" id="ayatLatText">Qul huwallahu ahad</p>
                       <div class="wave" id="qariWave" aria-hidden="true"></div>
+                    </div>
+                    <div class="haf-pick">
+                      <span class="haf-pick-lbl">Pilih ayat yang mau dihafal</span>
+                      <div class="haf-pick-chips" id="hafAyatChips">
+                        <button type="button" class="chip-btn" data-hafsel="1">Ayat 1</button>
+                        <button type="button" class="chip-btn" data-hafsel="2">Ayat 2</button>
+                        <button type="button" class="chip-btn" data-hafsel="3">Ayat 3</button>
+                        <button type="button" class="chip-btn" data-hafsel="4">Ayat 4</button>
+                        <button type="button" class="chip-btn" data-hafsel="1-2">Ayat 1–2</button>
+                        <button type="button" class="chip-btn on" data-hafsel="all">Semua ayat</button>
+                      </div>
+                      <p class="haf-pick-note" id="hafPickNote">Semua ayat · ayat 1 sampai 4. Qari mulai dari ayat 1.</p>
                     </div>
                     <div class="tool-grid">
                       <button class="btn-soft" type="button" id="qariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariBtnIco" href="#i-play"/></svg><span id="qariBtnLbl">Dengar</span></button>
@@ -4125,7 +4189,7 @@
                       <button class="btn-soft" type="button" id="ikutiRecBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="ikutiRecLbl">Rekam tiruanku</span></button>
                       <div id="ikutiCompare" hidden>
                         <div class="compare-row">
-                          <span><b>Bacaan qari</b><span>Al-Ikhlas ayat 1 · Thoha Anak, pelan</span></span>
+                          <span><b>Bacaan qari</b><span id="ikutiQariLbl">Al-Ikhlas ayat 1 · Thoha Anak, pelan</span></span>
                           <button type="button" id="ikutiPlayQariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar</button>
                         </div>
                         <div class="compare-row">
@@ -4181,7 +4245,11 @@
                     </div>
                     <p class="q-count" id="dengarAyatLabel" style="margin:10px 0 0">Ayat 2 dari 4 · Surah Al-Ikhlas</p>
                     <div class="ayat-card" style="padding:16px">
-                      <div class="ar" id="dengarAr" lang="ar" style="font-size:26px;line-height:2.2">ٱللَّهُ <span class="hl-w">ٱلصَّمَدُ</span><span class="endmark">٢</span></div>
+                      <div class="bismillah" id="dengarBismillah" hidden>
+                        <span class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+                        <p class="bismillah-id">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+                      </div>
+                      <div class="ar" id="dengarAr" lang="ar" style="font-size:26px;line-height:2.2"><span class="dw">ٱللَّهُ</span> <span class="dw hl-w">ٱلصَّمَدُ</span><span class="endmark">٢</span></div>
                       <p class="ayat-id" id="dengarId" style="font-size:14px;color:var(--muted);margin-top:4px">&ldquo;Allah tempat meminta segala sesuatu.&rdquo; · Ayat 2</p>
                     </div>
                     <div class="wave" id="playWave"></div>
@@ -4260,6 +4328,10 @@
                     <div class="q-count" id="sambungCount">Soal 1 dari 10 · Surah Al-Ikhlas</div>
                     <div class="track"><div class="fill" id="sambungProg" style="width:10%"></div></div>
                     <div class="ayat-card">
+                      <div class="bismillah" id="sambungBismillah">
+                        <span class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span>
+                        <p class="bismillah-id">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
+                      </div>
                       <div class="ar ayat-ar" id="sambungAr" lang="ar">قُلْ هُوَ ٱللَّهُ أَحَدٌ<span class="endmark">١</span></div>
                       <p class="ayat-id" id="sambungId">&ldquo;Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.&rdquo;</p>
                       <button class="btn-soft mt12" type="button" id="sambungAudio"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar audio ayat</button>
@@ -6431,12 +6503,12 @@
       }
       function resetLesson(){
         hideLevel = 0; recorded = false; stopTTS();
-        words.forEach(function(w){ w.classList.remove("hidden-word"); });
+        hafIdx = hafFrom - 1;
+        renderHafalan();
         $("#hideLbl").textContent = "Sembunyikan";
         $("#recLbl").textContent = "Rekam";
         $("#nextQBtn").disabled = true;
         $("#lessonProg").style.width = "90%";
-        $("#qCount").textContent = "Soal 9 dari 10 · Ayat 1";
         $("#baraSpeech").textContent = "Satu ayat lagi, kamu bisa! Baca pelan-pelan ya.";
         $("#qariWave").classList.remove("playing");
       }
@@ -6462,6 +6534,42 @@
         alafasy:{ desc:"Murattal \u00b7 merdu dan tenang, ayat per ayat", icon:"#i-volume-2", chip:"qdd-chip-c" }
       };
       var curQari = "thoha", curSpeed = 1;
+      /* ===== Bismillah pembuka surah =====
+         Setiap surah dibuka Bismillah sebelum ayat pertama,
+         kecuali Surah At-Taubah (nomor 9) yang memang tidak
+         memakai Bismillah. Aturan ini dipakai bersama oleh
+         Hafalan, Dengar Ayat, dan Sambung Ayat. */
+      var BISMILLAH_AR = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+      function surahHasBismillah(surahNum){ return surahNum !== 9; }
+      /* Perkiraan bobot durasi bacaan satu surah penuh (berkas
+         qari mode surah): [Bismillah, ayat 1, ayat 2, ...] dari
+         jumlah kata tiap bagian. Dipakai untuk memperkirakan
+         posisi ayat di dalam berkas surah penuh, supaya
+         tampilan ayat bisa mengikuti bacaan qari dan qari bisa
+         mulai dari ayat pilihan, bukan selalu dari awal. */
+      var IKHLAS_SEG_W = [4, 4, 2, 4, 5];
+      function segBounds(weights, duration){
+        var total = 0, out = [], acc = 0, i;
+        for(i = 0; i < weights.length; i++){ total += weights[i]; }
+        for(i = 0; i < weights.length; i++){
+          var start = acc / total * duration;
+          acc += weights[i];
+          out.push([start, acc / total * duration]);
+        }
+        return out;
+      }
+      function ayatFromTime(weights, duration, t){
+        var b = segBounds(weights, duration), i;
+        for(i = 0; i < b.length; i++){
+          if(t < b[i][1] || i === b.length - 1){
+            var len = Math.max(0.01, b[i][1] - b[i][0]);
+            return { seg: i, frac: Math.min(1, Math.max(0, (t - b[i][0]) / len)) };
+          }
+        }
+        return { seg: b.length - 1, frac: 1 };
+      }
+      var AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+      function arDigit(n){ return String(n).split("").map(function(c){ return AR_DIGITS[parseInt(c, 10)]; }).join(""); }
       function qariUrl(qari, surah, ayat){
         if(qari === "thoha"){
           var f = THOHA_FILES[surah];
@@ -6524,34 +6632,178 @@
         stopDengarAudio();
         if(!sAudio.paused){ sAudio.pause(); }
       }
+      /* ===== Hafalan: pilihan ayat, qari mulai dari ayat
+         pilihan, dan tampilan ayat mengikuti bacaan qari =====
+         Data ayat Surah Al-Ikhlas (surah sesi hafalan ini).
+         Anak memilih ayat lewat cip Pilihan Ayat: satu ayat
+         tertentu, ayat 1-2, atau semua ayat (hafFrom..hafTo).
+         Qari selalu mulai dari ayat yang dipilih / yang sedang
+         tampil, tidak dari awal surah: untuk qari per ayat
+         (Husary Muallim, Alafasy) berkas ayat pilihan itu yang
+         diputar; untuk qari surah penuh (Thoha) berkas diloncat
+         (seek) ke perkiraan awal ayat pilihan. Selama qari
+         membaca, tampilan ayat berpindah mengikuti ayat yang
+         sedang dibaca dan kata yang sedang dibaca tersorot:
+         qari per ayat berpindah saat berkas ayat selesai,
+         qari surah penuh berpindah mengikuti posisi waktu
+         berkas. Bismillah tampil di kartu ayat hanya saat
+         ayat 1 yang tampil. */
+      var HAF_SURAH = 112;
+      var HAF_AYAT = [
+        { words:["قُلْ","هُوَ","ٱللَّهُ","أَحَدٌ"], id:"Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.", lat:"Qul huwallahu ahad" },
+        { words:["ٱللَّهُ","ٱلصَّمَدُ"], id:"Allah tempat meminta segala sesuatu.", lat:"Allahush-shamad" },
+        { words:["لَمْ","يَلِدْ","وَلَمْ","يُولَدْ"], id:"(Allah) tidak beranak dan tidak pula diperanakkan.", lat:"Lam yalid wa lam yulad" },
+        { words:["وَلَمْ","يَكُنْ","لَهُ","كُفُوًا","أَحَدٌ"], id:"Dan tidak ada sesuatu yang setara dengan Dia.", lat:"Wa lam yakul lahu kufuwan ahad" }
+      ];
+      var hafFrom = 1, hafTo = 4, hafIdx = 0;
+      var hafCtx = "dengar", hafSeekPending = false;
+      function hafStartOffset(duration){
+        if(hafFrom <= 1){ return 0; }
+        return segBounds(IKHLAS_SEG_W, duration)[hafFrom][0];
+      }
+      function hafEndOffset(duration){
+        return segBounds(IKHLAS_SEG_W, duration)[hafTo][1];
+      }
+      function hafDesiredStart(duration){
+        if(hafCtx === "ikuti"){ return segBounds(IKHLAS_SEG_W, duration)[hafIdx + 1][0]; }
+        return hafStartOffset(duration);
+      }
+      function renderHafalan(){
+        var a = HAF_AYAT[hafIdx];
+        var box = $("#ayatWords");
+        if(!box || !a){ return; }
+        box.innerHTML = a.words.map(function(w){ return '<span class="w">' + w + "</span>"; }).join(" ")
+          + '<span class="endmark">' + arDigit(hafIdx + 1) + "</span>";
+        words = $$("#ayatWords .w");
+        words.forEach(function(w, idx){
+          w.classList.toggle("hidden-word", hideLevel === 2 || (hideLevel === 1 && idx > 0));
+        });
+        $("#ayatIdText").textContent = "\u201C" + a.id + "\u201D";
+        $("#ayatLatText").textContent = a.lat;
+        $("#qCount").textContent = "Soal 9 dari 10 · Ayat " + (hafIdx + 1) + " dari " + HAF_AYAT.length;
+        var bis = $("#hafBismillah");
+        if(bis){ bis.hidden = !(hafIdx === 0 && surahHasBismillah(HAF_SURAH)); }
+        var iq = $("#ikutiQariLbl");
+        if(iq){ iq.textContent = "Al-Ikhlas ayat " + (hafIdx + 1) + " · Thoha Anak, pelan"; }
+      }
+      function hafHighlight(frac){
+        if(!words.length){ return; }
+        var wi = Math.min(words.length - 1, Math.floor(frac * words.length));
+        words.forEach(function(w, i){ w.classList.toggle("hl", i === wi); });
+      }
+      function hafClearHighlight(){ words.forEach(function(w){ w.classList.remove("hl"); }); }
+      function hafPlayAyat(){
+        var url = qariUrl(curQari, HAF_SURAH, hafIdx + 1);
+        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return false; }
+        if(QARI[curQari].mode === "surah"){
+          if(hAudio.getAttribute("data-src") !== url){
+            hAudio.src = url;
+            hAudio.setAttribute("data-src", url);
+            hafSeekPending = true;
+          } else if(isFinite(hAudio.duration) && hAudio.duration > 0){
+            hAudio.currentTime = hafDesiredStart(hAudio.duration);
+            hafSeekPending = false;
+          } else { hafSeekPending = true; }
+        } else {
+          if(hAudio.getAttribute("data-src") !== url){
+            hAudio.src = url;
+            hAudio.setAttribute("data-src", url);
+          } else { hAudio.currentTime = 0; }
+          hafSeekPending = false;
+        }
+        hAudio.playbackRate = (hafCtx === "ikuti") ? 0.75 : curSpeed;
+        var p = hAudio.play();
+        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        hafSetBtn();
+        return true;
+      }
+      function hafPlay(){
+        hafCtx = "dengar";
+        hRepCount = 0;
+        if(hafPlayAyat()){
+          $("#baraSpeech").textContent = "Dengarkan bacaan " + QARI[curQari].label + ", ikuti pelan-pelan ya.";
+        }
+      }
+      function hafFinish(){
+        hafClearHighlight();
+        hafSetBtn();
+        $("#baraSpeech").textContent = "Selesai didengar. Sekarang giliranmu membaca ayatnya ya.";
+      }
+      function hafNextOrPass(){
+        if(hafCtx === "ikuti"){ hafFinish(); return; }
+        if(QARI[curQari].mode === "ayah" && hafIdx < hafTo - 1){
+          hafIdx++; renderHafalan(); hafPlayAyat(); return;
+        }
+        hRepCount++;
+        if(hRepTarget === 0 || hRepCount < hRepTarget){
+          hafIdx = hafFrom - 1; renderHafalan();
+          $("#baraSpeech").textContent = "Putaran " + (hRepCount + 1) + (hRepTarget > 0 ? " dari " + hRepTarget : "") + ". Dengarkan lagi baik-baik ya.";
+          hafPlayAyat();
+        } else { hafFinish(); }
+      }
       $("#qariBtn").addEventListener("click", function(){
         stopTTS();
         if(!hAudio.paused && !hAudio.ended){ hAudio.pause(); hafSetBtn(); return; }
-        var url = qariUrl(curQari, 112, 1);
-        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return; }
-        if(hAudio.getAttribute("data-src") !== url){
-          hAudio.src = url;
-          hAudio.setAttribute("data-src", url);
-        }
-        hAudio.playbackRate = curSpeed;
-        hRepCount = 0;
-        var p = hAudio.play();
-        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
-        $("#baraSpeech").textContent = "Dengarkan bacaan " + QARI[curQari].label + ", ikuti pelan-pelan ya.";
-        hafSetBtn();
+        /* qari mulai dari ayat yang sedang tampil (ayat pilihan
+           anak), bukan dari awal surah */
+        hafPlay();
       });
-      hAudio.addEventListener("ended", function(){
-        hRepCount++;
-        if(hRepTarget === 0 || hRepCount < hRepTarget){
-          $("#baraSpeech").textContent = "Putaran " + (hRepCount + 1) + (hRepTarget > 0 ? " dari " + hRepTarget : "") + ". Dengarkan lagi baik-baik ya.";
-          hAudio.currentTime = 0;
-          var p2 = hAudio.play();
-          if(p2 && p2.catch){ p2.catch(function(){}); }
-        } else {
-          hafSetBtn();
-          $("#baraSpeech").textContent = "Selesai didengar. Sekarang giliranmu membaca ayatnya ya.";
+      hAudio.addEventListener("loadedmetadata", function(){
+        if(hafSeekPending && QARI[curQari].mode === "surah" && isFinite(hAudio.duration) && hAudio.duration > 0){
+          hAudio.currentTime = hafDesiredStart(hAudio.duration);
         }
+        hafSeekPending = false;
       });
+      hAudio.addEventListener("timeupdate", function(){
+        if(hAudio.paused || hAudio.ended){ return; }
+        var dur = hAudio.duration;
+        if(QARI[curQari].mode !== "surah"){
+          if(isFinite(dur) && dur > 0){ hafHighlight(hAudio.currentTime / dur); }
+          return;
+        }
+        if(!isFinite(dur) || dur <= 0){ return; }
+        var pos = ayatFromTime(IKHLAS_SEG_W, dur, hAudio.currentTime);
+        if(hafCtx === "ikuti"){
+          var segB = segBounds(IKHLAS_SEG_W, dur)[hafIdx + 1];
+          if(hAudio.currentTime >= segB[1] - 0.05){ hAudio.pause(); hafFinish(); return; }
+          if(pos.seg === hafIdx + 1){ hafHighlight(pos.frac); }
+          return;
+        }
+        var ayatIdx = Math.max(0, pos.seg - 1);
+        if(ayatIdx !== hafIdx && ayatIdx >= hafFrom - 1 && ayatIdx <= hafTo - 1){
+          hafIdx = ayatIdx; renderHafalan();
+        }
+        var endOff = hafEndOffset(dur);
+        if(endOff < dur - 0.25 && hAudio.currentTime >= endOff - 0.05){
+          hAudio.pause();
+          hafNextOrPass();
+          return;
+        }
+        if(pos.seg === hafIdx + 1){ hafHighlight(pos.frac); }
+      });
+      hAudio.addEventListener("ended", function(){ hafNextOrPass(); });
+      $$("#hafAyatChips .chip-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          $$("#hafAyatChips .chip-btn").forEach(function(x){ x.classList.remove("on"); });
+          b.classList.add("on");
+          var v = b.getAttribute("data-hafsel");
+          if(v === "all"){ hafFrom = 1; hafTo = HAF_AYAT.length; }
+          else if(v === "1-2"){ hafFrom = 1; hafTo = 2; }
+          else { hafFrom = hafTo = parseInt(v, 10) || 1; }
+          hafIdx = hafFrom - 1;
+          renderHafalan();
+          var note = $("#hafPickNote");
+          if(note){
+            note.textContent = (hafFrom === hafTo)
+              ? "Ayat " + hafFrom + " saja · qari langsung mulai dari ayat " + hafFrom + ", bukan dari awal surah."
+              : "Ayat " + hafFrom + " sampai " + hafTo + " · qari mulai dari ayat " + hafFrom + ".";
+          }
+          stopTTS();
+          hafPlay();
+          toastA("Pilihan ayat: " + b.textContent.trim() + ". Qari mulai dari ayat " + hafFrom + ".");
+        });
+      });
+      renderHafalan();
       hAudio.addEventListener("pause", hafSetBtn);
       hAudio.addEventListener("play", hafSetBtn);
       hAudio.addEventListener("error", function(){
@@ -6636,18 +6888,11 @@
       }
       function ikutiPlayQari(){
         stopTTS();
-        var url = qariUrl(curQari, 112, 1);
-        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return false; }
-        if(hAudio.getAttribute("data-src") !== url){
-          hAudio.src = url;
-          hAudio.setAttribute("data-src", url);
-        } else { hAudio.currentTime = 0; }
-        hAudio.playbackRate = 0.75;
+        /* Ikuti Aku memutar ayat yang sedang tampil (ayat
+           pilihan anak) secara pelan, bukan selalu ayat 1 */
+        hafCtx = "ikuti";
         hRepTarget = 1; hRepCount = 0;
-        var p = hAudio.play();
-        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
-        hafSetBtn();
-        return true;
+        return hafPlayAyat();
       }
       $("#ikutiPlayBtn").addEventListener("click", function(){
         if(!ikutiPlayQari()){ return; }
@@ -6668,7 +6913,7 @@
           recorded = true;
           $("#ikutiRecLbl").textContent = "Tersimpan";
           $("#ikutiCompare").hidden = false;
-          $("#ikutiRecStatus").textContent = "Sudah direkam · Al-Ikhlas ayat 1";
+          $("#ikutiRecStatus").textContent = "Sudah direkam · Al-Ikhlas ayat " + (hafIdx + 1);
           $("#ikutiPlayMineBtn").disabled = false;
           $("#ikutiCompareBtn").disabled = false;
           ikutiSetStep(3);
@@ -6983,6 +7228,11 @@
         $("#sambungProg").style.width = ((sIdx + 1) * 10) + "%";
         $("#sambungAr").innerHTML = q.ar;
         $("#sambungId").textContent = "\u201C" + q.id + "\u201D";
+        /* Bismillah tampil sebelum ayat pertama tiap surah
+           (soal yang ayatnya ayat 1), kecuali At-Taubah */
+        var saNow = (typeof SAMBUNG_SA !== "undefined" && SAMBUNG_SA[sIdx]) ? SAMBUNG_SA[sIdx] : null;
+        var sBis = $("#sambungBismillah");
+        if(sBis){ sBis.hidden = !(saNow && saNow[1] === 1 && surahHasBismillah(saNow[0])); }
         var wrap = $("#sambungOpts");
         wrap.innerHTML = "";
         q.opts.forEach(function(op){
@@ -7091,12 +7341,13 @@
       var dAudio = new Audio();
       dAudio.preload = "auto";
       var DENGAR_AYAT = [
-        { ar:'قُلْ هُوَ <span class="hl-w">ٱللَّهُ</span> أَحَدٌ<span class="endmark">١</span>', id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
-        { ar:'ٱللَّهُ <span class="hl-w">ٱلصَّمَدُ</span><span class="endmark">٢</span>', id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
-        { ar:'<span class="hl-w">لَمْ يَلِدْ</span> وَلَمْ يُولَدْ<span class="endmark">٣</span>', id:'\u201C(Allah) tidak beranak dan tidak pula diperanakkan.\u201D · Ayat 3' },
-        { ar:'وَلَمْ يَكُنْ لَهُ <span class="hl-w">كُفُوًا</span> أَحَدٌ<span class="endmark">٤</span>', id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
+        { words:["قُلْ","هُوَ","ٱللَّهُ","أَحَدٌ"], hl:2, id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
+        { words:["ٱللَّهُ","ٱلصَّمَدُ"], hl:1, id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
+        { words:["لَمْ","يَلِدْ","وَلَمْ","يُولَدْ"], hl:0, id:'\u201C(Allah) tidak beranak dan tidak pula diperanakkan.\u201D · Ayat 3' },
+        { words:["وَلَمْ","يَكُنْ","لَهُ","كُفُوًا","أَحَدٌ"], hl:3, id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
       ];
       var dengarIdx = 1;
+      var dengarWord = 1;
       var repActive = false, repTarget = 1, repCount = 0;
       var repStatus = $("#repStatus"), repStatusTxt = $("#repStatusTxt"), repStartLbl = $("#repStartLbl");
       function dengarPlaying(){ return !dAudio.paused && !dAudio.ended; }
@@ -7108,13 +7359,29 @@
         playWave.classList.toggle("playing", pl);
         dengarSpectrum.sync(pl);
       }
-      function renderDengar(){
-        $("#dengarAr").innerHTML = DENGAR_AYAT[dengarIdx].ar;
-        $("#dengarId").textContent = DENGAR_AYAT[dengarIdx].id;
+      function renderDengar(keepTime){
+        var a = DENGAR_AYAT[dengarIdx];
+        dengarWord = a.hl;
+        $("#dengarAr").innerHTML = a.words.map(function(w, i){
+          return '<span class="dw' + (i === dengarWord ? " hl-w" : "") + '">' + w + "</span>";
+        }).join(" ") + '<span class="endmark">' + arDigit(dengarIdx + 1) + "</span>";
+        $("#dengarId").textContent = a.id;
         var ayatLbl = $("#dengarAyatLabel");
         if(ayatLbl){ ayatLbl.textContent = "Ayat " + (dengarIdx + 1) + " dari " + DENGAR_AYAT.length + " · Surah Al-Ikhlas"; }
-        $("#playTime").textContent = "00:00";
-        $("#playDur").textContent = "00:00";
+        /* Bismillah tampil sebelum ayat pertama surah */
+        var dBis = $("#dengarBismillah");
+        if(dBis){ dBis.hidden = !(dengarIdx === 0 && surahHasBismillah(112)); }
+        if(!keepTime){
+          $("#playTime").textContent = "00:00";
+          $("#playDur").textContent = "00:00";
+        }
+      }
+      function dengarHighlight(frac){
+        var a = DENGAR_AYAT[dengarIdx];
+        var wi = Math.min(a.words.length - 1, Math.floor(frac * a.words.length));
+        if(wi === dengarWord){ return; }
+        dengarWord = wi;
+        $$("#dengarAr .dw").forEach(function(s, i){ s.classList.toggle("hl-w", i === wi); });
       }
       function dengarLoad(play){
         /* Qari mode surah merekam satu surah penuh yang selalu
@@ -7174,6 +7441,30 @@
       dAudio.addEventListener("pause", dengarSetUI);
       dAudio.addEventListener("timeupdate", function(){
         $("#playTime").textContent = fmtTime(dAudio.currentTime);
+        /* Tampilan ayat mengikuti bacaan qari: untuk qari surah
+           penuh (Thoha), ayat yang sedang dibaca diperkirakan
+           dari posisi waktu berkasnya; untuk qari per ayat
+           (Husary Muallim, Alafasy), perpindahan ayat terjadi
+           saat berkas ayat selesai (lihat pendengar ended) dan
+           kata yang sedang dibaca tersorot dari kemajuan
+           berkas ayat itu. */
+        if(dAudio.paused || dAudio.ended){ return; }
+        var dur = dAudio.duration;
+        if(!isFinite(dur) || dur <= 0){ return; }
+        if(QARI[curQari].mode === "surah"){
+          var pos = ayatFromTime(IKHLAS_SEG_W, dur, dAudio.currentTime);
+          var nIdx = Math.max(0, pos.seg - 1);
+          if(nIdx !== dengarIdx){
+            dengarIdx = nIdx;
+            renderDengar(true);
+            $("#playDur").textContent = fmtTime(dur);
+            $("#playTime").textContent = fmtTime(dAudio.currentTime);
+          } else if(pos.seg === dengarIdx + 1){
+            dengarHighlight(pos.frac);
+          }
+        } else {
+          dengarHighlight(dAudio.currentTime / dur);
+        }
       });
       dAudio.addEventListener("loadedmetadata", function(){
         $("#playDur").textContent = fmtTime(dAudio.duration);
