@@ -343,8 +343,10 @@
       .q-count{ text-align:center; color:var(--muted); font-size:12px; margin:8px 0 4px; font-weight:700; }
       .ayat-card{ background:#fff; border-radius:24px; box-shadow:var(--soft); padding:16px 18px; text-align:center; margin-top:12px; }
       .ayat-ar{ font-size:32px; line-height:2.1; color:var(--ink); margin:4px 0 2px; }
-      .ayat-ar .w{ border-radius:8px; padding:0 3px; transition:background .25s; }
-      .ayat-ar .w.hl{ background:#FFE3B8; box-shadow:inset 0 0 0 1.5px rgba(234,88,12,.30); }
+      .ayat-ar .w{ border-radius:8px; padding:0 3px; transition:color .25s; }
+      /* sorotan kata berjalan: tanpa blok latar, teks ayatnya
+         sendiri yang berubah warna jadi oranye Qurra */
+      .ayat-ar .w.hl{ color:var(--purple); }
       .ayat-ar .w.hidden-word{ background:var(--lav); color:transparent; }
       .ayat-id{ font-size:16px; margin:8px 4px 0; }
       .ayat-lat{ font-size:14px; color:var(--muted); font-style:italic; margin:2px 0 0; }
@@ -1831,6 +1833,55 @@
         box-shadow:none; }
       .cw-grid.g10 input{ font-size:13px; border-radius:8px; }
       .cw-grid.g10 .cw-num{ font-size:8px; left:3px; }
+      .cw-grid.g9{ grid-template-columns:repeat(9,1fr); max-width:336px; }
+      .cw-grid.g9 input{ font-size:13px; border-radius:8px; }
+      .cw-grid.g9 .cw-num{ font-size:8px; left:3px; }
+
+      /* ============================================================
+         TIGA GAME BARU GAMES SERU — Berhitung Islami, TTS Adab,
+         dan Adab Sehari-hari. Tampilan khas Qurra sendiri: dominan
+         putih, aksen oranye #F97316, font Quicksand, sudut lembut,
+         jarak lega tidak dempetan, ilustrasi faceless tanpa wajah.
+         ============================================================ */
+      /* berhitung islami */
+      .ht-stage{ background:#fff; border-radius:24px; box-shadow:var(--soft); padding:20px 16px; margin-top:12px; }
+      .ht-visual{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+      .ht-group{ display:flex; flex-wrap:wrap; gap:5px; justify-content:center; max-width:118px;
+        background:var(--lav-soft); border-radius:18px; padding:10px 8px; }
+      .ht-group svg{ width:30px; height:30px; display:block; }
+      .ht-group.off svg{ opacity:.22; filter:grayscale(.6); }
+      .ht-op{ flex:none; width:38px; height:38px; border-radius:50%; background:var(--purple); color:#fff;
+        display:grid; place-items:center; font-size:22px; font-weight:700; line-height:1;
+        box-shadow:0 8px 16px rgba(249,115,22,.22); }
+      .ht-eq{ text-align:center; font-size:30px; font-weight:700; color:var(--ink); margin:16px 0 4px; letter-spacing:1px; }
+      .ht-eq .q{ color:var(--purple-dark); }
+      .ht-word{ text-align:center; color:var(--muted); font-size:14px; margin:0; line-height:1.55; text-wrap:pretty; }
+      .ht-opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px; }
+      .ht-opt{ border:none; border-radius:20px; min-height:64px; font-size:22px; font-weight:700; color:var(--ink);
+        box-shadow:var(--soft); font-family:inherit; }
+      .ht-opts .ht-opt:nth-child(1):not(.sel):not(.right):not(.wrong){ background:var(--cg-oranye); }
+      .ht-opts .ht-opt:nth-child(2):not(.sel):not(.right):not(.wrong){ background:var(--cg-kuning); }
+      .ht-opts .ht-opt:nth-child(3):not(.sel):not(.right):not(.wrong){ background:var(--cg-biru); }
+      .ht-opt.sel{ background:#fff; box-shadow:0 0 0 3px var(--purple); }
+      .ht-opt.right{ background:#EFFBE5; box-shadow:0 0 0 3px var(--green); }
+      .ht-opt.wrong{ background:#FFF0F0; box-shadow:0 0 0 3px var(--red); }
+      /* adab sehari-hari */
+      .ad-scene{ display:flex; gap:12px; align-items:center; background:var(--cg-kuning); border-radius:22px;
+        box-shadow:var(--soft); padding:16px; margin-top:12px; }
+      .ad-scene .a-ico{ flex:none; width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,.78);
+        display:grid; place-items:center; color:var(--purple-dark); }
+      .ad-scene .a-ico svg{ width:26px; height:26px; }
+      .ad-scene p{ margin:0; font-size:15px; font-weight:700; line-height:1.5; text-wrap:pretty; }
+      .ad-opts{ margin-top:12px; }
+      .ad-done{ text-align:center; background:#fff; border-radius:24px; box-shadow:var(--soft); padding:24px 18px; margin-top:12px; }
+      .ad-done .big{ font-size:22px; font-weight:700; margin:0 0 4px; }
+      .ad-done p{ color:var(--muted); font-size:14px; margin:0; line-height:1.55; }
+      .ad-opt{ display:block; width:100%; background:var(--lav-soft); border:none; border-radius:14px;
+        min-height:48px; padding:10px 14px; margin-bottom:8px; font-size:14px; font-weight:700; color:var(--ink);
+        text-align:left; font-family:inherit; }
+      .ad-opt:last-child{ margin-bottom:0; }
+      .ad-opt.right{ background:#EFFBE5; box-shadow:0 0 0 3px var(--green); }
+      .ad-opt.wrong{ background:#FFF0F0; box-shadow:0 0 0 3px var(--red); }
       .searchbar input{ flex:1; min-width:0; border:none; background:transparent; font:inherit;
         color:var(--ink); outline:none; padding:0; }
       .searchbar input::placeholder{ color:#D9A679; }
@@ -2655,11 +2706,10 @@
       #qariWave.spectrum, #playWave.spectrum{ height:40px; }
       .wave.spectrum i{ animation:none; transition:height .16s ease; }
 
-      /* --- Ayat Arab: sorotan kata yang halus, teks lega
-         supaya harakat leluasa dan tampil sejajar rapi --- */
-      .hl-w{ background:#FFE3B8; border-radius:9px; padding:0 4px;
-        box-shadow:inset 0 0 0 1.5px rgba(234,88,12,.30);
-        -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+      /* --- Ayat Arab: sorotan kata tanpa blok latar, teks
+         ayatnya sendiri yang berubah warna jadi oranye Qurra;
+         teks lega supaya harakat leluasa dan tampil sejajar rapi --- */
+      .hl-w{ color:var(--purple); transition:color .25s; }
       #dengarAr{ padding:4px 2px; }
 
       /* --- Saran 1–5: qari anak default, Ikuti Aku, streak &
@@ -4425,6 +4475,18 @@
                       <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
                       <span><b>Kuis Cepat</b><span>3 soal cepat tentang Al-Ikhlas</span></span>
                     </button>
+                    <button class="row-card" type="button" data-goto="hitung">
+                      <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-circle-plus"/></svg></span>
+                      <span><b>Berhitung Islami</b><span>Tambah dan kurang dengan kurma, masjid, bintang</span></span>
+                    </button>
+                    <button class="row-card" type="button" data-goto="ttsadab">
+                      <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-pencil"/></svg></span>
+                      <span><b>TTS Adab</b><span>Teka-teki silang kata adab sehari-hari</span></span>
+                    </button>
+                    <button class="row-card" type="button" data-goto="adab">
+                      <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span>
+                      <span><b>Adab Sehari-hari</b><span>Pilih adab yang benar · 8 soal ber skor</span></span>
+                    </button>
                     <h3 class="fitur-sec">Baca &amp; Doa</h3>
                     <button class="row-card" type="button" data-goto="kisah">
                       <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg></span>
@@ -4888,6 +4950,106 @@
                     <div class="feedback" id="kuisFb" role="status"></div>
                     <button class="btn-main mt12" type="button" id="kuisCheck">Periksa Jawaban</button>
                     <button class="link-btn" type="button" id="kuisReset">Main lagi</button>
+                  </div>
+                </div>
+
+                <!-- ===== BERHITUNG ISLAMI ===== -->
+                <div class="view" data-view="hitung">
+                  <div class="pad">
+                    <div class="back-row">
+                      <button class="round-btn" type="button" data-goto="games" aria-label="Kembali ke Games"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+                      <b style="font-size:16px">Berhitung Islami</b>
+                      <span style="flex:1"></span>
+                      <span class="chip-soft">Skor <span id="htScore">0</span></span>
+                    </div>
+                    <h2 class="scr-title">Ayo Berhitung</h2>
+                    <p class="scr-sub">Soal tambah dan kurang yang mudah, ditemani kurma, masjid, dan bintang. Untuk anak 5 sampai 12 tahun.</p>
+                    <div class="q-count" id="htCount">Soal 1 dari 8</div>
+                    <div class="track"><div class="fill" id="htProg" style="width:12.5%"></div></div>
+                    <div class="ht-stage">
+                      <div class="ht-visual" id="htVisual"></div>
+                      <div class="ht-eq" id="htEq"></div>
+                      <p class="ht-word" id="htWord"></p>
+                    </div>
+                    <div class="ht-opts" id="htOpts"></div>
+                    <div class="feedback" id="htFb" role="status"></div>
+                    <button class="btn-main mt12" type="button" id="htCheck" disabled>Periksa jawaban</button>
+                    <button class="btn-main mt12" type="button" id="htNext" hidden>Soal berikutnya</button>
+                    <button class="link-btn" type="button" id="htReset" hidden>Main lagi dari awal</button>
+                    <button class="link-btn" type="button" data-goto="games">Kembali ke Games</button>
+                  </div>
+                </div>
+
+                <!-- ===== TTS ADAB ===== -->
+                <div class="view" data-view="ttsadab">
+                  <div class="pad">
+                    <div class="back-row">
+                      <button class="round-btn" type="button" data-goto="games" aria-label="Kembali ke Games"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+                      <b style="font-size:16px">TTS Adab</b>
+                    </div>
+                    <h2 class="scr-title">Teka-Teki Silang Adab</h2>
+                    <p class="scr-sub">Isi kotak-kotak hurufnya dengan kata adab sehari-hari. Ketuk kotaknya, lalu ketik satu huruf di setiap kotak. Baca petunjuknya di bawah ya.</p>
+                    <div class="cw-wrap">
+                      <div class="cw-grid g9" id="cwAdabGrid">
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><span class="cw-num">1</span><input type="text" maxlength="1" data-ans="J" autocomplete="off" aria-label="Menurun 1, huruf 1"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="U" autocomplete="off" aria-label="Menurun 1, huruf 2"></div><div class="cw-cell"><span class="cw-num">2</span><input type="text" maxlength="1" data-ans="K" autocomplete="off" aria-label="Menurun 2, huruf 1"></div><div class="cw-cell"></div><div class="cw-cell"><span class="cw-num">3</span><input type="text" maxlength="1" data-ans="S" autocomplete="off" aria-label="Menurun 3, huruf 1"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="J" autocomplete="off" aria-label="Menurun 1, huruf 3"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="A" autocomplete="off" aria-label="Menurun 2, huruf 2"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="O" autocomplete="off" aria-label="Menurun 3, huruf 2"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="U" autocomplete="off" aria-label="Menurun 1, huruf 4"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="S" autocomplete="off" aria-label="Menurun 2, huruf 3"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="P" autocomplete="off" aria-label="Menurun 3, huruf 3"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><span class="cw-num">4</span><input type="text" maxlength="1" data-ans="T" autocomplete="off" aria-label="Mendatar 4, huruf 1"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="E" autocomplete="off" aria-label="Mendatar 4, huruf 2"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="R" autocomplete="off" aria-label="Mendatar 4, huruf 3"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="I" autocomplete="off" aria-label="Mendatar 4, huruf 4"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="M" autocomplete="off" aria-label="Mendatar 4, huruf 5"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="A" autocomplete="off" aria-label="Mendatar 4, huruf 6"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="O" autocomplete="off" aria-label="Menurun 4, huruf 2"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="H" autocomplete="off" aria-label="Menurun 2, huruf 5"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="N" autocomplete="off" aria-label="Menurun 3, huruf 5"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"><span class="cw-num">5</span><input type="text" maxlength="1" data-ans="S" autocomplete="off" aria-label="Mendatar 5, huruf 1"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="A" autocomplete="off" aria-label="Mendatar 5, huruf 2"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="L" autocomplete="off" aria-label="Mendatar 5, huruf 3"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="A" autocomplete="off" aria-label="Mendatar 5, huruf 4"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="M" autocomplete="off" aria-label="Mendatar 5, huruf 5"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="O" autocomplete="off" aria-label="Menurun 4, huruf 4"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="N" autocomplete="off" aria-label="Menurun 4, huruf 5"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+                        <div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"><input type="text" maxlength="1" data-ans="G" autocomplete="off" aria-label="Menurun 4, huruf 6"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div><div class="cw-cell"></div>
+                      </div>
+                    </div>
+                    <div class="cw-clues" style="background:var(--cg-biru)">
+                      <h4>Mendatar</h4>
+                      <p><b>4.</b> Kata pertama dari ucapan terima kasih</p>
+                      <p><b>5.</b> Ucapan yang kita sampaikan saat bertemu teman atau masuk rumah</p>
+                    </div>
+                    <div class="cw-clues" style="background:var(--cg-hijau)">
+                      <h4>Menurun</h4>
+                      <p><b>1.</b> Sifat anak yang selalu berkata apa adanya, tidak berbohong</p>
+                      <p><b>2.</b> Kata kedua dari ucapan terima kasih</p>
+                      <p><b>3.</b> Sikap berbicara dan berperilaku santun kepada orang lain</p>
+                      <p><b>4.</b> Kata yang diucapkan saat meminta bantuan teman</p>
+                    </div>
+                    <div class="feedback" id="cwAdabFb" role="status"></div>
+                    <button class="btn-main mt12" type="button" id="cwAdabCheck">Periksa Jawaban</button>
+                    <button class="link-btn" type="button" id="cwAdabReset">Kosongkan semua kotak</button>
+                    <button class="link-btn" type="button" data-goto="games">Kembali ke Games</button>
+                  </div>
+                </div>
+
+                <!-- ===== ADAB SEHARI-HARI ===== -->
+                <div class="view" data-view="adab">
+                  <div class="pad">
+                    <div class="back-row">
+                      <button class="round-btn" type="button" data-goto="games" aria-label="Kembali ke Games"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+                      <b style="font-size:16px">Adab Sehari-hari</b>
+                      <span style="flex:1"></span>
+                      <span class="chip-soft">Skor <span id="adScore">0</span></span>
+                    </div>
+                    <h2 class="scr-title">Pilih Adab yang Benar</h2>
+                    <p class="scr-sub">Ada 8 kejadian sehari-hari. Pilih jawaban yang paling sopan dan benar ya. Setiap jawaban benar dapat 100 poin.</p>
+                    <div id="adPlay">
+                      <div class="q-count" id="adCount">Soal 1 dari 8</div>
+                      <div class="track"><div class="fill" id="adProg" style="width:12.5%"></div></div>
+                      <div class="ad-scene">
+                        <span class="a-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="adIcoUse" href="#i-heart"/></svg></span>
+                        <p id="adSceneText"></p>
+                      </div>
+                      <div class="ad-opts" id="adOpts"></div>
+                      <div class="feedback" id="adFb" role="status"></div>
+                      <button class="btn-main mt12" type="button" id="adNext" disabled>Soal berikutnya</button>
+                    </div>
+                    <div class="ad-done" id="adDone" hidden>
+                      <p class="big">Masya Allah, selesai!</p>
+                      <p id="adDoneText"></p>
+                      <button class="btn-main mt12" type="button" id="adAgain">Main lagi</button>
+                    </div>
+                    <button class="link-btn" type="button" data-goto="games">Kembali ke Games</button>
                   </div>
                 </div>
 
@@ -8327,6 +8489,213 @@
         $$(".kq-opt").forEach(function(o){ o.classList.remove("sel", "right", "wrong"); });
         var fb = $("#kuisFb"); fb.className = "feedback"; fb.textContent = "";
       });
+
+      /* --- berhitung islami: tambah & kurang ditemani gambar
+         kurma, masjid, dan bintang (ilustrasi faceless) --- */
+      var HT_ICONS = {
+        kurma: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 13C16 6 9 5 4 9c6 1 12 3 16 6M26 13c5-7 12-9 18-6-6 2-12 4-16 7" fill="#58CC02"/><path d="M24 6c1 3 0 6-2 8" stroke="#2E7D32" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="16" cy="25" rx="6" ry="9" fill="#92400E"/><ellipse cx="32" cy="25" rx="6" ry="9" fill="#B45309"/><ellipse cx="24" cy="31" rx="6.5" ry="10" fill="#78350F"/><ellipse cx="14" cy="22" rx="1.8" ry="3.4" fill="#D97706" opacity=".6"/><ellipse cx="22" cy="27" rx="1.8" ry="3.6" fill="#D97706" opacity=".5"/></svg>',
+        masjid: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2v4" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><path d="M27 3.5a3.4 3.4 0 1 1 2.6 4.2A4.2 4.2 0 1 0 27 3.5z" fill="#FFC107"/><path d="M24 7c5 4 8 7.5 8 12H16c0-4.5 3-8 8-12z" fill="#F97316"/><rect x="12" y="19" width="24" height="4" rx="2" fill="#FB923C"/><rect x="10" y="23" width="28" height="17" rx="2" fill="#FFEDD5"/><path d="M20 40v-6a4 4 0 0 1 8 0v6z" fill="#EA580C"/><rect x="3" y="15" width="4.5" height="25" rx="2.2" fill="#FDBA74"/><rect x="40.5" y="15" width="4.5" height="25" rx="2.2" fill="#FDBA74"/><circle cx="5.2" cy="12.5" r="3" fill="#F97316"/><circle cx="42.8" cy="12.5" r="3" fill="#F97316"/></svg>',
+        bintang: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5.6 12.3 13.4 1.5-9.9 9.1 2.7 13.1L24 33.4 12.2 40l2.7-13.1L5 17.8l13.4-1.5z" fill="#FFC107" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/></svg>'
+      };
+      var HT_Q = [
+        { t:"kurma", a:3, b:2, op:"+", word:"Ada 3 kurma di piring. Ibu menambahkan 2 kurma lagi. Sekarang ada berapa kurma di piring?" },
+        { t:"bintang", a:4, b:3, op:"+", word:"Di langit malam terlihat 4 bintang. Lalu muncul 3 bintang lagi. Semua bintang ada berapa?" },
+        { t:"masjid", a:5, b:4, op:"+", word:"Di kotamu ada 5 masjid. Dibangun lagi 4 masjid baru. Sekarang ada berapa masjid?" },
+        { t:"kurma", a:7, b:3, op:"-", word:"Ada 7 kurma untuk berbuka puasa. Kamu memakan 3 kurma. Sisa kurma ada berapa?" },
+        { t:"bintang", a:9, b:4, op:"-", word:"Ada 9 bintang di gambar. Tertutup awan 4 bintang. Bintang yang masih terlihat ada berapa?" },
+        { t:"masjid", a:6, b:3, op:"+", word:"Dalam perjalanan kamu melewati 6 masjid, lalu 3 masjid lagi. Semua masjid yang kamu lewati ada berapa?" },
+        { t:"kurma", a:8, b:5, op:"+", word:"Ayah membeli 8 kurma, lalu membeli lagi 5 kurma. Semua kurma ayah ada berapa?" },
+        { t:"bintang", a:10, b:6, op:"-", word:"Ada 10 bintang di langit. 6 bintang tertutup awan tebal. Bintang yang masih terlihat ada berapa?" }
+      ];
+      var htIdx = 0, htScore = 0, htSel = null, htChecked = false, htCoinGiven = false;
+      function htGroup(n, type, off){
+        var h = '<div class="ht-group' + (off ? " off" : "") + '">';
+        for(var i = 0; i < n; i++){ h += HT_ICONS[type]; }
+        return h + "</div>";
+      }
+      function htRender(){
+        var q = HT_Q[htIdx];
+        htSel = null; htChecked = false;
+        $("#htCount").textContent = "Soal " + (htIdx + 1) + " dari " + HT_Q.length;
+        $("#htProg").style.width = ((htIdx + 1) / HT_Q.length * 100) + "%";
+        $("#htScore").textContent = htScore;
+        $("#htVisual").innerHTML = htGroup(q.a, q.t, false) + '<span class="ht-op">' + (q.op === "+" ? "+" : "−") + "</span>" + htGroup(q.b, q.t, q.op === "-");
+        $("#htEq").innerHTML = q.a + " " + (q.op === "+" ? "+" : "−") + " " + q.b + ' = <span class="q">?</span>';
+        $("#htWord").textContent = q.word;
+        var ans = q.op === "+" ? q.a + q.b : q.a - q.b;
+        var opts = [ans, ans + 1, ans + 2];
+        if(htIdx % 2 === 1 && ans - 1 >= 0){ opts[2] = ans - 1; }
+        for(var i = opts.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1)), tmp = opts[i];
+          opts[i] = opts[j]; opts[j] = tmp;
+        }
+        var box = $("#htOpts");
+        box.innerHTML = "";
+        opts.forEach(function(v){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ht-opt";
+          b.textContent = v;
+          b.setAttribute("data-v", v);
+          b.addEventListener("click", function(){
+            if(htChecked){ return; }
+            htSel = v;
+            $$("#htOpts .ht-opt").forEach(function(x){ x.classList.remove("sel"); });
+            b.classList.add("sel");
+            $("#htCheck").disabled = false;
+          });
+          box.appendChild(b);
+        });
+        var fb = $("#htFb");
+        fb.className = "feedback";
+        fb.textContent = "";
+        $("#htCheck").hidden = false;
+        $("#htCheck").disabled = true;
+        $("#htNext").hidden = true;
+        $("#htReset").hidden = true;
+      }
+      $("#htCheck").addEventListener("click", function(){
+        if(htSel === null || htChecked){ return; }
+        var q = HT_Q[htIdx];
+        var ans = q.op === "+" ? q.a + q.b : q.a - q.b;
+        htChecked = true;
+        var right = htSel === ans;
+        $$("#htOpts .ht-opt").forEach(function(x){
+          var v = parseInt(x.getAttribute("data-v"), 10);
+          if(v === ans){ x.classList.add("right"); }
+          else if(v === htSel){ x.classList.add("wrong"); }
+          x.classList.remove("sel");
+        });
+        if(right){ htScore += 100; $("#htScore").textContent = htScore; }
+        var fb = $("#htFb");
+        fb.className = "feedback on " + (right ? "good" : "bad");
+        fb.textContent = right
+          ? "Betul! " + q.a + " " + (q.op === "+" ? "+" : "−") + " " + q.b + " = " + ans + ". Kamu hebat berhitungnya."
+          : "Belum tepat. Jawabannya " + ans + ". Hitung gambarnya pelan-pelan ya, " + q.a + " " + (q.op === "+" ? "ditambah" : "dikurang") + " " + q.b + " sama dengan " + ans + ".";
+        $("#htCheck").hidden = true;
+        var nx = $("#htNext");
+        nx.textContent = htIdx < HT_Q.length - 1 ? "Soal berikutnya" : "Lihat hasil akhir";
+        nx.hidden = false;
+      });
+      $("#htNext").addEventListener("click", function(){
+        if(htIdx < HT_Q.length - 1){ htIdx++; htRender(); return; }
+        var fb = $("#htFb");
+        fb.className = "feedback on good";
+        fb.textContent = "Selesai! Skor akhir kamu " + htScore + " dari " + (HT_Q.length * 100) + ". " +
+          (htScore === HT_Q.length * 100 ? "Sempurna, semua jawaban benar! +25 koin." : "Terus berlatih ya, kamu pasti bisa lebih baik.");
+        if(htScore === HT_Q.length * 100 && !htCoinGiven){ htCoinGiven = true; addCoins(25); }
+        $("#htNext").hidden = true;
+        $("#htReset").hidden = false;
+      });
+      $("#htReset").addEventListener("click", function(){
+        htIdx = 0; htScore = 0; htCoinGiven = false;
+        htRender();
+      });
+      htRender();
+
+      /* --- TTS adab: teka-teki silang tema adab sehari-hari,
+         kata salam, jujur, sopan, tolong, dan terima kasih --- */
+      var cwAdabSolved = false;
+      var cwAdabInputs = $$("#cwAdabGrid input");
+      cwAdabInputs.forEach(function(inp, idx){
+        inp.addEventListener("input", function(){
+          inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 1);
+          inp.parentNode.classList.remove("ok", "no");
+          if(inp.value && idx < cwAdabInputs.length - 1){ cwAdabInputs[idx + 1].focus(); }
+        });
+      });
+      $("#cwAdabCheck").addEventListener("click", function(){
+        var right = 0;
+        cwAdabInputs.forEach(function(inp){
+          var ok = inp.value.toUpperCase() === inp.getAttribute("data-ans");
+          inp.parentNode.classList.toggle("ok", ok);
+          inp.parentNode.classList.toggle("no", !ok);
+          if(ok){ right++; }
+        });
+        var fb = $("#cwAdabFb");
+        if(right === cwAdabInputs.length){
+          fb.className = "feedback on good";
+          fb.textContent = "Masya Allah, semua kotak terisi benar! Kamu sudah mengenal kata adab: salam, jujur, sopan, tolong, dan terima kasih. +25 koin.";
+          if(!cwAdabSolved){ cwAdabSolved = true; addCoins(25); }
+        } else {
+          fb.className = "feedback on bad";
+          fb.textContent = "Sudah " + right + " dari " + cwAdabInputs.length + " huruf benar. Kotak yang merah masih salah, coba perbaiki ya.";
+        }
+      });
+      $("#cwAdabReset").addEventListener("click", function(){
+        cwAdabInputs.forEach(function(inp){ inp.value = ""; inp.parentNode.classList.remove("ok", "no"); });
+        var fb = $("#cwAdabFb");
+        fb.className = "feedback";
+        fb.textContent = "";
+        if(cwAdabInputs.length){ cwAdabInputs[0].focus(); }
+      });
+
+      /* --- adab sehari-hari: pilih adab yang benar, dengan skor --- */
+      var ADAB_Q = [
+        { ico:"i-hand-heart", text:"Makanan lezat sudah siap di meja dan kamu lapar sekali. Sebelum makan, apa yang sebaiknya kamu ucapkan?", opts:["Bismillah", "Selamat tinggal", "Permisi saja"], right:0, fb:"Betul! Sebelum makan, ucapkan bismillah dan berdoa dulu, supaya makanan kita jadi berkah." },
+        { ico:"i-users", text:"Kamu bertemu temanmu di jalan saat berangkat mengaji. Apa yang kamu ucapkan kepadanya?", opts:["Diam saja", "Assalamu'alaikum", "Hei, minggir!"], right:1, fb:"Betul! Bertemu teman, ucapkan salam dengan ramah: Assalamu'alaikum." },
+        { ico:"i-heart", text:"Temanmu menolongmu mengambilkan buku yang jatuh. Apa yang kamu ucapkan kepadanya?", opts:["Biasa saja", "Cepat dong", "Terima kasih"], right:2, fb:"Betul! Kepada orang yang menolong kita, ucapkan terima kasih." },
+        { ico:"i-users", text:"Kamu ingin lewat di depan orang yang sedang duduk. Apa yang kamu ucapkan?", opts:["Permisi", "Awas, minggir!", "Diam lalu berlari"], right:0, fb:"Betul! Mau lewat di depan orang, ucapkan permisi dengan sopan." },
+        { ico:"i-check", text:"Kamu tidak sengaja menabrak temanmu sampai bukunya jatuh. Apa yang kamu katakan?", opts:["Salahmu sendiri", "Diam lalu pergi", "Maaf ya"], right:2, fb:"Betul! Kalau berbuat salah, segera minta maaf: Maaf ya." },
+        { ico:"i-moon-star", text:"Malam sudah tiba dan kamu mengantuk. Sebelum tidur, apa yang sebaiknya kamu lakukan?", opts:["Bermain sampai larut", "Membaca doa sebelum tidur", "Langsung tidur tanpa doa"], right:1, fb:"Betul! Sebelum tidur, membaca doa dulu supaya tidur kita dijaga Allah." },
+        { ico:"i-house", text:"Kamu pulang sekolah dan sampai di depan rumah. Saat masuk rumah, apa yang kamu ucapkan?", opts:["Assalamu'alaikum", "Langsung masuk saja", "Halo halo"], right:0, fb:"Betul! Masuk rumah sambil mengucapkan salam: Assalamu'alaikum." },
+        { ico:"i-star", text:"Kamu selesai makan dan perutmu sudah kenyang. Apa yang kamu ucapkan?", opts:["Minta tambah lagi", "Sudah, selesai", "Alhamdulillah"], right:2, fb:"Betul! Setelah makan, ucapkan alhamdulillah sebagai tanda syukur kepada Allah." }
+      ];
+      var adIdx = 0, adScore = 0, adAnswered = false, adCoinGiven = false;
+      function adRender(){
+        var q = ADAB_Q[adIdx];
+        adAnswered = false;
+        $("#adCount").textContent = "Soal " + (adIdx + 1) + " dari " + ADAB_Q.length;
+        $("#adProg").style.width = ((adIdx + 1) / ADAB_Q.length * 100) + "%";
+        $("#adScore").textContent = adScore;
+        $("#adIcoUse").setAttribute("href", "#" + q.ico);
+        $("#adSceneText").textContent = q.text;
+        var box = $("#adOpts");
+        box.innerHTML = "";
+        q.opts.forEach(function(t, i){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "ad-opt";
+          b.textContent = t;
+          b.addEventListener("click", function(){
+            if(adAnswered){ return; }
+            adAnswered = true;
+            var right = i === q.right;
+            if(right){ adScore += 100; $("#adScore").textContent = adScore; }
+            $$("#adOpts .ad-opt").forEach(function(x, xi){
+              if(xi === q.right){ x.classList.add("right"); }
+              else if(xi === i){ x.classList.add("wrong"); }
+              x.disabled = true;
+            });
+            var fb = $("#adFb");
+            fb.className = "feedback on " + (right ? "good" : "bad");
+            fb.textContent = right ? q.fb : "Belum tepat. " + q.fb;
+            var nx = $("#adNext");
+            nx.textContent = adIdx < ADAB_Q.length - 1 ? "Soal berikutnya" : "Lihat hasil akhir";
+            nx.disabled = false;
+          });
+          box.appendChild(b);
+        });
+        var fb = $("#adFb");
+        fb.className = "feedback";
+        fb.textContent = "";
+        $("#adNext").disabled = true;
+      }
+      $("#adNext").addEventListener("click", function(){
+        if(adIdx < ADAB_Q.length - 1){ adIdx++; adRender(); return; }
+        $("#adPlay").hidden = true;
+        $("#adDone").hidden = false;
+        $("#adDoneText").textContent = "Skor akhir kamu " + adScore + " dari " + (ADAB_Q.length * 100) + ". " +
+          (adScore === ADAB_Q.length * 100 ? "Sempurna! Kamu anak yang sopan dan beradab. +25 koin." : "Terus belajar adab yang baik setiap hari ya.");
+        if(adScore === ADAB_Q.length * 100 && !adCoinGiven){ adCoinGiven = true; addCoins(25); }
+      });
+      $("#adAgain").addEventListener("click", function(){
+        adIdx = 0; adScore = 0; adCoinGiven = false;
+        $("#adDone").hidden = true;
+        $("#adPlay").hidden = false;
+        adRender();
+      });
+      adRender();
 
       /* --- doa harian: dibacakan sungguhan lewat suara perangkat (transliterasi) --- */
       $$(".doa-play").forEach(function(b){
