@@ -2589,6 +2589,12 @@
 
       /* --- Dengar Ayat: pilihan qari & pengulangan --- */
       .qari-opt.on{ box-shadow:0 0 0 3px var(--purple), var(--glass-shadow); }
+      .qari-select{ width:100%; min-height:56px; border:none; border-radius:20px; background-color:#FFF7EA;
+        box-shadow:var(--soft); padding:12px 44px 12px 14px; font:inherit; font-size:15px; font-weight:600;
+        color:var(--ink); appearance:none; -webkit-appearance:none; cursor:pointer;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23EA580C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat:no-repeat; background-position:right 16px center; }
+      .qari-select:focus-visible{ outline:3px solid var(--purple); outline-offset:2px; }
 
       /* --- Saran 1–5: qari anak default, Ikuti Aku, streak &
          stiker, dashboard ringkas, offline Juz 30 --- */
@@ -4060,7 +4066,6 @@
                       <div class="seg" data-seg id="hafRepSeg">
                         <button type="button" class="on" data-hrep="1">1x</button><button type="button" data-hrep="3">3x</button><button type="button" data-hrep="0">Terus</button>
                       </div>
-                      <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 0">Suara qari asli. Sumber audio: Archive.org (Muhammad Thoha Al Junayd) dan EveryAyah.com (Al-Husary Muallim &amp; Mishary Alafasy).</p>
                     </div>
                     <div class="bara-row">
                       <svg class="bara-sm"><use href="#bara"/></svg>
@@ -4082,9 +4087,7 @@
                     </div>
                     <h2 class="scr-title" style="text-align:center">Dengar Ayat</h2>
                     <p class="scr-sub" style="text-align:center">Dengarkan bacaan ayatnya. Ayat yang sedang dibaca akan menyala.</p>
-                    <p style="text-align:center;color:var(--muted);font-size:12px;margin:0 0 6px">Suara qari asli. Sumber audio: Archive.org (Muhammad Thoha Al Junayd) dan EveryAyah.com (Al-Husary Muallim &amp; Mishary Alafasy).</p>
-                    <div class="disc" id="disc"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></div>
-                    <div style="text-align:center;margin-top:12px">
+                    <div style="text-align:center;margin-top:14px">
                       <span class="surah-name surah-name-hero" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
                       <div style="color:var(--muted);font-size:14px" id="qariName">Muhammad Thoha Al Junayd</div>
                       <span class="qari-default-pill" id="qariDefaultPill">Qari anak · Default</span>
@@ -4105,18 +4108,15 @@
                     </div>
                     <div class="set-row">
                       <span class="lbl">Pilih Qari</span>
-                      <button class="mode-btn qari-opt on" type="button" data-qari="thoha" data-qari-label="Muhammad Thoha Al Junayd">
-                        <span class="m-ico" style="background:#FFF7EA;color:#EA580C"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
-                        <span><b>Muhammad Thoha Al Junayd</b><span>Qari anak · Default · murattal Juz 30, satu surah penuh · Archive.org</span></span>
-                      </button>
-                      <button class="mode-btn qari-opt" type="button" data-qari="husary" data-qari-label="Al-Husary Muallim">
-                        <span class="m-ico" style="background:#EFFBE5;color:#3E8500"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></span>
-                        <span><b>Al-Husary Muallim</b><span>Guru anak-anak · pelan, ayat per ayat · EveryAyah</span></span>
-                      </button>
-                      <button class="mode-btn qari-opt" type="button" data-qari="alafasy" data-qari-label="Mishary Rashid Alafasy">
-                        <span class="m-ico" style="background:#FFF3D1;color:#B97E00"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg></span>
-                        <span><b>Mishary Rashid Alafasy</b><span>Murattal · merdu dan tenang, ayat per ayat · EveryAyah</span></span>
-                      </button>
+                      <select class="qari-select" id="qariSelect" aria-label="Pilih Qari">
+                        <optgroup label="Anak">
+                          <option value="thoha" selected>Muhammad Thoha Al Junayd · Qari anak · Default · murattal Juz 30, satu surah penuh</option>
+                        </optgroup>
+                        <optgroup label="Dewasa">
+                          <option value="husary">Al-Husary Muallim · Guru anak-anak · pelan, ayat per ayat</option>
+                          <option value="alafasy">Mishary Rashid Alafasy · Murattal · merdu dan tenang, ayat per ayat</option>
+                        </optgroup>
+                      </select>
                     </div>
                     <div class="set-row">
                       <span class="lbl">Ulang ayat</span>
@@ -6399,6 +6399,8 @@
       }
       function syncQariUI(){
         $$(".qari-opt").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-qari") === curQari); });
+        var qSel = $("#qariSelect");
+        if(qSel && qSel.value !== curQari){ qSel.value = curQari; }
         $$("#hafQariSeg button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-hqari") === curQari); });
         var qn = $("#qariName");
         if(qn){ qn.textContent = QARI[curQari].label; }
@@ -6977,7 +6979,7 @@
         var pl = dengarPlaying();
         playIco.innerHTML = '<use href="#i-' + (pl ? "pause" : "play") + '"/>';
         playBtn.setAttribute("aria-label", pl ? "Jeda" : "Putar");
-        disc.classList.toggle("spin", pl);
+        if(disc){ disc.classList.toggle("spin", pl); }
         playWave.classList.toggle("playing", pl);
       }
       function renderDengar(){
@@ -7975,9 +7977,10 @@
          dari Archive.org, Al-Husary Muallim dan Alafasy per
          ayat dari EveryAyah), dan pilihan kecepatan mengatur
          laju putar audio yang sama di Dengar Ayat dan Hafalan. --- */
-      $$(".qari-opt").forEach(function(b){
-        b.addEventListener("click", function(){
-          curQari = b.getAttribute("data-qari");
+      var qariSelect = $("#qariSelect");
+      if(qariSelect){
+        qariSelect.addEventListener("change", function(){
+          curQari = qariSelect.value;
           var wasPlaying = dengarPlaying();
           if(!dAudio.paused){ dAudio.pause(); }
           dAudio.removeAttribute("data-src");
@@ -7985,7 +7988,7 @@
           syncQariUI();
           dengarLoad(wasPlaying);
         });
-      });
+      }
       var repStartBtn = $("#repStart");
       if(repStartBtn){
         repStartBtn.addEventListener("click", function(){
