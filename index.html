@@ -527,7 +527,11 @@
       .alert-pop-ico svg{ font-size:34px; }
       .alert-pop-text{ font-size:17px; font-weight:700; color:var(--ink); margin:0 0 20px; line-height:1.4; text-wrap:balance; }
       .alert-pop-ok{ width:100%; }
-      .confetti{ position:absolute; border-radius:3px; opacity:.9; z-index:5; }
+      .confetti{ position:absolute; border-radius:3px; opacity:.95; z-index:6; pointer-events:none; will-change:transform,opacity; }
+      /* wadah animasi confetti Lottie di atas kartu/layar pemicu */
+      .confetti-host{ position:relative; }
+      .confetti-lottie{ position:absolute; inset:0; z-index:6; pointer-events:none; }
+      .confetti-lottie svg{ width:100%; height:100%; display:block; }
 
       /* side column + screen index */
       .try-list{ list-style:none; margin:0; padding:0; display:grid; gap:12px; max-width:520px; }
@@ -1732,6 +1736,37 @@
       .tgl-row .grow{ flex:1; min-width:0; }
       .tgl-row b{ font-size:14px; display:block; line-height:1.3; }
       .tgl-row .grow span{ font-size:12px; color:var(--muted); }
+      /* pengaturan target hafalan: target dipilih dulu, level menyesuaikan */
+      .tstep{ font-size:13px; font-weight:700; color:var(--purple-dark); margin:14px 0 8px; }
+      .target-opts{ display:grid; gap:8px; }
+      .target-opt{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff;
+        border:2px solid var(--lav); border-radius:16px; padding:10px 12px; transition:border-color .15s ease, box-shadow .15s ease; }
+      .target-opt .tj{ flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+        background:var(--lav-soft); color:var(--purple-dark); font-size:13px; font-weight:700; line-height:1.15; text-align:center; }
+      .target-opt b{ font-size:14px; display:block; line-height:1.3; }
+      .target-opt .tsub{ font-size:12px; color:var(--muted); font-weight:600; }
+      .target-opt.on{ border-color:var(--purple); box-shadow:0 0 0 4px #FFEDD5, var(--soft); }
+      .target-opt.on .tj{ background:var(--purple); color:#fff; }
+      .target-flex{ display:flex; gap:14px; align-items:flex-start; }
+      .tbull{ position:relative; flex:none; width:96px; height:96px; }
+      .tbull i{ position:absolute; border-radius:50%; border:3px solid var(--lav); background:#fff;
+        display:grid; justify-items:center; align-items:start; font-style:normal; font-weight:700; color:var(--muted); }
+      .tbull .tb-o{ inset:0; font-size:12px; padding-top:5px; }
+      .tbull .tb-m{ inset:17px; font-size:12px; padding-top:4px; }
+      .tbull .tb-c{ inset:34px; font-size:13px; color:var(--purple-dark); align-items:center; padding-top:0; }
+      .tbull[data-sel="30"] .tb-c, .tbull[data-sel="29"] .tb-m, .tbull[data-sel="28"] .tb-o{ background:var(--purple); border-color:var(--purple); color:#fff; }
+      .target-info{ flex:1; min-width:0; }
+      .target-info b{ font-size:15px; display:block; }
+      .target-info>span{ font-size:12px; color:var(--muted); font-weight:600; display:block; margin-bottom:6px; }
+      .req-list{ list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+      .req-list li{ display:flex; gap:8px; align-items:flex-start; font-size:13px; font-weight:600; line-height:1.4; }
+      .req-ic{ flex:none; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; margin-top:1px;
+        background:var(--lav); color:var(--muted); }
+      .req-ic svg{ width:12px; height:12px; }
+      .req-list li.done{ color:var(--green-dark); }
+      .req-list li.done .req-ic{ background:var(--green); color:#fff; }
+      .req-list li.now .req-ic{ background:var(--purple); color:#fff; }
+      .req-list small{ display:block; font-size:11px; color:var(--muted); font-weight:600; }
       .switch{ width:52px; height:30px; border-radius:999px; border:none; background:#FFEDD5; position:relative;
         flex:none; transition:background .2s ease; padding:0; }
       .switch::after{ content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
@@ -2481,8 +2516,8 @@
     <style>
       /* ============================================================
          FITUR MUSHAF MADRASY + PENYEMPURNAAN (blok terakhir)
-         - Kurikulum hafalan per level: materi yang bisa dimainkan
-           hanya di level anak; level di atasnya terkunci.
+         - Kurikulum hafalan per level: semua materi bisa dibuka,
+           level hanya panduan urutan belajar (tidak dikunci).
          - Pencapaian interaktif: kartu ringkasan Beranda 6 item
            bergaya gradien cerah, halaman koleksi 12 bintang dan
            lencana yang bisa diketuk untuk info.
@@ -2554,6 +2589,71 @@
 
       /* --- Dengar Ayat: pilihan qari & pengulangan --- */
       .qari-opt.on{ box-shadow:0 0 0 3px var(--purple), var(--glass-shadow); }
+
+      /* --- Saran 1–5: qari anak default, Ikuti Aku, streak &
+         stiker, dashboard ringkas, offline Juz 30 --- */
+      .qari-default-pill{ display:inline-block; background:var(--glass-accent); color:#fff;
+        font-size:11px; font-weight:700; border-radius:999px; padding:3px 10px; margin-left:8px;
+        vertical-align:2px; border:var(--glass-accent-border); white-space:nowrap; }
+      .ikuti-card{ padding:16px; margin-top:12px; }
+      .ikuti-head{ display:flex; align-items:center; gap:10px; }
+      .ikuti-ico{ width:40px; height:40px; flex:none; border-radius:14px; display:grid; place-items:center;
+        background:#FFF7EA; color:#EA580C; }
+      .ikuti-ico svg{ width:21px; height:21px; }
+      .ikuti-head b{ font-size:15px; display:block; line-height:1.25; }
+      .ikuti-head span span{ font-size:12px; color:var(--muted); font-weight:700; }
+      .ikuti-step-lbl{ margin-left:auto; flex:none; font-size:11px; font-weight:700; color:var(--purple-dark);
+        background:var(--lav-soft); border-radius:999px; padding:4px 10px; white-space:nowrap; }
+      .ikuti-steps{ display:flex; gap:6px; list-style:none; margin:14px 0 0; padding:0; }
+      .ikuti-steps li{ flex:1; display:flex; flex-direction:column; align-items:center; gap:5px;
+        font-size:11px; font-weight:700; color:var(--muted); text-align:center; line-height:1.3; }
+      .ikuti-steps li b{ width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+        background:var(--lav); color:#C08552; font-size:13px; }
+      .ikuti-steps li.on{ color:var(--purple-dark); }
+      .ikuti-steps li.on b{ background:var(--glass-accent); color:#fff; }
+      .ikuti-steps li.done{ color:var(--green-dark); }
+      .ikuti-steps li.done b{ background:var(--green); color:#fff; }
+      .ikuti-desc{ font-size:13px; color:var(--muted); line-height:1.55; margin:12px 0 0; text-wrap:pretty; }
+      .ikuti-card .btn-main{ margin-top:12px; min-height:50px; font-size:16px; }
+      .ikuti-card .btn-soft{ width:100%; margin-top:10px; }
+      .ikuti-card .btn-soft:disabled{ opacity:.45; box-shadow:none; cursor:not-allowed; }
+      .compare-row{ display:flex; align-items:center; gap:10px; background:var(--lav-soft);
+        border-radius:14px; padding:10px 12px; margin-top:10px; }
+      .compare-row span{ flex:1; min-width:0; }
+      .compare-row b{ font-size:13px; display:block; line-height:1.3; }
+      .compare-row span span{ font-size:11px; color:var(--muted); font-weight:700; }
+      .compare-row button{ flex:none; border:none; background:#fff; color:var(--purple-dark);
+        border-radius:999px; min-height:38px; padding:0 14px; font-size:13px; box-shadow:var(--soft);
+        display:inline-flex; align-items:center; gap:6px; }
+      .compare-row button svg{ width:15px; height:15px; }
+      .compare-row button:disabled{ opacity:.45; box-shadow:none; cursor:not-allowed; }
+      .streak-card{ padding:16px; margin-top:12px; }
+      .streak-days{ display:flex; justify-content:space-between; gap:4px; margin-top:12px; }
+      .streak-day{ display:flex; flex-direction:column; align-items:center; gap:5px;
+        font-size:11px; font-weight:700; color:var(--muted); }
+      .streak-day i{ width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+        background:var(--lav); color:#C08552; font-style:normal; }
+      .streak-day i svg{ width:17px; height:17px; }
+      .streak-day.done i{ background:linear-gradient(135deg,#FB923C,#F97316); color:#fff; }
+      .streak-day.today i{ box-shadow:0 0 0 3px var(--yellow); }
+      .streak-reward{ display:flex; align-items:center; gap:10px; background:var(--yellow-soft);
+        border-radius:14px; padding:10px 12px; margin-top:14px; }
+      .streak-reward .sr-ico{ width:38px; height:38px; flex:none; border-radius:12px; display:grid;
+        place-items:center; background:#fff; color:#B97E00; }
+      .streak-reward .sr-ico svg{ width:21px; height:21px; }
+      .streak-reward span{ flex:1; min-width:0; }
+      .streak-reward b{ font-size:13px; display:block; line-height:1.3; }
+      .streak-reward span span{ font-size:11px; color:#7A5200; font-weight:700; }
+      .streak-reward button{ flex:none; border:none; background:var(--purple); color:#fff;
+        border-radius:999px; min-height:38px; padding:0 14px; font-size:13px; white-space:nowrap; }
+      .streak-reward button.claimed{ background:var(--green); }
+      .sticker-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+      .dash-brief p{ font-size:14px; line-height:1.55; margin:0 0 8px; text-wrap:pretty; }
+      .dash-brief p:last-child{ margin-bottom:0; }
+      .dash-brief b{ color:var(--purple-dark); }
+      .offline-card{ padding:6px 16px; margin-bottom:12px; }
+      .offline-juz30{ display:inline-block; background:#EFFBE5; color:var(--green-dark);
+        font-size:11px; font-weight:700; border-radius:999px; padding:3px 10px; margin-left:8px; vertical-align:2px; white-space:nowrap; }
       .rep-status{ display:flex; align-items:center; justify-content:center; gap:8px;
         margin:12px 0 0; font-size:14px; font-weight:700; color:var(--purple-dark); }
       .rep-status[hidden]{ display:none; }
@@ -3074,6 +3174,13 @@
       .star-slot.empty{ color:#D97706; }
       svg[style*="#FED7AA"]{ color:#E8930C !important; }
       .round-btn{ color:#9A3412; }
+
+      /* --- Ekspansi 30 Juz: penanda juz tujuan dari peta
+         Beranda, dan baris juz di Beranda --- */
+      .surah-lvl-label.juz-flash{ background:#FFF3D1; border-radius:12px;
+        box-shadow:0 0 0 6px #FFF3D1; }
+      .juz-row .mini-track{ margin-top:6px; }
+      .juz-row > svg{ flex:none; }
     </style>
   </head>
   <body>
@@ -3509,9 +3616,13 @@
                 <div class="splash-logo">
                 <svg class="qurra-svg" viewBox="0 0 821.77 788.64" aria-hidden="true" focusable="false">
                   <defs>
+                    <linearGradient id="qurraOrangeGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F97316"/>
+                      <stop offset="100%" stop-color="#EA580C"/>
+                    </linearGradient>
                     <style>
                       .cls-1 {
-                        fill: #5ca330;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13 {
@@ -3519,11 +3630,11 @@
                       }
 
                       .cls-2 {
-                        fill: #ea9010;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-3 {
-                        fill: #f23961;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-4 {
@@ -3531,7 +3642,7 @@
                       }
 
                       .cls-5 {
-                        fill: #059fa7;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-6 {
@@ -3539,31 +3650,31 @@
                       }
 
                       .cls-7 {
-                        fill: #804fab;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-8 {
-                        fill: #0e9295;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-9 {
-                        fill: #e33d60;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-10 {
-                        fill: #7f4ca9;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-11 {
-                        fill: #fdb103;
+                        fill: #FDB000;
                       }
 
                       .cls-12 {
-                        fill: #66ab36;
+                        fill: url(#qurraOrangeGrad);
                       }
 
                       .cls-13 {
-                        fill: #fdb000;
+                        fill: url(#qurraOrangeGrad);
                       }
                     </style>
                   </defs>
@@ -3595,7 +3706,7 @@
                     </g>
                   </g>
                   <g>
-                    <g class="ql ql1"><path class="cls-5" d="M132,479C198,479 258,530 260,595C262,660 204,715 128,715C56,715 1,664 0,599C0,534 60,479 132,479Z M142.74,670.35c-3.79,2.8-15.52,4.93-21.22,5.15-51.52,1.86-80.14-65.59-41.29-108.08,40.14-43.91,104.43-16.99,98.21,43-.55,5.31-2.73,17.04-5.23,20.81-2.5-.97-4.34-2.58-7.74-3.5-15.62-4.22-30.7,9.85-28.78,26.13.8,6.8,4.11,11.3,6.07,16.51h0l-.02-.02Z"/><path class="cls-5" d="M152.4,664.9L226.4,732.9A23,23 0 0 0 257.6,699.1L183.6,631.1A23,23 0 0 1 152.4,664.9Z"/></g>
+                    <g class="ql ql1"><path class="cls-5" d="M142.74,670.35c-3.79,2.8-15.52,4.93-21.22,5.15-51.52,1.86-80.14-65.59-41.29-108.08,40.14-43.91,104.43-16.99,98.21,43-.55,5.31-2.73,17.04-5.23,20.81-2.5-.97-4.34-2.58-7.74-3.5-15.62-4.22-30.7,9.85-28.78,26.13.8,6.8,4.11,11.3,6.07,16.51h0l-.02-.02ZM170.16,717.11l9.13,11.01c4.17,4.54,10.49,10.84,15.28,14.68,1.91,1.53,3.64,2.87,5.71,4.27,4.07,2.77,7.73,5.16,12.52,7.47,19.79,9.57,48.25,12.6,60.8-3.77,14.11-18.4,9.18-45.5-9.39-54.15-5.26-2.45-9.95-2.95-16.17-3.75-10.49-1.36-21.8-3.92-30.65-9.37l-8.95-6.27c-1.22-.92-2.03-1.41-2.73-2.53l6.44-7.51c5.87-7.19,12.8-17.48,17.13-25.88,6.33-12.32,11.45-28.05,12.94-43.93,3.12-33.28-7.71-61.96-28.71-84.62-1.21-1.31-2.18-2.23-3.54-3.42-9.8-8.53-16.84-14.19-29.75-20.18-49.76-23.04-101.17-4.71-136.74,28.44-1.47,1.37-1.63,2.06-3.42,3.52l-6.84,7.49c-3.54,4.56-5.82,6.69-9.47,12.25-18.02,27.45-26.75,54.25-22.86,89.06,2.43,21.75,11.01,45.07,24.47,61,9.02,10.68,18.28,19.46,30.55,26.35,32.4,18.23,70.27,18.87,104.36,4.37,3.35-1.42,6.75-3.39,9.9-4.58h0l-.03.02Z"/></g>
                     <g class="ql ql2"><path class="cls-3" d="M276.65,537.36c-16,3.45-21.7,14.61-25.69,31.02-11.61,47.75-12.15,99.73,30.02,126.6,11.8,7.52,26.8,12,43.61,12.94,31.12,1.74,61.32-9.35,74.38-38.45,6.07-13.49,9.23-30.08,10.34-46.44.85-12.47,2.6-43.22-.89-53.76-8.09-24.47-41.04-25.09-52.46-7.07-10.71,16.89,3.08,49.81-7.47,75.9-3.03,7.49-6.67,12.2-12.95,15.28-6.97,3.42-16.37,2.9-22.66-1.14-19.81-12.74-13.42-44.91-8.75-66.32,3.3-15.1,9.13-32.51-4.91-43.37-5.3-4.09-14.18-7.01-22.56-5.2h0Z"/></g>
                     <g class="ql ql3"><path class="cls-13" d="M462.04,557.27c-.52-26.83-35.73-27.37-43.62-3.74-2.78,8.31-2.53,27.8-2.9,37.76-1.11,29.98-1.16,48.1.64,78.2.79,13.16,1.53,25.12,9.47,31.42,8.13,6.45,18.82,9.23,31.71,5.75,10.99-2.98,17.19-10.88,16.31-24.6-1.47-22.98-14.43-71.8,9.13-82.4,14.04-6.32,21.85,3.42,34.52.69,22.96-4.98,32.18-46.09,1.04-60.78-18.12-8.56-38.19-.6-51.27,12.7l-5.04,5.01h.02Z"/></g>
                     <g class="ql ql4"><path class="cls-12" d="M591.92,549.44c.45-27.95-36.2-29.81-45.3-5.51-3.2,8.55-3.65,28.88-4.41,39.22-2.26,31.19-2.98,50.04-2.23,81.47.34,13.73.67,26.23,8.7,33.08,8.23,7.02,19.26,10.32,32.81,7.16,11.55-2.7,18.3-10.69,17.9-25.02-.69-23.98-12.38-75.31,12.57-85.47,14.87-6.05,22.62,4.37,35.93,1.98,24.1-4.34,35.21-46.81,3.34-63.27-18.55-9.59-39.75-2.03-53.86,11.33l-5.45,5.03h0v.02Z"/></g>
@@ -3792,8 +3903,29 @@
                       <span><b>Streak 7 hari</b><span>Tantangan hari ini: Surah Al-Ikhlas</span></span>
                     </button>
                     </div>
+                    <div class="card streak-card" id="streakCard">
+                      <div class="ikuti-head">
+                        <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span>
+                        <span style="flex:1;min-width:0"><b style="font-size:15px;display:block;line-height:1.25">Streak &amp; Hadiah Harian</b><span style="font-size:12px;color:var(--muted);font-weight:700">Belajar tiap hari, kumpulkan stiker tiap 7 hari</span></span>
+                        <span class="ikuti-step-lbl">7 dari 7 hari</span>
+                      </div>
+                      <div class="streak-days" aria-label="Streak 7 hari penuh">
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sen</span>
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sel</span>
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Rab</span>
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Kam</span>
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Jum</span>
+                        <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sab</span>
+                        <span class="streak-day done today"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></i>Min</span>
+                      </div>
+                      <div class="streak-reward">
+                        <span class="sr-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-award"/></svg></span>
+                        <span><b>Stiker Pejuang Seminggu</b><span>Hadiah streak 7 hari · menunggu diklaim</span></span>
+                        <button type="button" id="stickerClaimBtn">Klaim stiker</button>
+                      </div>
+                    </div>
                     <h3 class="map-sec-title">Hafalan Al-Qur'an</h3>
-                    <p class="map-sec-sub">Ini jalan hafalanmu. Selesaikan satu surah demi satu surah, kumpulkan bintangnya.</p>
+                    <p class="map-sec-sub">Ini jalan hafalanmu sebagai panduan. Kamu boleh mulai dari surah mana pun, kumpulkan bintangnya.</p>
                     <div class="map-zone" id="mapZone">
                       <div class="duo-banner unit-banner" id="mapUnitBanner">
                         <span class="unit-txt"><b id="unitBannerTitle">Unit 1 · Level 1 Pemula</b><span id="unitBannerSub">Surah Al-Fatihah dan Al-Ikhlas</span></span>
@@ -3818,9 +3950,9 @@
                           <span class="ringwrap"><svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="ring-bg" cx="44" cy="44" r="39"/><circle class="ring-fg" cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span class="ball"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span></span>
                           <small>Al-Falaq · Sambung Ayat</small>
                         </button>
-                        <button class="node locked" type="button" style="left:50%; top:69%" data-node="nas" id="nodeNas">
-                          <span class="ringwrap"><svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="ring-bg" cx="44" cy="44" r="39"/><circle class="ring-fg" cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span class="ball"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg></span></span>
-                          <small>An-Nas · Terkunci</small>
+                        <button class="node next" type="button" style="left:50%; top:69%" data-node="nas" id="nodeNas">
+                          <span class="ringwrap"><svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="ring-bg" cx="44" cy="44" r="39"/><circle class="ring-fg" cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><span class="ball"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span></span>
+                          <small>An-Nas · Bisa dimulai</small>
                         </button>
                       </div>
                     </div>
@@ -3832,11 +3964,11 @@
                     <div class="menu-pendukung">
                       <button class="row-card" type="button" data-goto="kurikulum">
                         <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-list"/></svg></span>
-                        <span><b>Kurikulum Hafalan</b><span>Materi sesuai levelmu, per level</span></span>
+                        <span><b>Kurikulum Hafalan</b><span>Materi sesuai levelmu dan 30 juz</span></span>
                       </button>
                       <button class="row-card" type="button" data-goto="sertifikat">
                         <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-award"/></svg></span>
-                        <span><b>Sertifikatku</b><span id="certHomeNote">1 sertifikat didapat, 2 lagi menunggu</span></span>
+                        <span><b>Sertifikatku</b><span id="certHomeNote">1 sertifikat didapat, 3 lagi menunggu</span></span>
                       </button>
                     </div>
 
@@ -3847,32 +3979,16 @@
                 <div class="view" data-view="surah">
                   <div class="pad pad-nav">
                     <h2 class="scr-title">Daftar Surah</h2>
-                    <p class="scr-sub">Pilih satu surah, lalu mulai belajar.</p>
+                    <p class="scr-sub">Semua 114 surah dari 30 juz ada di sini, disusun per juz. Pilih satu surah, lalu mulai belajar.</p>
                     <div class="searchbar"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="surahSearch" type="search" placeholder="Cari surah…" aria-label="Cari surah" autocomplete="off" /></div>
-                    <p class="surah-lvl-label" id="surahLvl1Label">Level 1 · Pemula · level kamu sekarang</p>
-                    <button class="row-card" type="button" data-open-node="fatihah" data-surah-name="al-fatihah">
-                      <span class="num">1</span>
-                      <span><b>Al-Fatihah</b><span>7 ayat · Tuntas</span><span class="mini-track"><span class="mini-fill" style="width:100%"></span></span></span>
-                      <span class="surah-name" role="img" aria-label="Surah Al-Fatihah">surah001</span>
-                    </button>
-                    <button class="row-card" type="button" data-open-node="ikhlas" data-surah-name="al-ikhlas">
-                      <span class="num">112</span>
-                      <span><b>Al-Ikhlas</b><span id="surahIkhlasStatus">4 ayat · Sedang dipelajari</span><span class="mini-track"><span class="mini-fill" id="surahIkhlasFill" style="width:50%"></span></span></span>
-                      <span class="surah-name" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
-                    </button>
-                    <p class="surah-lvl-label" id="surahLvl2Label">Level 2 · Dasar · terbuka setelah Level 1 tuntas</p>
-                    <button class="row-card" type="button" data-open-node="falaq" data-surah-name="al-falaq">
-                      <span class="num">113</span>
-                      <span><b>Al-Falaq</b><span>5 ayat · Berikutnya</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
-                      <span class="surah-name" role="img" aria-label="Surah Al-Falaq">surah113</span>
-                    </button>
-                    <button class="row-card" type="button" data-node="nas" data-surah-name="an-nas">
-                      <span class="num">114</span>
-                      <span><b>An-Nas</b><span>6 ayat · Terkunci</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
-                      <span class="surah-name" role="img" aria-label="Surah An-Nas">surah114</span>
-                    </button>
                     <p id="surahEmpty" style="display:none;color:var(--muted);font-size:14px;margin:4px 0 12px">Surahnya belum ketemu. Coba kata lain ya.</p>
-                    <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:2px 0 0">Surah yang sudah tuntas, seperti Al-Fatihah, tetap bisa dibuka dan dimainkan lagi kapan saja, progress dan bintangnya tetap tersimpan. Al-Falaq terbuka setelah Al-Ikhlas selesai, dan An-Nas masih terkunci.</p>
+                    <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:2px 0 0">Surah yang sudah tuntas, seperti Al-Fatihah, tetap bisa dibuka dan dimainkan lagi kapan saja, progress dan bintangnya tetap tersimpan. Semua surah, termasuk Al-Falaq dan An-Nas, bisa dibuka dan dimulai kapan saja, urutan di peta hanya panduan.</p>
+                    <div class="card offline-card" id="offlineCard">
+                      <div class="set-line"><b>Offline · Juz 30<span class="offline-juz30" id="juz30OfflineBadge">Siap offline</span></b><span id="juz30OfflineLbl">37 surah tersimpan</span></div>
+                      <div class="set-line"><b>Juz 1–29</b><span>Segera · masih perlu internet</span></div>
+                      <button class="btn-soft mt12" type="button" id="juz30DlBtn" style="width:100%"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span id="juz30DlLbl">Juz 30 sudah tersimpan offline</span></button>
+                      <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 6px">Juz 30 diunduh lebih dulu supaya Zahra bisa hafalan tanpa internet. Juz lainnya menyusul satu per satu.</p>
+                    </div>
                   </div>
                 </div>
 
@@ -3896,9 +4012,55 @@
                       <div class="wave" id="qariWave" aria-hidden="true"></div>
                     </div>
                     <div class="tool-grid">
-                      <button class="btn-soft" type="button" id="qariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Dengar</button>
+                      <button class="btn-soft" type="button" id="qariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariBtnIco" href="#i-play"/></svg><span id="qariBtnLbl">Dengar</span></button>
                       <button class="btn-soft" type="button" id="hideBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg><span id="hideLbl">Sembunyikan</span></button>
                       <button class="btn-soft" type="button" id="recBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="recLbl">Rekam</span></button>
+                    </div>
+                    <div class="card ikuti-card" id="ikutiCard">
+                      <div class="ikuti-head">
+                        <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>
+                        <span style="flex:1;min-width:0"><b>Mode Ikuti Aku</b><span>Dengar pelan, tirukan, lalu bandingkan</span></span>
+                        <span class="ikuti-step-lbl" id="ikutiStepLbl">Langkah 1 dari 3</span>
+                      </div>
+                      <ol class="ikuti-steps">
+                        <li id="ikutiStep1" class="on"><b>1</b><span>Dengar pelan</span></li>
+                        <li id="ikutiStep2"><b>2</b><span>Tirukan &amp; rekam</span></li>
+                        <li id="ikutiStep3"><b>3</b><span>Bandingkan</span></li>
+                      </ol>
+                      <p class="ikuti-desc" id="ikutiDesc">Ketuk Putar Pelan, qari anak akan membaca ayat ini perlahan. Dengarkan baik-baik ya.</p>
+                      <button class="btn-main" type="button" id="ikutiPlayBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Putar pelan · Qari anak</button>
+                      <button class="btn-soft" type="button" id="ikutiRecBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="ikutiRecLbl">Rekam tiruanku</span></button>
+                      <div id="ikutiCompare" hidden>
+                        <div class="compare-row">
+                          <span><b>Bacaan qari</b><span>Al-Ikhlas ayat 1 · Thoha Anak, pelan</span></span>
+                          <button type="button" id="ikutiPlayQariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar</button>
+                        </div>
+                        <div class="compare-row">
+                          <span><b>Rekamanku</b><span id="ikutiRecStatus">Belum direkam</span></span>
+                          <button type="button" id="ikutiPlayMineBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Dengarkan</button>
+                        </div>
+                        <button class="btn-main" type="button" id="ikutiCompareBtn" disabled>Bandingkan bacaanku</button>
+                        <div class="feedback" id="ikutiFb" role="status"></div>
+                      </div>
+                    </div>
+                    <div class="set-row">
+                      <span class="lbl">Pilih Qari<span class="qari-default-pill">Default: Thoha Anak</span></span>
+                      <div class="seg" data-seg id="hafQariSeg">
+                        <button type="button" class="on" data-hqari="thoha">Thoha Anak</button><button type="button" data-hqari="husary">Husary Muallim</button><button type="button" data-hqari="alafasy">Alafasy</button>
+                      </div>
+                    </div>
+                    <div class="set-row">
+                      <span class="lbl">Kecepatan</span>
+                      <div class="seg" data-seg id="hafSpeedSeg">
+                        <button type="button" data-hspeed="0.75">Lambat</button><button type="button" class="on" data-hspeed="1">Normal</button><button type="button" data-hspeed="1.25">Cepat</button>
+                      </div>
+                    </div>
+                    <div class="set-row">
+                      <span class="lbl">Ulangi Ayat</span>
+                      <div class="seg" data-seg id="hafRepSeg">
+                        <button type="button" class="on" data-hrep="1">1x</button><button type="button" data-hrep="3">3x</button><button type="button" data-hrep="0">Terus</button>
+                      </div>
+                      <p style="color:var(--muted);font-size:12px;line-height:1.6;margin:10px 0 0">Suara qari asli. Sumber audio: Archive.org (Muhammad Thoha Al Junayd) dan EveryAyah.com (Al-Husary Muallim &amp; Mishary Alafasy).</p>
                     </div>
                     <div class="bara-row">
                       <svg class="bara-sm"><use href="#bara"/></svg>
@@ -3920,38 +4082,40 @@
                     </div>
                     <h2 class="scr-title" style="text-align:center">Dengar Ayat</h2>
                     <p class="scr-sub" style="text-align:center">Dengarkan bacaan ayatnya. Ayat yang sedang dibaca akan menyala.</p>
-                    <p style="text-align:center;color:var(--muted);font-size:12px;margin:0 0 6px">Di contoh ini, suara bacaannya masih contoh, belum rekaman qari asli.</p>
-                    <div class="disc spin" id="disc"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></div>
+                    <p style="text-align:center;color:var(--muted);font-size:12px;margin:0 0 6px">Suara qari asli. Sumber audio: Archive.org (Muhammad Thoha Al Junayd) dan EveryAyah.com (Al-Husary Muallim &amp; Mishary Alafasy).</p>
+                    <div class="disc" id="disc"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></div>
                     <div style="text-align:center;margin-top:12px">
                       <span class="surah-name surah-name-hero" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
-                      <div style="color:var(--muted);font-size:14px" id="qariName">Qari Anak · Ahmad</div>
+                      <div style="color:var(--muted);font-size:14px" id="qariName">Muhammad Thoha Al Junayd</div>
+                      <span class="qari-default-pill" id="qariDefaultPill">Qari anak · Default</span>
                     </div>
+                    <p class="q-count" id="dengarAyatLabel" style="margin:10px 0 0">Ayat 2 dari 4 · Surah Al-Ikhlas</p>
                     <div class="ayat-card" style="padding:16px">
                       <div class="ar" id="dengarAr" lang="ar" style="font-size:24px;line-height:1.9">ٱللَّهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱلصَّمَدُ</span><span class="endmark">٢</span></div>
                       <p class="ayat-id" id="dengarId" style="font-size:14px;color:var(--muted);margin-top:4px">&ldquo;Allah tempat meminta segala sesuatu.&rdquo; · Ayat 2</p>
                     </div>
-                    <div class="wave playing" id="playWave"></div>
-                    <div class="time-row"><span id="playTime">01:28</span><span>04:35</span></div>
+                    <div class="wave" id="playWave"></div>
+                    <div class="time-row"><span id="playTime">00:00</span><span id="playDur">00:00</span></div>
                     <div class="transport">
                       <button type="button" id="ayatRepeat" aria-label="Ulang ayat"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-rotate-ccw"/></svg></button>
                       <button type="button" id="ayatPrev" aria-label="Ayat sebelumnya"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
-                      <button type="button" class="play-big" id="playBtn" aria-label="Jeda"><svg class="fa-ic" id="playIco" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></button>
+                      <button type="button" class="play-big" id="playBtn" aria-label="Putar"><svg class="fa-ic" id="playIco" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
                       <button type="button" id="ayatNext" aria-label="Ayat berikutnya"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></button>
                       <button type="button" aria-label="Unduh offline" id="discDl"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg></button>
                     </div>
                     <div class="set-row">
                       <span class="lbl">Pilih Qari</span>
-                      <button class="mode-btn qari-opt on" type="button" data-qari-label="Qari Anak · Ahmad">
+                      <button class="mode-btn qari-opt on" type="button" data-qari="thoha" data-qari-label="Muhammad Thoha Al Junayd">
                         <span class="m-ico" style="background:#FFF7EA;color:#EA580C"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
-                        <span><b>Ahmad</b><span>Qari anak · bacaan pelan dan jelas</span></span>
+                        <span><b>Muhammad Thoha Al Junayd</b><span>Qari anak · Default · murattal Juz 30, satu surah penuh · Archive.org</span></span>
                       </button>
-                      <button class="mode-btn qari-opt" type="button" data-qari-label="Mishary Rashid Alafasy">
+                      <button class="mode-btn qari-opt" type="button" data-qari="husary" data-qari-label="Al-Husary Muallim">
                         <span class="m-ico" style="background:#EFFBE5;color:#3E8500"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></span>
-                        <span><b>Mishary Rashid Alafasy</b><span>Murattal · merdu dan tenang</span></span>
+                        <span><b>Al-Husary Muallim</b><span>Guru anak-anak · pelan, ayat per ayat · EveryAyah</span></span>
                       </button>
-                      <button class="mode-btn qari-opt" type="button" data-qari-label="Saad Al-Ghamdi">
+                      <button class="mode-btn qari-opt" type="button" data-qari="alafasy" data-qari-label="Mishary Rashid Alafasy">
                         <span class="m-ico" style="background:#FFF3D1;color:#B97E00"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-volume-2"/></svg></span>
-                        <span><b>Saad Al-Ghamdi</b><span>Murattal · lembut dan jelas</span></span>
+                        <span><b>Mishary Rashid Alafasy</b><span>Murattal · merdu dan tenang, ayat per ayat · EveryAyah</span></span>
                       </button>
                     </div>
                     <div class="set-row">
@@ -3964,8 +4128,8 @@
                     </div>
                     <div class="set-row">
                       <span class="lbl">Kecepatan</span>
-                      <div class="seg" data-seg>
-                        <button type="button" class="on">Lambat</button><button type="button">Normal</button>
+                      <div class="seg" data-seg id="speedSeg">
+                        <button type="button" data-speed="0.75">Lambat</button><button type="button" class="on" data-speed="1">Normal</button><button type="button" data-speed="1.25">Cepat</button>
                       </div>
                     </div>
                     <div class="set-row">
@@ -4039,7 +4203,7 @@
                     </button>
                     <button class="row-card" type="button" data-goto="kurikulum">
                       <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-list"/></svg></span>
-                      <span><b>Kurikulum Hafalan</b><span>Materi hafalan per level</span></span>
+                      <span><b>Kurikulum Hafalan</b><span>Materi hafalan per level dan 30 juz</span></span>
                     </button>
                     <h3 class="fitur-sec">Games Seru</h3>
                     <button class="row-card" type="button" data-goto="tebak">
@@ -4625,7 +4789,7 @@
                     <h3 style="font-size:18px;margin:16px 0 12px">Menu</h3>
                     <div class="list-card">
                       <button class="menu-row" type="button" data-goto="doa"><b>Doa Harian</b><span>6 doa sehari-hari</span></button>
-                      <button class="menu-row" type="button" data-goto="kurikulum"><b>Kurikulum Hafalan</b><span>Materi hafalan per level</span></button>
+                      <button class="menu-row" type="button" data-goto="kurikulum"><b>Kurikulum Hafalan</b><span>Materi hafalan per level dan 30 juz</span></button>
                       <button class="menu-row" type="button" data-goto="pencapaian"><b>Pencapaian &amp; Bintang</b><span>Koleksi bintang dan lencana</span></button>
                       <button class="menu-row" type="button" data-goto="sertifikat"><b>Sertifikat</b><span>Sertifikat penghargaan hafalan</span></button>
                       <button class="menu-row" type="button" data-goto="pengaturan"><b>Pengaturan</b><span>Suara, huruf Arab, notifikasi</span></button>
@@ -4752,6 +4916,17 @@
                       </div>
                     </div>
                     <div class="set-group">
+                      <h4>Offline</h4>
+                      <div class="tgl-row">
+                        <span class="grow"><b>Juz 30 offline</b><span>37 surah Juz Amma tersimpan, bisa hafalan tanpa internet</span></span>
+                        <button class="switch on" type="button" data-set-lbl="Juz 30 offline" aria-pressed="true" aria-label="Juz 30 offline"></button>
+                      </div>
+                      <div class="tgl-row">
+                        <span class="grow"><b>Juz lainnya</b><span>Segera menyusul · Juz 1–29 masih perlu internet</span></span>
+                        <button class="switch" type="button" data-set-lbl="Juz lainnya offline" aria-pressed="false" aria-label="Juz lainnya offline"></button>
+                      </div>
+                    </div>
+                    <div class="set-group">
                       <h4>Notifikasi</h4>
                       <div class="tgl-row">
                         <span class="grow"><b>Pengingat hafalan</b><span>Setiap hari pukul 16.00</span></span>
@@ -4765,6 +4940,35 @@
                         <span class="grow"><b>Tips belajar dari Bara</b><span>Sekali seminggu, tidak setiap hari</span></span>
                         <button class="switch" type="button" data-set-lbl="Tips belajar dari Bara" aria-pressed="false" aria-label="Tips belajar dari Bara"></button>
                       </div>
+                    </div>
+                    <div class="set-group">
+                      <h4>Target Hafalan</h4>
+                      <p class="hint">Tentukan target dulu, nanti levelmu menyesuaikan target itu. Target utama Qurra adalah juz pendek: Juz 30 paling awal, lalu Juz 29, lalu Juz 28.</p>
+                      <p class="tstep">1 · Pilih target hafalan</p>
+                      <div class="target-opts" role="group" aria-label="Pilih target hafalan">
+                        <button class="target-opt on" type="button" data-target-juz="30" aria-pressed="true">
+                          <span class="tj">Juz<br>30</span>
+                          <span style="flex:1;min-width:0"><b>Juz 30 · Amma Yatasa&rsquo;alun</b><span class="tsub">37 surah · target pertama, surah paling pendek</span></span>
+                        </button>
+                        <button class="target-opt" type="button" data-target-juz="29" aria-pressed="false">
+                          <span class="tj">Juz<br>29</span>
+                          <span style="flex:1;min-width:0"><b>Juz 29 · Tabarakalladzi</b><span class="tsub">11 surah · target kedua</span></span>
+                        </button>
+                        <button class="target-opt" type="button" data-target-juz="28" aria-pressed="false">
+                          <span class="tj">Juz<br>28</span>
+                          <span style="flex:1;min-width:0"><b>Juz 28 · Qad Sami&rsquo;ullah</b><span class="tsub">9 surah · target ketiga</span></span>
+                        </button>
+                      </div>
+                      <p class="tstep">2 · Levelmu menyesuaikan target</p>
+                      <div class="target-flex">
+                        <div class="tbull" id="tbull" data-sel="30" aria-hidden="true"><i class="tb-o">28</i><i class="tb-m">29</i><i class="tb-c">30</i></div>
+                        <div class="target-info">
+                          <b id="setLvlName">Level 1 · Pemula</b>
+                          <span id="setLvlDesc">Mengikuti target Juz 30 · 37 surah</span>
+                          <ul class="req-list" id="setReqList"></ul>
+                        </div>
+                      </div>
+                      <p class="hint" style="margin-top:10px">Semua surah tetap bisa dibuka dan dihafal kapan saja. Urutan target dan level ini hanya panduan, bukan kunci.</p>
                     </div>
                   </div>
                 </div>
@@ -4790,6 +4994,12 @@
                       <div class="lesson-top">
                         <button class="round-btn" type="button" id="dashExit" aria-label="Keluar mode orang tua"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
                         <b style="font-size:16px">Dashboard Orang Tua</b>
+                      </div>
+                      <div class="dash-sec dash-brief">
+                        <h4>Sekilas Minggu Ini</h4>
+                        <p>Surah yang sedang dihafal: <b>Al-Ikhlas</b> · 2 dari 4 ayat (50%).</p>
+                        <p>Ayat tersulit: <b>Al-Ikhlas ayat 2</b> · 3 kali keliru, temani ayat ini dulu ya.</p>
+                        <p>Waktu belajar minggu ini: <b>42 menit</b> · 5 hari aktif · streak 7 hari.</p>
                       </div>
                       <div class="dash-sec">
                         <h4>Ringkasan minggu ini</h4>
@@ -4848,6 +5058,9 @@
                           <div class="set-line"><b>An-Nas</b><span>0/6 ayat · belum mulai</span></div>
                           <div class="mini-track"><span class="mini-fill" style="width:0%"></span></div>
                         </div>
+                        <div class="rep-item" style="padding-bottom:0">
+                          <div class="set-line"><b>Seluruh Al-Qur&rsquo;an · 30 juz</b><span>9 dari 6.236 ayat · 1 dari 114 surah tuntas</span></div>
+                        </div>
                       </div>
                       <div class="dash-sec">
                         <h4>Laporan per minggu</h4>
@@ -4878,7 +5091,7 @@
                       <b style="font-size:16px">Kurikulum Hafalan</b>
                     </div>
                     <h2 class="scr-title">Belajar Sesuai Levelmu</h2>
-                    <p class="scr-sub">Materi hafalan disusun per level. Kamu belajar materi di levelmu dulu, level berikutnya terbuka setelah levelmu tuntas.</p>
+                    <p class="scr-sub">Materi hafalan disusun per level, lalu lengkap per juz sampai 30 juz di bawahnya. Level hanya panduan urutan belajar: semua surah tetap bisa dibuka dan dihafal kapan saja, tidak ada yang dikunci.</p>
                     <div class="card lvl-block">
                       <div class="kuri-head">
                         <span class="kuri-badge">Lvl 1</span>
@@ -4899,55 +5112,50 @@
                     </div>
                     <div class="card lvl-block">
                       <div class="kuri-head">
-                        <span class="kuri-badge lock">Lvl 2</span>
+                        <span class="kuri-badge">Lvl 2</span>
                         <span style="flex:1;min-width:0"><b>Level 2 · Dasar</b><span class="kuri-sub">Belum mulai</span></span>
-                        <span class="kuri-tag" id="kuriTag2">Terkunci</span>
+                        <span class="kuri-tag" id="kuriTag2">Panduan</span>
                       </div>
                       <div class="track"><div class="fill" style="width:0%"></div></div>
-                      <button class="locked-row" type="button" data-locked-msg="Al-Falaq ada di Level 2. Selesaikan semua surah di Level 1 dulu ya, nanti level ini terbuka.">
+                      <button class="row-card" type="button" data-open-node="falaq">
                         <span class="num">113</span>
-                        <span style="flex:1;min-width:0"><b>Al-Falaq</b><span>5 ayat · Terkunci</span></span>
+                        <span><b>Al-Falaq</b><span>5 ayat · Belum mulai</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
                         <span class="surah-name" role="img" aria-label="Surah Al-Falaq">surah113</span>
-                        <svg class="fa-ic lock-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
                       </button>
-                      <button class="locked-row" type="button" data-locked-msg="An-Nas ada di Level 2. Selesaikan semua surah di Level 1 dulu ya, nanti level ini terbuka.">
+                      <button class="row-card" type="button" data-open-node="nas">
                         <span class="num">114</span>
-                        <span style="flex:1;min-width:0"><b>An-Nas</b><span>6 ayat · Terkunci</span></span>
+                        <span><b>An-Nas</b><span>6 ayat · Belum mulai</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
                         <span class="surah-name" role="img" aria-label="Surah An-Nas">surah114</span>
-                        <svg class="fa-ic lock-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
                       </button>
-                      <p class="kuri-note">Selesaikan semua surah di Level 1 untuk membuka level ini.</p>
+                      <p class="kuri-note">Panduan urutan: biasanya dikerjakan setelah Level 1 tuntas, tapi semua surah di level ini bisa dibuka kapan saja.</p>
                     </div>
                     <div class="card lvl-block">
                       <div class="kuri-head">
-                        <span class="kuri-badge lock">Lvl 3</span>
+                        <span class="kuri-badge">Lvl 3</span>
                         <span style="flex:1;min-width:0"><b>Level 3 · Mahir</b><span class="kuri-sub">Belum mulai</span></span>
-                        <span class="kuri-tag">Terkunci</span>
+                        <span class="kuri-tag">Panduan</span>
                       </div>
                       <div class="track"><div class="fill" style="width:0%"></div></div>
-                      <button class="locked-row" type="button" data-locked-msg="Al-Kafirun ada di Level 3. Tuntaskan Level 1 dan Level 2 dulu ya.">
+                      <button class="row-card" type="button" data-open-node="kafirun">
                         <span class="num">109</span>
-                        <span style="flex:1;min-width:0"><b>Al-Kafirun</b><span>6 ayat · Terkunci</span></span>
+                        <span><b>Al-Kafirun</b><span>6 ayat · Belum mulai</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
                         <span class="surah-name" role="img" aria-label="Surah Al-Kafirun">surah109</span>
-                        <svg class="fa-ic lock-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
                       </button>
-                      <button class="locked-row" type="button" data-locked-msg="Al-Kautsar ada di Level 3. Tuntaskan Level 1 dan Level 2 dulu ya.">
+                      <button class="row-card" type="button" data-open-node="kautsar">
                         <span class="num">108</span>
-                        <span style="flex:1;min-width:0"><b>Al-Kautsar</b><span>3 ayat · Terkunci</span></span>
+                        <span><b>Al-Kautsar</b><span>3 ayat · Belum mulai</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
                         <span class="surah-name" role="img" aria-label="Surah Al-Kautsar">surah108</span>
-                        <svg class="fa-ic lock-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
                       </button>
-                      <button class="locked-row" type="button" data-locked-msg="Al-Ma'un ada di Level 3. Tuntaskan Level 1 dan Level 2 dulu ya.">
+                      <button class="row-card" type="button" data-open-node="maun">
                         <span class="num">107</span>
-                        <span style="flex:1;min-width:0"><b>Al-Ma&rsquo;un</b><span>7 ayat · Terkunci</span></span>
+                        <span><b>Al-Ma&rsquo;un</b><span>7 ayat · Belum mulai</span><span class="mini-track"><span class="mini-fill" style="width:0%"></span></span></span>
                         <span class="surah-name" role="img" aria-label="Surah Al-Ma'un">surah107</span>
-                        <svg class="fa-ic lock-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>
                       </button>
-                      <p class="kuri-note">Terbuka setelah Level 2 tuntas.</p>
+                      <p class="kuri-note">Panduan urutan: biasanya dikerjakan setelah Level 2 tuntas, tapi semua surah di level ini bisa dibuka kapan saja.</p>
                     </div>
                     <div class="bara-row">
                       <svg class="bara-sm"><use href="#bara"/></svg>
-                      <div class="speech">Naik level itu seru! Selesaikan Al-Ikhlas, nanti Level 2 terbuka untukmu.</div>
+                      <div class="speech">Naik level itu seru! Semua surah bisa kamu buka, mulai dari surah yang paling kamu suka ya.</div>
                     </div>
                   </div>
                 </div>
@@ -4964,9 +5172,9 @@
                     <div class="card star-vault">
                       <svg class="vault-star" aria-hidden="true" focusable="false"><use href="#star5"/></svg>
                       <b class="vault-num" id="vaultNum">5</b>
-                      <span class="vault-lbl">dari 12 bintang terkumpul</span>
-                      <div class="track" style="max-width:230px;margin:12px auto 0"><div class="fill" id="vaultFill" style="width:42%"></div></div>
-                      <p class="vault-note" id="vaultNote">7 bintang lagi untuk melengkapi koleksimu. Kamu pasti bisa!</p>
+                      <span class="vault-lbl">dari 342 bintang terkumpul</span>
+                      <div class="track" style="max-width:230px;margin:12px auto 0"><div class="fill" id="vaultFill" style="width:1.5%"></div></div>
+                      <p class="vault-note" id="vaultNote">337 bintang lagi untuk melengkapi koleksimu dari seluruh 30 juz. Kamu pasti bisa!</p>
                     </div>
                     <h3 style="font-size:18px;margin:20px 0 12px">Koleksi Bintang</h3>
                     <div class="star-grid">
@@ -4988,7 +5196,28 @@
                       <div class="set-line"><b>Al-Fatihah</b><span class="stars-inline"><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-star"/></svg>Tuntas</span></div>
                       <div class="set-line" id="pencIkhlasLine"><b>Al-Ikhlas</b><span class="stars-inline"><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg>Berjalan</span></div>
                       <div class="set-line"><b>Al-Falaq</b><span class="stars-inline"><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg>Berikutnya</span></div>
-                      <div class="set-line"><b>An-Nas</b><span class="stars-inline"><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg>Terkunci</span></div>
+                      <div class="set-line"><b>An-Nas</b><span class="stars-inline"><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" style="color:#FED7AA" focusable="false"><use href="#i-star"/></svg>Belum mulai</span></div>
+                    </div>
+                    <h3 style="font-size:18px;margin:20px 0 12px">Perjalanan 30 Juz</h3>
+                    <div class="list-card">
+                      <div class="set-line"><b>Juz 1 · Alif Lam Mim</b><span>1 dari 2 surah tuntas</span></div>
+                      <div class="set-line"><b>Juz 30 · Amma Yatasa&rsquo;alun</b><span id="pencJuz30Line">0 dari 37 surah tuntas · Al-Ikhlas berjalan</span></div>
+                      <div class="set-line"><b>Seluruh Al-Qur&rsquo;an</b><span>1 dari 114 surah · 9 dari 6.236 ayat</span></div>
+                    </div>
+                    <h3 style="font-size:18px;margin:20px 0 12px">Lencana Perjalanan 30 Juz</h3>
+                    <div class="badge-grid">
+                      <button class="badge-card locked" type="button" data-badge-msg="Lencana Hafiz Juz Amma masih terkunci. Tuntaskan semua 37 surah di Juz 30 untuk mendapatkannya.">
+                        <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+                        <b>Hafiz Juz Amma</b><span>Tuntaskan Juz 30</span>
+                      </button>
+                      <button class="badge-card locked" type="button" data-badge-msg="Lencana Penjelajah 10 Juz masih terkunci. Mulai hafalan di 10 juz berbeda untuk mendapatkannya. Sekarang kamu sudah mulai di 2 juz.">
+                        <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-bookmark"/></svg></span>
+                        <b>Penjelajah 10 Juz</b><span>Mulai di 10 juz</span>
+                      </button>
+                      <button class="badge-card locked" type="button" data-badge-msg="Lencana Khatam Al-Qur'an masih terkunci. Tuntaskan seluruh 30 juz, 114 surah, untuk mendapatkannya. Ini lencana tertinggi di Qurra!">
+                        <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></span>
+                        <b>Khatam Al-Qur&rsquo;an</b><span>Tuntaskan 30 juz</span>
+                      </button>
                     </div>
                     <h3 style="font-size:18px;margin:20px 0 12px">Lencanaku</h3>
                     <div class="badge-grid">
@@ -5008,13 +5237,32 @@
                         <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span>
                         <b>Master Sambung</b><span>Selesaikan Sambung Ayat</span>
                       </button>
-                      <button class="badge-card locked" type="button" data-badge-msg="Lencana Kolektor Bintang masih terkunci. Kumpulkan semua 12 bintang untuk mendapatkannya. Sekarang kamu punya 5.">
+                      <button class="badge-card locked" type="button" data-badge-msg="Lencana Kolektor Bintang masih terkunci. Kumpulkan semua 342 bintang dari 114 surah untuk mendapatkannya. Sekarang kamu punya 5.">
                         <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
-                        <b>Kolektor Bintang</b><span>Kumpulkan 12 bintang</span>
+                        <b>Kolektor Bintang</b><span>Kumpulkan 342 bintang</span>
                       </button>
                       <button class="badge-card locked" type="button" data-badge-msg="Lencana Hafiz Level 2 masih terkunci. Tuntaskan Level 2 untuk mendapatkannya.">
                         <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></span>
                         <b>Hafiz Level 2</b><span>Tuntaskan Level 2</span>
+                      </button>
+                    </div>
+                    <h3 style="font-size:18px;margin:20px 0 12px">Koleksi Stiker</h3>
+                    <div class="sticker-grid">
+                      <button class="badge-card earned" type="button" id="stickerWeekCard" data-badge-msg="Stiker Pejuang Seminggu: hadiah streak belajar 7 hari. Klaim dulu di Beranda ya, tombol Klaim stiker di kartu Streak.">
+                        <span class="badge-ico" style="background:linear-gradient(135deg,#FFC384,#F97316);color:#fff"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span>
+                        <b>Pejuang Seminggu</b><span id="stickerWeekLbl">Streak 7 hari · belum diklaim</span>
+                      </button>
+                      <button class="badge-card earned" type="button" data-badge-msg="Stiker Masjid Ungu: didapat saat naik ke Level 2. Kerja bagus!">
+                        <span class="badge-ico" style="background:linear-gradient(135deg,#D8CFFA,#8B7BD8);color:#fff"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></span>
+                        <b>Masjid Ungu</b><span>Naik Level 2</span>
+                      </button>
+                      <button class="badge-card locked" type="button" data-badge-msg="Stiker Rajin Sebulan masih terkunci. Jaga streak belajarmu sampai 30 hari untuk mendapatkannya. Sekarang streakmu 7 hari.">
+                        <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
+                        <b>Rajin Sebulan</b><span>Streak 30 hari</span>
+                      </button>
+                      <button class="badge-card locked" type="button" data-badge-msg="Stiker Hafiz Juz Amma masih terkunci. Tuntaskan semua 37 surah di Juz 30 untuk mendapatkannya.">
+                        <span class="badge-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+                        <b>Hafiz Juz Amma</b><span>Tuntaskan Juz 30</span>
                       </button>
                     </div>
                     <button class="btn-main" type="button" data-goto="sertifikat"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-award"/></svg>Lihat Sertifikatku</button>
@@ -5070,6 +5318,17 @@
                       <p class="cert-desc">Tuntaskan semua surah di Level 1, Al-Fatihah dan Al-Ikhlas, untuk membuka sertifikat level ini.</p>
                       <p class="cert-date">Desember 2026 · Qurra</p>
                       <button class="btn-main cert-dl" type="button" id="certDlLevel" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Masih Terkunci</button>
+                    </div>
+                    <div class="cert-card locked" id="certKhatamCard">
+                      <span class="cert-status">Masih terkunci</span>
+                      <div class="cert-seal"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg></div>
+                      <p class="cert-kicker">Sertifikat Khatam</p>
+                      <h3 class="cert-title">Khatam 30 Juz Al-Qur&rsquo;an</h3>
+                      <p class="cert-given">Diberikan kepada</p>
+                      <p class="cert-name"><span class="cert-name-val">Zahra</span></p>
+                      <p class="cert-desc">Tuntaskan hafalan seluruh Al-Qur&rsquo;an, 30 juz dan 114 surah, untuk membuka sertifikat tertinggi ini.</p>
+                      <p class="cert-date">Desember 2026 · Qurra</p>
+                      <button class="btn-main cert-dl" type="button" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Masih Terkunci</button>
                     </div>
                     <div class="bara-row">
                       <svg class="bara-sm"><use href="#bara"/></svg>
@@ -5131,6 +5390,7 @@
       </section>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
     <script>
     (function(){
       "use strict";
@@ -5167,6 +5427,161 @@
       var phoneA = $("#phoneA"), scrollA = $("#scrollA");
       var toastA = makeToast($("#toastA"));
       var stateA = { ikhlasDone:false };
+
+      /* ===== Ekspansi 30 Juz: data lengkap Al-Qur'an =====
+         Seluruh 114 surah disusun per juz (juz tempat surah itu
+         dimulai), lengkap dengan nama juz dan rentang ayatnya.
+         Status belajar Zahra tetap seperti semula: Al-Fatihah
+         tuntas, Al-Ikhlas 50% sedang dipelajari, Al-Falaq
+         berikutnya, An-Nas belum mulai, surah lain belum mulai;
+         tidak ada surah yang dikunci.
+         Dari data ini dirender: daftar surah per juz di layar
+         Surah, baris perjalanan 30 juz di Beranda, dan blok
+         kurikulum per juz di layar Kurikulum. */
+      var SURAH_NAMES = ["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Gafir","Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jasiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadalah","Al-Hasyr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Tagabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddassir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","'Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Gasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takasur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kautsar","Al-Kafirun","An-Nasr","Al-Lahab","Al-Ikhlas","Al-Falaq","An-Nas"];
+      var SURAH_AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+      var SURAH_JUZ = [1,1,3,4,6,7,8,9,10,11,11,12,13,13,14,14,15,15,16,16,17,17,18,18,18,19,19,20,20,21,21,21,21,22,22,22,23,23,23,24,24,25,25,25,25,26,26,26,26,26,26,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
+      var JUZ_NAMES = ["Alif Lam Mim","Sayaqul","Tilkar Rusul","Lan Tanalu","Wal Muhsanat","La Yuhibbullah","Wa Iza Sami'u","Wa Lau Annana","Qalal Mala'u","Wa A'lamu","Ya'tazirun","Wa Mamin Da'bah","Wa Mabarri'u","Rubama","Subhanalladzi","Qalal Lam","Iqtaraba","Qad Aflaha","Wa Qalalladzina","Amman Khalaqa","Utlu Ma Uhiya","Wa Manyaqnut","Wa Mali","Faman Azlam","Ilaihi Yuraddu","Ha Mim","Qal Fama Khatbukum","Qad Sami'ullah","Tabarakalladzi","Amma Yatasa'alun"];
+      var JUZ_RANGE = ["Al-Fatihah \u2013 Al-Baqarah 141","Al-Baqarah 142\u2013252","Al-Baqarah 253 \u2013 Ali 'Imran 92","Ali 'Imran 93 \u2013 An-Nisa 23","An-Nisa 24\u2013147","An-Nisa 148 \u2013 Al-Ma'idah 81","Al-Ma'idah 82 \u2013 Al-An'am 110","Al-An'am 111 \u2013 Al-A'raf 87","Al-A'raf 88 \u2013 Al-Anfal 40","Al-Anfal 41 \u2013 At-Taubah 92","At-Taubah 93 \u2013 Hud 5","Hud 6 \u2013 Yusuf 52","Yusuf 53 \u2013 Ibrahim","Al-Hijr \u2013 An-Nahl","Al-Isra \u2013 Al-Kahf 74","Al-Kahf 75 \u2013 Ta-Ha","Al-Anbiya \u2013 Al-Hajj","Al-Mu'minun \u2013 Al-Furqan 20","Al-Furqan 21 \u2013 An-Naml 55","An-Naml 56 \u2013 Al-'Ankabut 45","Al-'Ankabut 46 \u2013 Al-Ahzab 30","Al-Ahzab 31 \u2013 Ya-Sin 27","Ya-Sin 28 \u2013 Az-Zumar 31","Az-Zumar 32 \u2013 Fussilat 46","Fussilat 47 \u2013 Al-Jasiyah","Al-Ahqaf \u2013 Az-Zariyat 30","Az-Zariyat 31 \u2013 Al-Hadid","Al-Mujadalah \u2013 At-Tahrim","Al-Mulk \u2013 Al-Mursalat","An-Naba \u2013 An-Nas"];
+      function surahStatus(n){
+        if(n === 1){ return { t:"Tuntas", pct:100 }; }
+        if(n === 112){ return { t:"Sedang dipelajari", pct:50 }; }
+        if(n === 113){ return { t:"Berikutnya", pct:0 }; }
+        if(n === 114){ return { t:"Belum mulai", pct:0 }; }
+        return { t:"Belum mulai", pct:0 };
+      }
+      function juzSurahs(j){
+        var r = [];
+        for(var i = 0; i < 114; i++){ if(SURAH_JUZ[i] === j){ r.push(i + 1); } }
+        return r;
+      }
+      function juzDone(j){
+        var d = 0;
+        juzSurahs(j).forEach(function(n){ if(surahStatus(n).pct === 100){ d++; } });
+        return d;
+      }
+      function surahGlyph(n){
+        var s = String(n);
+        while(s.length < 3){ s = "0" + s; }
+        return "surah" + s;
+      }
+      function surahSlug(n){
+        return n + " " + SURAH_NAMES[n - 1].toLowerCase().replace(/'/g, "").replace(/ /g, "-");
+      }
+      function mkEl(html){
+        var d = document.createElement("div");
+        d.innerHTML = html;
+        return d.firstChild;
+      }
+      /* --- Daftar Surah: kartu ringkasan + 30 kepala juz +
+         114 kartu surah, disisipkan sebelum penanda kosong --- */
+      (function(){
+        var pad = $('.view[data-view="surah"] .pad');
+        var anchor = $("#surahEmpty");
+        if(!pad || !anchor){ return; }
+        pad.insertBefore(mkEl('<div class="card" id="surahSummaryCard" style="padding:6px 16px;margin-bottom:6px">'
+          + '<div class="set-line"><b>Seluruh Al-Qur\u2019an</b><span>30 juz · 114 surah · 6.236 ayat</span></div>'
+          + '<div class="set-line"><b>Hafalan Zahra</b><span>1 surah tuntas · 9 ayat dihafal</span></div>'
+          + '<div class="set-line"><b>Offline</b><span>Juz 30 siap offline · Juz lain menyusul</span></div></div>'), anchor);
+        for(var j = 1; j <= 30; j++){
+          var list = juzSurahs(j), done = juzDone(j);
+          pad.insertBefore(mkEl('<p class="surah-lvl-label" data-juz-head="' + j + '"' + (j === 30 ? ' id="juzHead30"' : '') + '>Juz ' + j + ' · ' + JUZ_NAMES[j - 1] + ' · ' + (list.length ? done + ' dari ' + list.length + ' surah tuntas' : 'lanjutan surah dari juz sebelumnya') + (j === 30 ? '<span class="offline-juz30">Siap offline</span>' : '') + '</p>'), anchor);
+          list.forEach(function(n){
+            var st = surahStatus(n);
+            var attrs;
+            if(n === 1){ attrs = 'data-open-node="fatihah"'; }
+            else if(n === 112){ attrs = 'data-open-node="ikhlas"'; }
+            else if(n === 113){ attrs = 'data-open-node="falaq"'; }
+            else if(n === 114){ attrs = 'data-node="nas"'; }
+            else { attrs = 'data-juz-surah="' + n + '"'; }
+            pad.insertBefore(mkEl('<button class="row-card" type="button" ' + attrs + ' data-juz="' + j + '" data-surah-name="' + surahSlug(n) + '">'
+              + '<span class="num">' + n + '</span>'
+              + '<span><b>' + SURAH_NAMES[n - 1] + '</b><span' + (n === 112 ? ' id="surahIkhlasStatus"' : '') + '>' + SURAH_AYAT[n - 1] + ' ayat · ' + st.t + '</span>'
+              + '<span class="mini-track"><span class="mini-fill"' + (n === 112 ? ' id="surahIkhlasFill"' : '') + ' style="width:' + st.pct + '%"></span></span></span>'
+              + '<span class="surah-name" role="img" aria-label="Surah ' + SURAH_NAMES[n - 1] + '">' + surahGlyph(n) + '</span></button>'), anchor);
+          });
+        }
+        pad.addEventListener("click", function(e){
+          var b = e.target && e.target.closest ? e.target.closest("[data-juz-surah]") : null;
+          if(!b){ return; }
+          var n = parseInt(b.getAttribute("data-juz-surah"), 10);
+          openSurahNum(n);
+        });
+        var sInp = $("#surahSearch");
+        if(sInp){
+          sInp.addEventListener("input", function(){
+            var q = sInp.value.toLowerCase().trim();
+            $$("[data-juz-head]", phoneA).forEach(function(h){
+              var j = h.getAttribute("data-juz-head"), any = false;
+              $$("[data-surah-name]", phoneA).forEach(function(c){
+                if(c.getAttribute("data-juz") === j && (!q || c.getAttribute("data-surah-name").indexOf(q) > -1)){ any = true; }
+              });
+              h.style.display = (!q || any) ? "" : "none";
+            });
+            var sm = $("#surahSummaryCard");
+            if(sm){ sm.style.display = q ? "none" : ""; }
+          });
+        }
+      })();
+      /* --- Beranda: baris Perjalanan 30 Juz di bawah peta.
+         Ketuk satu juz membuka Daftar Surah tepat di juz itu. --- */
+      function gotoJuz(j){
+        showView("surah");
+        requestAnimationFrame(function(){
+          var h = document.querySelector('[data-juz-head="' + j + '"]');
+          if(!h || !scrollA){ return; }
+          var sr = scrollA.getBoundingClientRect();
+          scrollA.scrollTop = h.getBoundingClientRect().top - sr.top + scrollA.scrollTop - 12;
+          h.classList.add("juz-flash");
+          setTimeout(function(){ h.classList.remove("juz-flash"); }, 1600);
+        });
+      }
+      (function(){
+        var pad = $('.view[data-view="home"] .pad');
+        if(!pad){ return; }
+        pad.appendChild(mkEl('<h3 class="map-sec-title">Perjalanan 30 Juz</h3>'));
+        pad.appendChild(mkEl('<p class="map-sec-sub">Seluruh Al-Qur\u2019an ada 30 juz dan 114 surah. Kamu sedang berjalan di Juz 1 dan Juz 30. Ketuk satu juz untuk melihat surah-surahnya.</p>'));
+        for(var j = 1; j <= 30; j++){
+          var list = juzSurahs(j), done = juzDone(j);
+          var pct = list.length ? Math.round(done / list.length * 100) : 0;
+          var sub = JUZ_RANGE[j - 1] + ' · ' + (list.length ? done + ' dari ' + list.length + ' surah tuntas' : 'lanjutan surah dari juz sebelumnya') + (j === 30 ? ' · Al-Ikhlas sedang dipelajari' : '');
+          pad.appendChild(mkEl('<button class="row-card juz-row" type="button" data-juz-goto="' + j + '">'
+            + '<span class="num">' + j + '</span>'
+            + '<span><b>Juz ' + j + ' · ' + JUZ_NAMES[j - 1] + '</b><span' + (j === 30 ? ' id="juzRow30Sub"' : '') + '>' + sub + '</span>'
+            + '<span class="mini-track"><span class="mini-fill"' + (j === 30 ? ' id="juzRow30Fill"' : '') + ' style="width:' + pct + '%"></span></span></span>'
+            + '<svg class="fa-ic" aria-hidden="true" style="width:20px;height:20px;color:#C08552" focusable="false"><use href="#i-chevron-right"/></svg></button>'));
+        }
+        pad.addEventListener("click", function(e){
+          var b = e.target && e.target.closest ? e.target.closest("[data-juz-goto]") : null;
+          if(!b){ return; }
+          gotoJuz(parseInt(b.getAttribute("data-juz-goto"), 10));
+        });
+      })();
+      /* --- Kurikulum: blok lengkap per juz di atas pesan Bara,
+         sesudah blok-blok level --- */
+      (function(){
+        var pad = $('.view[data-view="kurikulum"] .pad');
+        var anchor = $('.view[data-view="kurikulum"] .bara-row');
+        if(!pad || !anchor){ return; }
+        pad.insertBefore(mkEl('<h3 class="fitur-sec" style="margin-top:26px">Kurikulum Lengkap 30 Juz</h3>'), anchor);
+        pad.insertBefore(mkEl('<p class="scr-sub">Ini semua juz dalam Al-Qur\u2019an beserta surah-surahnya. Jalur levelmu di atas adalah jalan urutnya, juz adalah peta lengkapnya.</p>'), anchor);
+        for(var j = 1; j <= 30; j++){
+          var list = juzSurahs(j), done = juzDone(j);
+          var pct = list.length ? Math.round(done / list.length * 100) : 0;
+          var active = (j === 1 || j === 30);
+          var rows = "";
+          list.forEach(function(n){
+            var st = surahStatus(n);
+            rows += '<div class="set-line"><b>' + n + ' · ' + SURAH_NAMES[n - 1] + '</b><span' + (n === 112 ? ' class="kj-ikhlas-status"' : '') + '>' + SURAH_AYAT[n - 1] + ' ayat · ' + st.t + '</span></div>';
+          });
+          pad.insertBefore(mkEl('<div class="card lvl-block">'
+            + '<div class="kuri-head"><span class="kuri-badge' + (active ? '' : ' lock') + '">Juz ' + j + '</span>'
+            + '<span style="flex:1;min-width:0"><b>Juz ' + j + ' · ' + JUZ_NAMES[j - 1] + '</b><span class="kuri-sub"' + (j === 30 ? ' id="kuriJuz30Sub"' : '') + '>' + JUZ_RANGE[j - 1] + ' · ' + (list.length ? done + ' dari ' + list.length + ' surah tuntas' : 'lanjutan surah dari juz sebelumnya') + '</span></span>'
+            + '<span class="kuri-tag' + (active ? ' on' : '') + '">' + (active ? 'Berjalan' : 'Belum mulai') + '</span></div>'
+            + '<div class="track"><div class="fill"' + (j === 30 ? ' id="kuriJuz30Fill"' : '') + ' style="width:' + pct + '%"></div></div>'
+            + rows + '</div>'), anchor);
+        }
+      })();
 
       /* --- audio sungguhan lewat suara perangkat (TTS) untuk teks
          berbahasa Indonesia dan transliterasi latin. Untuk bacaan
@@ -5267,7 +5682,12 @@
          bisa diulang sepuasnya, progress dan bintang tidak berubah. */
       var SHEET_INFO = {
         fatihah:{ title:"Al-Fatihah", glyph:"surah001" },
-        ikhlas:{ title:"Al-Ikhlas", glyph:"surah112" }
+        ikhlas:{ title:"Al-Ikhlas", glyph:"surah112" },
+        falaq:{ title:"Al-Falaq", glyph:"surah113" },
+        nas:{ title:"An-Nas", glyph:"surah114" },
+        kafirun:{ title:"Al-Kafirun", glyph:"surah109" },
+        kautsar:{ title:"Al-Kautsar", glyph:"surah108" },
+        maun:{ title:"Al-Ma'un", glyph:"surah107" }
       };
       function openSheet(key){
         var info = SHEET_INFO[key] || SHEET_INFO.ikhlas;
@@ -5276,22 +5696,25 @@
         if(g){ g.textContent = info.glyph; g.setAttribute("aria-label", "Surah " + info.title); }
         sheet.classList.add("on");
       }
+      /* Semua surah di Daftar Surah bisa dibuka sheet modenya,
+         tidak ada surah yang dikunci. */
+      function openSurahNum(n){
+        $("#sheetTitle").textContent = SURAH_NAMES[n - 1];
+        var g = sheet.querySelector(".surah-name-sheet");
+        if(g){ g.textContent = surahGlyph(n); g.setAttribute("aria-label", "Surah " + SURAH_NAMES[n - 1]); }
+        sheet.classList.add("on");
+      }
+      /* Semua node surah bisa dibuka: tidak ada surah yang dikunci,
+         urutan di peta dan kurikulum hanya panduan belajar, karena
+         anak boleh menghafal secara acak dari surah mana pun. */
       $$("[data-node]", phoneA).forEach(function(n){
         n.addEventListener("click", function(){
-          var k = n.getAttribute("data-node");
-          if(k === "ikhlas" || k === "fatihah"){ openSheet(k); }
-          else if(k === "falaq"){
-            if(stateA.ikhlasDone){ toastA("Al-Falaq sudah terbuka di peta, tapi cara belajarnya belum ada di contoh ini. Baru Al-Ikhlas yang bisa dimainkan."); }
-            else { toastA("Selesaikan Al-Ikhlas dulu ya, nanti Al-Falaq terbuka. Di contoh ini, baru Al-Ikhlas yang bisa dimainkan."); }
-          }
-          else { toastA("An-Nas masih terkunci. Selesaikan surah sebelumnya dulu ya."); }
+          openSheet(n.getAttribute("data-node"));
         });
       });
       $$("[data-open-node]", phoneA).forEach(function(n){
         n.addEventListener("click", function(){
-          var k = n.getAttribute("data-open-node");
-          if(k === "ikhlas" || k === "fatihah"){ openSheet(k); }
-          else if(k === "falaq"){ toastA("Al-Falaq adalah surah berikutnya setelah Al-Ikhlas selesai. Di contoh ini, baru Al-Ikhlas yang bisa dimainkan."); }
+          openSheet(n.getAttribute("data-open-node"));
         });
       });
       /* --- cari surah: input sungguhan yang memfilter daftar --- */
@@ -5363,8 +5786,19 @@
       var allFadeEls = [];
       $$(".view", phoneA).forEach(function(v){
         var cands = Array.prototype.slice.call(v.querySelectorAll(".pad > *, .pick > *, .login-head > *, .login-body > *, .detail-body > *, .list-card > *, #storyList > *, .hj-grid > *, .badge-grid > *, .star-grid > *, .pic-grid > *, .theme-grid > *, #mapZone .node, .map-char"));
+        /* Kepala halaman Sertifikat (baris tombol kembali, judul,
+           dan subjudul) TIDAK ikut memudar: posisi diamnya berada
+           di dalam pita pudar atas, jadi efek pudar membuatnya
+           hilang sendiri dan tombol kembalinya tidak terlihat
+           serta tidak bisa diketuk, tidak seperti kepala halaman
+           lain. Dengan dikecualikan di sini, bagian atas halaman
+           Sertifikat selalu tampil penuh dan konsisten: pattern
+           dan gradien di belakangnya sama seperti halaman lain,
+           dan tombol kembali selalu terlihat dan bisa diketuk. */
+        var isCert = v.getAttribute("data-view") === "sertifikat";
         cands = cands.filter(function(el){
           if(el === homeStickyEl || el === unitBannerEl){ return false; }
+          if(isCert && (el.classList.contains("back-row") || el.classList.contains("scr-title") || el.classList.contains("scr-sub"))){ return false; }
           return !cands.some(function(o){ return o !== el && el.contains(o); });
         });
         cands.forEach(function(el){ el.__fadeView = v; allFadeEls.push(el); });
@@ -5932,11 +6366,139 @@
         $("#baraSpeech").textContent = "Satu ayat lagi, kamu bisa! Baca pelan-pelan ya.";
         $("#qariWave").classList.remove("playing");
       }
+      /* ===== Suara qari asli (audio per ayat) =====
+         Dua qari anak-anak open source ditambah satu murattal:
+         - Muhammad Thoha Al Junayd, qari anak: rekaman satu
+           surah penuh per berkas untuk Juz 29 dan Juz 30, dari
+           koleksi "Murrattal Al Quran kids" di Archive.org.
+         - Al-Husary Muallim (Mahmoud Khalil Al-Husary mengajar
+           anak-anak, pelan, ayat per ayat): EveryAyah.com.
+         - Mishary Rashid Alafasy (murattal, ayat per ayat):
+           EveryAyah.com. */
+      function pad3(n){ var s = String(n); while(s.length < 3){ s = "0" + s; } return s; }
+      var THOHA_FILES = { 1:"001. Al fatihah.MP3", 67:"067. Al Mulk.MP3", 68:"068. Al Qalam.MP3", 69:"069. Al Haaqqah.MP3", 70:"070. Al-Ma'arij.MP3", 71:"071. Nuh.MP3", 72:"072. Al-Jinn.MP3", 73:"073. Al Muzzammil.MP3", 74:"074. Al Muddatstsir.MP3", 75:"075. Al Qiyaamah.MP3", 76:"076. Al Insaan.MP3", 77:"077. Al Mursalaat.MP3", 78:"078. An Naba.mp3", 79:"079. An Naaziaat.mp3", 80:"080. ' Abasa.mp3", 81:"081. At-Takwir.mp3", 82:"082. Al Infitaar.mp3", 83:"083. Al Mutaffiffiin.mp3", 84:"084. Al Insyiqaaq.mp3", 85:"085. Al Buruuj.mp3", 86:"086. Ath Thoriq.mp3", 87:"087.Al A'laa.mp3", 88:"088. Al Ghosyiyah.mp3", 89:"089. Al Fajr.mp3", 90:"090. Al Balad.mp3", 91:"091. Asy Syams.mp3", 92:"092. Al Lail.mp3", 93:"093. Adh Dhuhaa.mp3", 94:"094. Al Insyirah.mp3", 95:"095. At Tiin.mp3", 96:"096. Al Alaq.mp3", 97:"097. Al Qadr.mp3", 98:"098. Al Bayyinah.mp3", 99:"099. Az Zalzaalah.mp3", 100:"100. Al 'Aadiyaat.mp3", 101:"101. Al Qoori'ah.mp3", 102:"102. At Takaatsur.mp3", 103:"103. Al 'Asr.mp3", 104:"104. Al Humazah.mp3", 105:"105. Al Fiil.mp3", 106:"106. Quraysh.mp3", 107:"107. Al Maaun.mp3", 108:"108. Al Kautsar.mp3", 109:"109. Al Kaafirun.mp3", 110:"110. An Nasr.mp3", 111:"111. Al Lahab.mp3", 112:"112. Al Ikhlaas.mp3", 113:"113. Al Falaq.mp3", 114:"114. An Naas.mp3" };
+      var QARI = {
+        thoha:{ label:"Muhammad Thoha Al Junayd", mode:"surah" },
+        husary:{ label:"Al-Husary Muallim", mode:"ayah" },
+        alafasy:{ label:"Mishary Rashid Alafasy", mode:"ayah" }
+      };
+      var curQari = "thoha", curSpeed = 1;
+      function qariUrl(qari, surah, ayat){
+        if(qari === "thoha"){
+          var f = THOHA_FILES[surah];
+          return f ? "https://archive.org/download/Muhamadthoha/" + encodeURIComponent(f) : null;
+        }
+        var folder = qari === "husary" ? "Husary_Muallim_128kbps" : "Alafasy_128kbps";
+        return "https://everyayah.com/data/" + folder + "/" + pad3(surah) + pad3(ayat) + ".mp3";
+      }
+      function fmtTime(sec){
+        if(!isFinite(sec) || sec < 0){ return "00:00"; }
+        sec = Math.floor(sec);
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      }
+      function syncQariUI(){
+        $$(".qari-opt").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-qari") === curQari); });
+        $$("#hafQariSeg button").forEach(function(x){ x.classList.toggle("on", x.getAttribute("data-hqari") === curQari); });
+        var qn = $("#qariName");
+        if(qn){ qn.textContent = QARI[curQari].label; }
+        var qp = $("#qariDefaultPill");
+        if(qp){ qp.textContent = curQari === "thoha" ? "Qari anak · Default" : (curQari === "husary" ? "Guru anak-anak" : "Murattal"); }
+      }
+      function syncSpeedUI(){
+        $$("#speedSeg button").forEach(function(x){ x.classList.toggle("on", parseFloat(x.getAttribute("data-speed")) === curSpeed); });
+        $$("#hafSpeedSeg button").forEach(function(x){ x.classList.toggle("on", parseFloat(x.getAttribute("data-hspeed")) === curSpeed); });
+      }
+      /* --- Hafalan: tombol Dengar memutar audio qari asli
+         untuk ayat yang tampil (Al-Ikhlas ayat 1), bisa dijeda,
+         diulang sesuai seg Ulangi Ayat, dengan qari dan
+         kecepatan yang dipilih di seg bawahnya. --- */
+      var hAudio = new Audio();
+      hAudio.preload = "auto";
+      var sAudio = new Audio();
+      sAudio.preload = "auto";
+      var hRepTarget = 1, hRepCount = 0;
+      function hafSetBtn(){
+        var playingNow = !hAudio.paused && !hAudio.ended;
+        $("#qariBtnLbl").textContent = playingNow ? "Jeda" : "Dengar";
+        $("#qariBtnIco").setAttribute("href", playingNow ? "#i-pause" : "#i-play");
+        $("#qariWave").classList.toggle("playing", playingNow);
+      }
+      function hafStop(){
+        if(!hAudio.paused){ hAudio.pause(); }
+        hRepCount = 0;
+        hafSetBtn();
+      }
+      function stopAllQariAudio(){
+        hafStop();
+        stopDengarAudio();
+        if(!sAudio.paused){ sAudio.pause(); }
+      }
       $("#qariBtn").addEventListener("click", function(){
-        var wv = $("#qariWave");
-        wv.classList.add("playing");
-        $("#baraSpeech").textContent = "Ini contoh suara qari, belum rekaman qari asli. Ikuti pelan-pelan ya.";
-        setTimeout(function(){ wv.classList.remove("playing"); }, 3200);
+        stopTTS();
+        if(!hAudio.paused && !hAudio.ended){ hAudio.pause(); hafSetBtn(); return; }
+        var url = qariUrl(curQari, 112, 1);
+        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return; }
+        if(hAudio.getAttribute("data-src") !== url){
+          hAudio.src = url;
+          hAudio.setAttribute("data-src", url);
+        }
+        hAudio.playbackRate = curSpeed;
+        hRepCount = 0;
+        var p = hAudio.play();
+        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        $("#baraSpeech").textContent = "Dengarkan bacaan " + QARI[curQari].label + ", ikuti pelan-pelan ya.";
+        hafSetBtn();
+      });
+      hAudio.addEventListener("ended", function(){
+        hRepCount++;
+        if(hRepTarget === 0 || hRepCount < hRepTarget){
+          $("#baraSpeech").textContent = "Putaran " + (hRepCount + 1) + (hRepTarget > 0 ? " dari " + hRepTarget : "") + ". Dengarkan lagi baik-baik ya.";
+          hAudio.currentTime = 0;
+          var p2 = hAudio.play();
+          if(p2 && p2.catch){ p2.catch(function(){}); }
+        } else {
+          hafSetBtn();
+          $("#baraSpeech").textContent = "Selesai didengar. Sekarang giliranmu membaca ayatnya ya.";
+        }
+      });
+      hAudio.addEventListener("pause", hafSetBtn);
+      hAudio.addEventListener("play", hafSetBtn);
+      hAudio.addEventListener("error", function(){
+        hafSetBtn();
+        toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya.");
+      });
+      $$("#hafQariSeg button").forEach(function(b){
+        b.addEventListener("click", function(){
+          curQari = b.getAttribute("data-hqari");
+          hafStop();
+          stopDengarAudio();
+          syncQariUI();
+        });
+      });
+      $$("#hafSpeedSeg button").forEach(function(b){
+        b.addEventListener("click", function(){
+          curSpeed = parseFloat(b.getAttribute("data-hspeed")) || 1;
+          hAudio.playbackRate = curSpeed;
+          setDengarSpeed(curSpeed);
+          syncSpeedUI();
+        });
+      });
+      $$("#hafRepSeg button").forEach(function(b){
+        b.addEventListener("click", function(){
+          hRepTarget = parseInt(b.getAttribute("data-hrep"), 10) || 0;
+          hRepCount = 0;
+        });
+      });
+      /* berpindah layar selalu menghentikan audio qari */
+      $$("[data-goto]", phoneA).forEach(function(b){
+        b.addEventListener("click", function(){ stopAllQariAudio(); });
+      });
+      $$("[data-exit-lesson]", phoneA).forEach(function(b){
+        b.addEventListener("click", function(){ stopAllQariAudio(); });
+      });
+      $$("[data-mode]", sheet).forEach(function(b){
+        b.addEventListener("click", function(){ stopAllQariAudio(); });
       });
       $("#hideBtn").addEventListener("click", function(){
         stopTTS();
@@ -5963,26 +6525,159 @@
       $("#skipBtn").addEventListener("click", function(){
         toastA("Soal ini dilewati dulu, tidak apa-apa. Hatimu tetap, soalnya kembali di akhir sesi.");
       });
+      /* --- Mode Ikuti Aku (Saran 2): tiga langkah di Hafalan.
+         1) Ayat diputar pelan (0,75x) dengan qari yang dipilih
+         (bawaan qari anak Thoha). 2) Anak menirukan dan merekam
+         dengan pola rekam latihan yang sama seperti tombol
+         Rekam. 3) Bandingkan: bacaan qari dan rekaman anak
+         ditampilkan berdampingan, lalu hasil perbandingannya
+         ditunjukkan kata per kata. --- */
+      var ikutiHeard = false, ikutiRecorded = false;
+      function ikutiSetStep(n){
+        $("#ikutiStepLbl").textContent = "Langkah " + n + " dari 3";
+        [1, 2, 3].forEach(function(i){
+          var li = $("#ikutiStep" + i);
+          li.classList.toggle("on", i === n);
+          li.classList.toggle("done", i < n);
+          var b = li.querySelector("b");
+          b.innerHTML = i < n ? '<svg class="fa-ic" aria-hidden="true" focusable="false" style="width:14px;height:14px"><use href="#i-check"/></svg>' : String(i);
+        });
+      }
+      function ikutiPlayQari(){
+        stopTTS();
+        var url = qariUrl(curQari, 112, 1);
+        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return false; }
+        if(hAudio.getAttribute("data-src") !== url){
+          hAudio.src = url;
+          hAudio.setAttribute("data-src", url);
+        } else { hAudio.currentTime = 0; }
+        hAudio.playbackRate = 0.75;
+        hRepTarget = 1; hRepCount = 0;
+        var p = hAudio.play();
+        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        hafSetBtn();
+        return true;
+      }
+      $("#ikutiPlayBtn").addEventListener("click", function(){
+        if(!ikutiPlayQari()){ return; }
+        ikutiHeard = true;
+        ikutiSetStep(2);
+        $("#ikutiRecBtn").disabled = false;
+        $("#ikutiDesc").textContent = "Bagus, kamu sudah dengar bacaannya pelan-pelan. Sekarang ketuk Rekam Tiruanku, lalu baca ayatnya seperti qari tadi ya.";
+        $("#baraSpeech").textContent = "Dengarkan baik-baik ya, bacaan qari diputar pelan khusus untukmu.";
+      });
+      $("#ikutiRecBtn").addEventListener("click", function(){
+        if(!ikutiHeard || ikutiRecorded){ return; }
+        var btn = this;
+        btn.disabled = true;
+        $("#ikutiRecLbl").textContent = "Merekam…";
+        $("#ikutiDesc").textContent = "Bara mendengarkan. Baca ayatnya dengan jelas dan pelan ya…";
+        setTimeout(function(){
+          ikutiRecorded = true;
+          recorded = true;
+          $("#ikutiRecLbl").textContent = "Tersimpan";
+          $("#ikutiCompare").hidden = false;
+          $("#ikutiRecStatus").textContent = "Sudah direkam · Al-Ikhlas ayat 1";
+          $("#ikutiPlayMineBtn").disabled = false;
+          $("#ikutiCompareBtn").disabled = false;
+          ikutiSetStep(3);
+          $("#ikutiDesc").textContent = "Rekamanmu tersimpan. Sekarang bandingkan: putar bacaan qari dan rekamanmu bergantian, lalu ketuk Bandingkan Bacaanku.";
+          $("#baraSpeech").textContent = "Rekaman tiruanmu tersimpan. Ayo bandingkan dengan bacaan qari!";
+        }, 1800);
+      });
+      $("#ikutiPlayQariBtn").addEventListener("click", function(){ ikutiPlayQari(); });
+      $("#ikutiPlayMineBtn").addEventListener("click", function(){
+        toastA("Rekaman latihanmu tersimpan di sesi ini. Ketuk Bandingkan Bacaanku untuk melihat hasilnya ya.");
+      });
+      $("#ikutiCompareBtn").addEventListener("click", function(){
+        var fb = $("#ikutiFb");
+        fb.className = "feedback on good";
+        fb.innerHTML = "Perbandingan latihanmu: kata <span class='ar' lang='ar'>قُلْ</span>, <span class='ar' lang='ar'>هُوَ</span>, dan <span class='ar' lang='ar'>ٱللَّهُ</span> sudah jelas dan mirip bacaan qari. Kata <span class='ar' lang='ar'>أَحَدٌ</span> masih perlu dilatih sekali lagi, putar qari pelan-pelan lalu tirukan ya. Hebat, kamu sudah berani mencoba!";
+        $("#nextQBtn").disabled = false;
+        $("#baraSpeech").textContent = "Perbandingannya selesai! Satu kata lagi dilatih, ayat ini makin lancar.";
+        toastA("Bandingkan selesai. Bacaanmu sudah mirip qari, satu kata lagi dilatih ya.");
+      });
+      /* --- Streak & stiker (Saran 3): klaim stiker streak 7 hari
+         di Beranda, koleksinya ikut terisi di Pencapaian --- */
+      var stickerClaimed = false;
+      $("#stickerClaimBtn").addEventListener("click", function(){
+        if(stickerClaimed){ toastA("Stiker Pejuang Seminggu sudah ada di koleksimu di Pencapaian."); return; }
+        stickerClaimed = true;
+        this.textContent = "Sudah diklaim";
+        this.classList.add("claimed");
+        var lbl = $("#stickerWeekLbl");
+        if(lbl){ lbl.textContent = "Streak 7 hari · sudah diklaim"; }
+        var card = $("#stickerWeekCard");
+        if(card){ card.setAttribute("data-badge-msg", "Stiker Pejuang Seminggu: hadiah streak belajar 7 hari, sudah diklaim dari Beranda. Pertahankan streakmu ya!"); }
+        spawnConfetti($("#streakCard"));
+        toastA("Selamat! Stiker Pejuang Seminggu jadi milikmu. Lihat di Pencapaian ya.");
+      });
+      /* --- Offline Juz 30 (Saran 5): Juz 30 sudah tersimpan,
+         juz lain masih perlu internet dan menyusul --- */
+      $("#juz30DlBtn").addEventListener("click", function(){
+        toastA("Juz 30 (37 surah) sudah tersimpan di perangkat ini. Matikan internet pun hafalan tetap bisa jalan. Juz lainnya menyusul ya.");
+      });
       var coinTotal = 450;
       function addCoins(add){
         coinTotal += add;
         $("#coinVal").textContent = coinTotal;
         var c2 = $("#coinVal2"); if(c2){ c2.textContent = coinTotal; }
       }
+      /* Animasi confetti Lottie (berkas animasi tertanam): keping warna-warni
+         jatuh bergoyang, berputar, dan membalik, lalu memudar di akhir. */
+      var CONFETTI_LOTTIE = {"v":"5.7.4","fr":30,"ip":0,"op":78,"w":360,"h":360,"nm":"Qurra Confetti","ddd":0,"assets":[],"layers":[{"ddd":0,"ind":1,"ty":4,"nm":"confetti-1","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":7,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":7,"s":[0],"e":[-683],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":59,"s":[-683]}]},"p":{"a":1,"k":[{"t":7,"s":[233.5,-24,0],"e":[245.5,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":33,"s":[245.5,180,0],"e":[236.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":59,"s":[236.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":7,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":16,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":34,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":43,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":59,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[9.836218182822794,9.836218182822794]}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":2,"ty":4,"nm":"confetti-2","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":9,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":50,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":9,"s":[0],"e":[676],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[676]}]},"p":{"a":1,"k":[{"t":9,"s":[199.8,-24,0],"e":[211.4,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":34,"s":[211.4,180,0],"e":[203.0,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[203.0,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":9,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":18,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.1,6.1]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9176,0.3451,0.0471,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":3,"ty":4,"nm":"confetti-3","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":3,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":3,"s":[0],"e":[-319],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[-319]}]},"p":{"a":1,"k":[{"t":3,"s":[184.6,-24,0],"e":[207.6,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":26,"s":[207.6,180,0],"e":[197.0,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[197.0,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":3,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":12,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":21,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":30,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[12.3,6.6]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":4,"ty":4,"nm":"confetti-4","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":6,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":6,"s":[0],"e":[467],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[467]}]},"p":{"a":1,"k":[{"t":6,"s":[48.3,-24,0],"e":[42.7,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":35,"s":[42.7,180,0],"e":[46.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[46.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":6,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":15,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":24,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":33,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":42,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":51,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[11.5,5.9]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":5,"ty":4,"nm":"confetti-5","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":9,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":56,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":9,"s":[0],"e":[-384],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[-384]}]},"p":{"a":1,"k":[{"t":9,"s":[237.2,-24,0],"e":[235.0,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[235.0,180,0],"e":[236.1,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[236.1,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":9,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":18,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[12.3,6.9]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":6,"ty":4,"nm":"confetti-6","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":5,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":51,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":5,"s":[0],"e":[680],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[680]}]},"p":{"a":1,"k":[{"t":5,"s":[239.1,-24,0],"e":[211.3,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":33,"s":[211.3,180,0],"e":[230.3,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[230.3,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":5,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":14,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":23,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":32,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":41,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":50,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":59,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[12.8,6.8]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.3451,0.8,0.0078,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":7,"ty":4,"nm":"confetti-7","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":6,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":53,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":6,"s":[0],"e":[-697],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[-697]}]},"p":{"a":1,"k":[{"t":6,"s":[21.1,-24,0],"e":[-13.0,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":34,"s":[-13.0,180,0],"e":[2.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[2.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":6,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":15,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":24,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":33,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":42,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":51,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[9.5,5.7]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":8,"ty":4,"nm":"confetti-8","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[353],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[353]}]},"p":{"a":1,"k":[{"t":2,"s":[246.6,-24,0],"e":[213.3,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[213.3,180,0],"e":[235.3,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[235.3,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.0,5.5]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.3451,0.8,0.0078,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":9,"ty":4,"nm":"confetti-9","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":7,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":56,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":7,"s":[0],"e":[486],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[486]}]},"p":{"a":1,"k":[{"t":7,"s":[91.6,-24,0],"e":[126.7,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[126.7,180,0],"e":[106.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[106.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":7,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":16,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":34,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":43,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.1,6.2]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":10,"ty":4,"nm":"confetti-10","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":4,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":4,"s":[0],"e":[-418],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":58,"s":[-418]}]},"p":{"a":1,"k":[{"t":4,"s":[71.0,-24,0],"e":[92.3,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[92.3,180,0],"e":[80.6,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":58,"s":[80.6,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":4,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":13,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":22,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":40,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":58,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[11.5,5.8]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":11,"ty":4,"nm":"confetti-11","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":5,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":5,"s":[0],"e":[801],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":57,"s":[801]}]},"p":{"a":1,"k":[{"t":5,"s":[227.4,-24,0],"e":[207.9,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[207.9,180,0],"e":[218.4,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":57,"s":[218.4,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":5,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":14,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":23,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":32,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":41,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":50,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":57,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[10.313370943493458,10.313370943493458]}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":12,"ty":4,"nm":"confetti-12","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":50,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[519],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[519]}]},"p":{"a":1,"k":[{"t":2,"s":[109.0,-24,0],"e":[135.9,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[135.9,180,0],"e":[118.2,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[118.2,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":56,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":60,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[9.1,4.6]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":13,"ty":4,"nm":"confetti-13","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":1,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":0,"s":[0],"e":[-745],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[-745]}]},"p":{"a":1,"k":[{"t":0,"s":[199.7,-24,0],"e":[182.9,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":24,"s":[182.9,180,0],"e":[195.2,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[195.2,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":0,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":9,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":18,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[11.8,7.2]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":14,"ty":4,"nm":"confetti-14","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":4,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":4,"s":[0],"e":[-655],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[-655]}]},"p":{"a":1,"k":[{"t":4,"s":[152.0,-24,0],"e":[158.4,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":26,"s":[158.4,180,0],"e":[156.1,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[156.1,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":4,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":13,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":22,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":40,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.9,5.8]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":15,"ty":4,"nm":"confetti-15","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[-688],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[-688]}]},"p":{"a":1,"k":[{"t":2,"s":[281.2,-24,0],"e":[309.8,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":24,"s":[309.8,180,0],"e":[300.0,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[300.0,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[9.9,5.5]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":16,"ty":4,"nm":"confetti-16","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":10,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":10,"s":[0],"e":[551],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":71,"s":[551]}]},"p":{"a":1,"k":[{"t":10,"s":[177.2,-24,0],"e":[185.2,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":40,"s":[185.2,180,0],"e":[179.6,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":71,"s":[179.6,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":10,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":19,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":71,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.6,6.6]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":17,"ty":4,"nm":"confetti-17","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[674],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[674]}]},"p":{"a":1,"k":[{"t":2,"s":[255.0,-24,0],"e":[241.4,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[241.4,180,0],"e":[251.1,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[251.1,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[8.707379845384292,8.707379845384292]}},{"ty":"fl","c":{"a":0,"k":[0.9176,0.3451,0.0471,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":18,"ty":4,"nm":"confetti-18","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":7,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":56,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":7,"s":[0],"e":[-635],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[-635]}]},"p":{"a":1,"k":[{"t":7,"s":[71.0,-24,0],"e":[83.0,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[83.0,180,0],"e":[75.5,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[75.5,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":7,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":16,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":34,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":43,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":61,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[9.0,5.1]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":19,"ty":4,"nm":"confetti-19","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":4,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":44,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":4,"s":[0],"e":[-813],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[-813]}]},"p":{"a":1,"k":[{"t":4,"s":[244.1,-24,0],"e":[229.4,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[229.4,180,0],"e":[237.4,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[237.4,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":4,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":13,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":22,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":40,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[8.626205506630152,8.626205506630152]}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":20,"ty":4,"nm":"confetti-20","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":9,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":59,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":9,"s":[0],"e":[-532],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":69,"s":[-532]}]},"p":{"a":1,"k":[{"t":9,"s":[296.6,-24,0],"e":[278.6,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[278.6,180,0],"e":[288.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":69,"s":[288.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":9,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":18,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":54,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":69,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[12.8,7.3]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9922,0.6902,0.0,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":21,"ty":4,"nm":"confetti-21","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":10,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":58,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":10,"s":[0],"e":[658],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":68,"s":[658]}]},"p":{"a":1,"k":[{"t":10,"s":[235.5,-24,0],"e":[269.5,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[269.5,180,0],"e":[251.7,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":68,"s":[251.7,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":10,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":19,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":68,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[11.5,6.5]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":22,"ty":4,"nm":"confetti-22","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":4,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":43,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":4,"s":[0],"e":[806],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":53,"s":[806]}]},"p":{"a":1,"k":[{"t":4,"s":[56.2,-24,0],"e":[36.5,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[36.5,180,0],"e":[46.9,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":53,"s":[46.9,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":4,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":13,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":22,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":31,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":40,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":49,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":53,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.8,6.2]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9765,0.451,0.0863,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":23,"ty":4,"nm":"confetti-23","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":10,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":53,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":10,"s":[0],"e":[451],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[451]}]},"p":{"a":1,"k":[{"t":10,"s":[142.3,-24,0],"e":[169.1,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[169.1,180,0],"e":[159.7,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[159.7,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":10,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":19,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":63,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[7.114017568151693,7.114017568151693]}},{"ty":"fl","c":{"a":0,"k":[0.9176,0.3451,0.0471,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":24,"ty":4,"nm":"confetti-24","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":10,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":56,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":10,"s":[0],"e":[688],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[688]}]},"p":{"a":1,"k":[{"t":10,"s":[150.2,-24,0],"e":[158.7,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[158.7,180,0],"e":[153.0,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[153.0,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":10,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":19,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":46,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":64,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":66,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[11.0,7.1]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[1.0,0.7569,0.0275,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":25,"ty":4,"nm":"confetti-25","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":42,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[-667],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[-667]}]},"p":{"a":1,"k":[{"t":2,"s":[294.2,-24,0],"e":[266.0,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[266.0,180,0],"e":[284.8,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[284.8,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":52,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[13.3,7.4]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":26,"ty":4,"nm":"confetti-26","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":3,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":37,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":3,"s":[0],"e":[-467],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[-467]}]},"p":{"a":1,"k":[{"t":3,"s":[198.9,-24,0],"e":[166.0,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":25,"s":[166.0,180,0],"e":[179.0,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[179.0,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":3,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":12,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":21,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":30,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":39,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[10.5,5.6]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9843,0.5725,0.2353,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":27,"ty":4,"nm":"confetti-27","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":2,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":2,"s":[0],"e":[810],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[810]}]},"p":{"a":1,"k":[{"t":2,"s":[195.7,-24,0],"e":[161.3,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":28,"s":[161.3,180,0],"e":[173.1,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[173.1,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":2,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":11,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":20,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":29,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":47,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":55,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"el","p":{"a":0,"k":[0,0]},"s":{"a":0,"k":[7.3434657405800845,7.3434657405800845]}},{"ty":"fl","c":{"a":0,"k":[0.3451,0.8,0.0078,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0},{"ddd":0,"ind":28,"ty":4,"nm":"confetti-28","sr":1,"ks":{"o":{"a":1,"k":[{"t":0,"s":[0],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":1,"s":[100],"e":[100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":38,"s":[100],"e":[0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":77,"s":[0]}]},"r":{"a":1,"k":[{"t":0,"s":[0],"e":[664],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[664]}]},"p":{"a":1,"k":[{"t":0,"s":[282.2,-24,0],"e":[282.6,180,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":24,"s":[282.6,180,0],"e":[282.4,392,0],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[282.4,392,0]}]},"a":{"a":0,"k":[0,0,0]},"s":{"a":1,"k":[{"t":0,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":9,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":18,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":27,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":36,"s":[100,100,100],"e":[100,28,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":45,"s":[100,28,100],"e":[100,100,100],"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]}},{"t":48,"s":[100,100,100]}]}},"ao":0,"shapes":[{"ty":"gr","nm":"piece","it":[{"ty":"rc","d":1,"s":{"a":0,"k":[13.5,6.8]},"p":{"a":0,"k":[0,0]},"r":{"a":0,"k":2.5}},{"ty":"fl","c":{"a":0,"k":[0.9922,0.6902,0.0,1]},"o":{"a":0,"k":100},"r":1,"bm":0},{"ty":"tr","p":{"a":0,"k":[0,0]},"a":{"a":0,"k":[0,0]},"s":{"a":0,"k":[100,100]},"r":{"a":0,"k":0},"o":{"a":0,"k":100}}]}],"ip":0,"op":78,"st":0,"bm":0}]};
       function spawnConfetti(host){
         if(!host || window.matchMedia("(prefers-reduced-motion: reduce)").matches){ return; }
-        var colors = ["#F97316","#FFC107","#58CC02","#FF8A00","#4FC3F7"];
-        for(var i = 0; i < 20; i++){
+        host.classList.add("confetti-host");
+        /* utama: animasi confetti Lottie, keping jatuh berputar warna-warni */
+        if(window.lottie && typeof CONFETTI_LOTTIE !== "undefined"){
+          var box = document.createElement("div");
+          box.className = "confetti-lottie";
+          box.setAttribute("aria-hidden", "true");
+          host.appendChild(box);
+          var anim = null;
+          try{
+            anim = window.lottie.loadAnimation({
+              container: box, renderer: "svg", loop: false, autoplay: true,
+              animationData: CONFETTI_LOTTIE,
+              rendererSettings: { preserveAspectRatio: "xMidYMin meet" }
+            });
+          }catch(e){ anim = null; }
+          if(anim){
+            var kill = function(){
+              try{ anim.destroy(); }catch(e){}
+              if(box.parentNode){ box.parentNode.removeChild(box); }
+            };
+            anim.addEventListener("complete", function(){ setTimeout(kill, 150); });
+            setTimeout(kill, 4500);
+            return;
+          }
+          if(box.parentNode){ box.parentNode.removeChild(box); }
+        }
+        /* cadangan bila pemutar Lottie tidak termuat: keping tetap
+           jatuh dan berputar memakai Web Animations */
+        var colors = ["#F97316","#FFC107","#58CC02","#FB923C","#4FC3F7","#EA580C"];
+        var H = host.clientHeight || 240;
+        for(var i = 0; i < 24; i++){
           var c = document.createElement("span");
           c.className = "confetti";
           var s = 6 + Math.random() * 6;
           c.style.width = s + "px"; c.style.height = (s * 0.55) + "px";
           c.style.background = colors[i % colors.length];
-          c.style.left = (Math.random() * 92 + 2) + "%";
-          c.style.top = (Math.random() * 26) + "%";
-          c.style.transform = "rotate(" + (Math.random() * 180) + "deg)";
+          c.style.left = (Math.random() * 94 + 1) + "%";
+          c.style.top = "-14px";
           host.appendChild(c);
-          (function(el){ setTimeout(function(){ el.remove(); }, 2600); })(c);
+          var drift = Math.random() * 90 - 45;
+          var spin = (Math.random() * 540 + 260) * (Math.random() < 0.5 ? -1 : 1);
+          var an = c.animate([
+            { transform: "translate(0,-14px) rotate(0deg)", opacity: 1 },
+            { transform: "translate(" + (drift * 0.6) + "px," + (H * 0.55) + "px) rotate(" + (spin * 0.6) + "deg)", opacity: 1, offset: 0.7 },
+            { transform: "translate(" + drift + "px," + (H + 30) + "px) rotate(" + spin + "deg)", opacity: 0 }
+          ], { duration: 1500 + Math.random() * 1100, delay: Math.random() * 260, easing: "cubic-bezier(.2,.6,.4,1)", fill: "both" });
+          (function(el, a){
+            a.onfinish = function(){ el.remove(); };
+            setTimeout(function(){ if(el.parentNode){ el.remove(); } }, 3600);
+          })(c, an);
         }
       }
       function completeIkhlas(){
@@ -6012,8 +6707,6 @@
         if(badge){ badge.innerHTML = '<svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>3'; }
         var sf = $("#surahIkhlasFill"); if(sf){ sf.style.width = "100%"; }
         var ss = $("#surahIkhlasStatus"); if(ss){ ss.textContent = "4 ayat · Tuntas"; }
-        var sl1 = $("#surahLvl1Label"); if(sl1){ sl1.textContent = "Level 1 · Pemula · tuntas"; }
-        var sl2 = $("#surahLvl2Label"); if(sl2){ sl2.textContent = "Level 2 · Dasar · level kamu sekarang"; }
         var kf = $("#kuriIkhlasFill"); if(kf){ kf.style.width = "100%"; }
         var ks = $("#kuriIkhlasStatus"); if(ks){ ks.textContent = "4 ayat · Tuntas"; }
         var ksub = $("#kuriSub1"); if(ksub){ ksub.textContent = "2 dari 2 surah tuntas"; }
@@ -6031,8 +6724,8 @@
         var aa = $("#achAyatVal"); if(aa){ aa.textContent = "11"; }
         var sd = $("#statSurahDone"); if(sd){ sd.textContent = "2"; }
         var vn = $("#vaultNum"); if(vn){ vn.textContent = "6"; }
-        var vf = $("#vaultFill"); if(vf){ vf.style.width = "50%"; }
-        var vnote = $("#vaultNote"); if(vnote){ vnote.textContent = "6 bintang lagi untuk melengkapi koleksimu. Kamu pasti bisa!"; }
+        var vf = $("#vaultFill"); if(vf){ vf.style.width = "2%"; }
+        var vnote = $("#vaultNote"); if(vnote){ vnote.textContent = "336 bintang lagi untuk melengkapi koleksimu dari seluruh 30 juz. Kamu pasti bisa!"; }
         var slot6 = $("#starSlot6");
         if(slot6){
           slot6.classList.remove("empty"); slot6.classList.add("filled");
@@ -6045,7 +6738,17 @@
           pl.innerHTML = "<b>Al-Ikhlas</b><span class=\"stars-inline\">" + starGold + starGold + starGold + "Tuntas</span>";
         }
         var kb = $('[data-badge-msg*="Kolektor Bintang"]');
-        if(kb){ kb.setAttribute("data-badge-msg", "Lencana Kolektor Bintang masih terkunci. Kumpulkan semua 12 bintang untuk mendapatkannya. Sekarang kamu punya 6."); }
+        if(kb){ kb.setAttribute("data-badge-msg", "Lencana Kolektor Bintang masih terkunci. Kumpulkan semua 342 bintang dari 114 surah untuk mendapatkannya. Sekarang kamu punya 6."); }
+        /* angka Juz 30 ikut naik di Daftar Surah, peta
+           perjalanan Beranda, Kurikulum, dan Pencapaian */
+        var jh = $("#juzHead30"); if(jh){ jh.textContent = "Juz 30 · Amma Yatasa'alun · 1 dari 37 surah tuntas"; }
+        var jr = $("#juzRow30Sub"); if(jr){ jr.textContent = "An-Naba \u2013 An-Nas · 1 dari 37 surah tuntas"; }
+        var jf = $("#juzRow30Fill"); if(jf){ jf.style.width = "3%"; }
+        var kjs = $("#kuriJuz30Sub"); if(kjs){ kjs.textContent = "An-Naba \u2013 An-Nas · 1 dari 37 surah tuntas"; }
+        var kjf = $("#kuriJuz30Fill"); if(kjf){ kjf.style.width = "3%"; }
+        $$(".kj-ikhlas-status").forEach(function(s){ s.textContent = "4 ayat · Tuntas"; });
+        var pj = $("#pencJuz30Line"); if(pj){ pj.textContent = "1 dari 37 surah tuntas"; }
+        if(typeof renderTargetLevel === "function"){ renderTargetLevel(); }
       }
       $("#nextQBtn").addEventListener("click", function(){
         stopTTS();
@@ -6062,6 +6765,65 @@
       $$("[data-exit-lesson]", phoneA).forEach(function(b){
         b.addEventListener("click", function(){ stopTTS(); showView("home"); });
       });
+
+      /* --- Pengaturan: target hafalan ditentukan dulu (juz pendek
+         30, lalu 29, lalu 28), level menyesuaikan target yang dipilih.
+         Pilihan langsung berlaku di tempat, tanpa popup. --- */
+      var targetJuzSel = 30;
+      var TARGET_LEVELS = {
+        "30":{ lvl:"Level 1 · Pemula", desc:"Mengikuti target Juz 30 · 37 surah" },
+        "29":{ lvl:"Level 2 · Dasar", desc:"Mengikuti target Juz 29 · 11 surah" },
+        "28":{ lvl:"Level 3 · Mahir", desc:"Mengikuti target Juz 28 · 9 surah" }
+      };
+      function targetReqs(j){
+        var ikDone = stateA.ikhlasDone;
+        if(j === 29){
+          return [
+            { s:"todo", t:"Tuntaskan target Juz 30 lebih dulu", d:"37 surah Juz 30 sebagai pemanasan" },
+            { s:"todo", t:"Hafal 11 surah Juz 29", d:"Mulai dari Al-Mulk, surah pertama Juz 29" },
+            { s:"todo", t:"Kumpulkan 500 XP", d:"Baru 200 dari 500 XP terkumpul" }
+          ];
+        }
+        if(j === 28){
+          return [
+            { s:"todo", t:"Tuntaskan target Juz 29 lebih dulu", d:"11 surah Juz 29" },
+            { s:"todo", t:"Hafal 9 surah Juz 28", d:"Mulai dari Al-Mujadalah, surah pertama Juz 28" },
+            { s:"todo", t:"Kumpulkan 3 bintang di tiap surah Juz 28", d:"Bintang penuh tanda hafalanmu mantap" }
+          ];
+        }
+        return [
+          { s:"now", t:"Mulai dari surah terpendek", d:"An-Nas, Al-Falaq, lalu Al-Ikhlas" },
+          { s: ikDone ? "done" : "now", t:"Tuntaskan Al-Ikhlas", d: ikDone ? "Sudah tuntas, kerja bagus!" : "Sedang berjalan · 2 dari 4 ayat" },
+          { s: ikDone ? "done" : "todo", t:"Kumpulkan 250 XP", d: ikDone ? "250 dari 250 XP terkumpul" : "200 dari 250 XP terkumpul" }
+        ];
+      }
+      function renderTargetLevel(){
+        var info = TARGET_LEVELS[String(targetJuzSel)] || TARGET_LEVELS["30"];
+        var nm = $("#setLvlName"); if(nm){ nm.textContent = info.lvl; }
+        var ds = $("#setLvlDesc"); if(ds){ ds.textContent = info.desc; }
+        var tb = $("#tbull"); if(tb){ tb.setAttribute("data-sel", String(targetJuzSel)); }
+        $$(".target-opt").forEach(function(b){
+          var on = b.getAttribute("data-target-juz") === String(targetJuzSel);
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var list = $("#setReqList");
+        if(list){
+          list.innerHTML = targetReqs(targetJuzSel).map(function(r){
+            var ic = r.s === "done"
+              ? '<svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>'
+              : '<svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>';
+            return '<li class="' + r.s + '"><span class="req-ic">' + ic + '</span><span>' + r.t + '<small>' + r.d + '</small></span></li>';
+          }).join("");
+        }
+      }
+      $$(".target-opt").forEach(function(b){
+        b.addEventListener("click", function(){
+          targetJuzSel = parseInt(b.getAttribute("data-target-juz"), 10) || 30;
+          renderTargetLevel();
+        });
+      });
+      renderTargetLevel();
 
       /* --- sambung ayat: 10 soal (Al-Ikhlas, Al-Falaq, An-Nas), tanpa jalan buntu --- */
       var SAMBUNG_Q = [
@@ -6120,7 +6882,24 @@
           ? "Bantuan Bara sudah dipakai di sesi ini"
           : "Bantuan Bara (sisa 1) · singkirkan 1 kartu yang salah, biaya 20 poin";
       }
-      $("#sambungAudio").addEventListener("click", function(){ toastA("Memutar potongan ayat dari qari (masih contoh)…"); });
+      /* nomor surah dan ayat untuk tiap soal Sambung Ayat,
+         mengikuti urutan soal di SAMBUNG_Q */
+      var SAMBUNG_SA = [[112,1],[112,2],[112,3],[113,1],[113,2],[113,3],[113,4],[114,1],[114,2],[114,3]];
+      $("#sambungAudio").addEventListener("click", function(){
+        var sa = SAMBUNG_SA[sIdx];
+        var url = qariUrl(curQari, sa[0], sa[1]);
+        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return; }
+        if(sAudio.getAttribute("data-src") !== url){
+          sAudio.src = url;
+          sAudio.setAttribute("data-src", url);
+        } else {
+          sAudio.currentTime = 0;
+        }
+        sAudio.playbackRate = curSpeed;
+        var p = sAudio.play();
+        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        toastA("Memutar ayat " + sa[1] + " Surah " + SURAH_NAMES[sa[0] - 1] + " · " + QARI[curQari].label + ".");
+      });
       $("#sambungCheck").addEventListener("click", function(){
         if(sDone){
           if(sIdx < SAMBUNG_Q.length - 1){ sIdx++; sambungRender(); }
@@ -6173,26 +6952,17 @@
       });
       sambungRender();
 
-      /* --- dengar ayat --- */
-      var playing = true, playSecs = 88;
+      /* --- dengar ayat: pemutar audio qari asli ---
+         Satu elemen audio memutar berkas qari terpilih untuk
+         Surah Al-Ikhlas: per ayat untuk qari mode ayat
+         (Al-Husary Muallim dan Alafasy), satu surah penuh
+         untuk qari anak (Thoha). Waktu putar dan durasi
+         dibaca langsung dari berkas audionya. Pengulangan
+         ayat memakai seg Ulang ayat: setiap putaran selesai,
+         ayat dimulai lagi sampai jumlah putarannya tercapai. */
       var disc = $("#disc"), playBtn = $("#playBtn"), playIco = $("#playIco"), playWave = $("#playWave");
-      setInterval(function(){
-        if(!playing){ return; }
-        var dengarView = $('.view[data-view="dengar"]');
-        if(dengarView && !dengarView.classList.contains("on")){ return; }
-        playSecs++;
-        if(playSecs >= 275){ playSecs = 0; }
-        var m = Math.floor(playSecs / 60), s = playSecs % 60;
-        $("#playTime").textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
-      }, 1000);
-      playBtn.addEventListener("click", function(){
-        playing = !playing;
-        playIco.innerHTML = '<use href="#i-' + (playing ? "pause" : "play") + '"/>';
-        playBtn.setAttribute("aria-label", playing ? "Jeda" : "Putar");
-        disc.classList.toggle("spin", playing);
-        playWave.classList.toggle("playing", playing);
-      });
-      /* --- ganti ayat di pemutar Dengar Ayat (4 ayat Al-Ikhlas) --- */
+      var dAudio = new Audio();
+      dAudio.preload = "auto";
       var DENGAR_AYAT = [
         { ar:'قُلْ هُوَ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱللَّهُ</span> أَحَدٌ<span class="endmark">١</span>', id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
         { ar:'ٱللَّهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">ٱلصَّمَدُ</span><span class="endmark">٢</span>', id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
@@ -6200,26 +6970,131 @@
         { ar:'وَلَمْ يَكُنْ لَهُ <span style="background:var(--yellow);border-radius:7px;padding:0 4px">كُفُوًا</span> أَحَدٌ<span class="endmark">٤</span>', id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
       ];
       var dengarIdx = 1;
+      var repActive = false, repTarget = 1, repCount = 0;
+      var repStatus = $("#repStatus"), repStatusTxt = $("#repStatusTxt"), repStartLbl = $("#repStartLbl");
+      function dengarPlaying(){ return !dAudio.paused && !dAudio.ended; }
+      function dengarSetUI(){
+        var pl = dengarPlaying();
+        playIco.innerHTML = '<use href="#i-' + (pl ? "pause" : "play") + '"/>';
+        playBtn.setAttribute("aria-label", pl ? "Jeda" : "Putar");
+        disc.classList.toggle("spin", pl);
+        playWave.classList.toggle("playing", pl);
+      }
       function renderDengar(){
         $("#dengarAr").innerHTML = DENGAR_AYAT[dengarIdx].ar;
         $("#dengarId").textContent = DENGAR_AYAT[dengarIdx].id;
-        playSecs = 0;
+        var ayatLbl = $("#dengarAyatLabel");
+        if(ayatLbl){ ayatLbl.textContent = "Ayat " + (dengarIdx + 1) + " dari " + DENGAR_AYAT.length + " · Surah Al-Ikhlas"; }
         $("#playTime").textContent = "00:00";
+        $("#playDur").textContent = "00:00";
       }
+      function dengarLoad(play){
+        var url = qariUrl(curQari, 112, dengarIdx + 1);
+        if(!url){ toastA("Audio qari untuk surah ini belum tersedia."); return; }
+        if(dAudio.getAttribute("data-src") !== url){
+          dAudio.src = url;
+          dAudio.setAttribute("data-src", url);
+        } else {
+          dAudio.currentTime = 0;
+        }
+        dAudio.playbackRate = curSpeed;
+        if(play){
+          var p = dAudio.play();
+          if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        }
+        dengarSetUI();
+      }
+      function setDengarSpeed(v){ dAudio.playbackRate = v; }
+      function repShowStatus(){
+        if(!repStatus){ return; }
+        repStatus.hidden = false;
+        var what = QARI[curQari].mode === "surah" ? "Surah Al-Ikhlas penuh" : "Ayat " + (dengarIdx + 1) + " · Surah Al-Ikhlas";
+        repStatusTxt.textContent = repTarget > 0
+          ? "Putaran " + Math.max(1, repCount + 1) + " dari " + repTarget + " · " + what
+          : "Putaran " + Math.max(1, repCount + 1) + " · terus mengulang " + what;
+      }
+      function repStop(done){
+        repActive = false;
+        repCount = 0;
+        if(repStartLbl){ repStartLbl.textContent = "Mulai Pengulangan"; }
+        if(repStatus){ repStatus.hidden = true; }
+        if(done){ toastA("Pengulangan selesai! Hafalanmu makin kuat."); }
+      }
+      function stopDengarAudio(){
+        if(!dAudio.paused){ dAudio.pause(); }
+        repStop(false);
+        dengarSetUI();
+      }
+      playBtn.addEventListener("click", function(){
+        if(dengarPlaying()){ dAudio.pause(); dengarSetUI(); return; }
+        if(!dAudio.getAttribute("data-src")){ dengarLoad(true); return; }
+        dAudio.playbackRate = curSpeed;
+        var p = dAudio.play();
+        if(p && p.catch){ p.catch(function(){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }); }
+        dengarSetUI();
+      });
+      dAudio.addEventListener("play", dengarSetUI);
+      dAudio.addEventListener("pause", dengarSetUI);
+      dAudio.addEventListener("timeupdate", function(){
+        $("#playTime").textContent = fmtTime(dAudio.currentTime);
+      });
+      dAudio.addEventListener("loadedmetadata", function(){
+        $("#playDur").textContent = fmtTime(dAudio.duration);
+      });
+      dAudio.addEventListener("error", function(){
+        dengarSetUI();
+        if(dAudio.getAttribute("data-src")){ toastA("Audio qari belum bisa dimuat. Cek koneksi internetnya ya."); }
+      });
+      dAudio.addEventListener("ended", function(){
+        if(repActive){
+          repCount++;
+          if(repTarget > 0 && repCount >= repTarget){
+            repStop(true);
+            dengarSetUI();
+            return;
+          }
+          repShowStatus();
+          dAudio.currentTime = 0;
+          var p = dAudio.play();
+          if(p && p.catch){ p.catch(function(){}); }
+          return;
+        }
+        if(QARI[curQari].mode === "ayah" && dengarIdx < DENGAR_AYAT.length - 1){
+          dengarIdx++;
+          renderDengar();
+          dengarLoad(true);
+          return;
+        }
+        dengarSetUI();
+      });
+      /* pindah ayat tidak lagi memunculkan popup: posisi ayat
+         cukup ditunjukkan label kecil #dengarAyatLabel di layar,
+         yang diperbarui renderDengar() setiap kali ayat berganti */
       $("#ayatNext").addEventListener("click", function(){
+        var wasPlaying = dengarPlaying();
         dengarIdx = (dengarIdx + 1) % DENGAR_AYAT.length;
+        repCount = 0;
         renderDengar();
-        toastA("Ayat " + (dengarIdx + 1) + " dari 4 · Surah Al-Ikhlas.");
+        dengarLoad(wasPlaying);
+        if(repActive){ repShowStatus(); }
       });
       $("#ayatPrev").addEventListener("click", function(){
+        var wasPlaying = dengarPlaying();
         dengarIdx = (dengarIdx + DENGAR_AYAT.length - 1) % DENGAR_AYAT.length;
+        repCount = 0;
         renderDengar();
-        toastA("Ayat " + (dengarIdx + 1) + " dari 4 · Surah Al-Ikhlas.");
+        dengarLoad(wasPlaying);
+        if(repActive){ repShowStatus(); }
       });
       $("#ayatRepeat").addEventListener("click", function(){
-        playSecs = 0;
-        $("#playTime").textContent = "00:00";
-        if(!playing){ playBtn.click(); }
+        if(!dAudio.getAttribute("data-src")){ dengarLoad(true); }
+        else {
+          dAudio.currentTime = 0;
+          if(!dengarPlaying()){
+            var p = dAudio.play();
+            if(p && p.catch){ p.catch(function(){}); }
+          }
+        }
         toastA("Mengulang ayat " + (dengarIdx + 1) + " dari awal.");
       });
       $("#discDl").addEventListener("click", function(){ toastA("Surah Al-Ikhlas tersimpan, bisa didengar tanpa internet."); });
@@ -6926,12 +7801,14 @@
         });
       });
 
-      /* --- pengaturan: saklar + ukuran huruf Arab --- */
+      /* --- pengaturan: saklar + ukuran huruf Arab ---
+         Perubahan pengaturan langsung berlaku dan terlihat di
+         tempatnya, tanpa popup konfirmasi; popup hanya dipakai
+         untuk hal penting di luar pengaturan biasa. */
       $$(".switch").forEach(function(sw){
         sw.addEventListener("click", function(){
           var on = sw.classList.toggle("on");
           sw.setAttribute("aria-pressed", on ? "true" : "false");
-          toastA(sw.getAttribute("data-set-lbl") + (on ? " dinyalakan." : " dimatikan."));
         });
       });
       var ARAB_SIZES = { kecil:["26px", "19px"], sedang:["32px", "23px"], besar:["40px", "28px"] };
@@ -6942,7 +7819,6 @@
           var s = ARAB_SIZES[b.getAttribute("data-arab-size")];
           phoneA.style.setProperty("--arab-size", s[0]);
           phoneA.style.setProperty("--arab-size-doa", s[1]);
-          toastA("Ukuran huruf Arab sekarang: " + b.textContent + ".");
         });
       });
       /* --- tema warna: 4 pilihan serasi, diterapkan ke seluruh prototipe --- */
@@ -6979,7 +7855,6 @@
         b.addEventListener("click", function(){
           var key = b.getAttribute("data-theme");
           applyTheme(key);
-          toastA("Tema warna " + THEME_NAMES[key] + " sekarang dipakai di semua layar.");
         });
       });
       /* tema aktif bawaan: Oranye Hangat, konsisten dengan warna
@@ -7009,11 +7884,6 @@
         var origAddCoins = addCoins;
         addCoins = function(n){ origAddCoins(n); achCoinEl.textContent = coinTotal; };
       }
-      /* --- baris surah terkunci di Kurikulum: beri tahu cara
-         membukanya saat diketuk --- */
-      $$("[data-locked-msg]").forEach(function(el){
-        el.addEventListener("click", function(){ toastA(el.getAttribute("data-locked-msg")); });
-      });
       /* --- koleksi bintang & lencana: ketuk untuk info asal
          dan cara mendapatkannya --- */
       $$("[data-star-msg]").forEach(function(el){
@@ -7089,7 +7959,7 @@
         unlockCert("#certIkhlasCard", "#certDlIkhlas", "Telah menyelesaikan hafalan Surah Al-Ikhlas (4 ayat). Kerja bagus!");
         unlockCert("#certLevelCard", "#certDlLevel", "Telah menuntaskan semua surah di Level 1: Al-Fatihah dan Al-Ikhlas. Selamat naik ke Level 2!");
         var cn = $("#certHomeNote");
-        if(cn){ cn.textContent = "3 sertifikat didapat, koleksimu lengkap"; }
+        if(cn){ cn.textContent = "3 sertifikat didapat, 1 lagi menunggu"; }
       }
       $("#nextQBtn").addEventListener("click", function(){ ikhlasLessonDone = true; });
       $("#luContinue").addEventListener("click", unlockIkhlasCerts);
@@ -7100,69 +7970,54 @@
         });
       }
 
-      /* --- Dengar Ayat: pilihan qari mengganti nama qari yang
-         tampil di pemutar (suaranya tetap contoh, seperti
-         keterangan di layar) --- */
+      /* --- Dengar Ayat: pilihan qari mengganti sumber audio
+         pemutar ke rekaman qari yang dipilih (qari anak Thoha
+         dari Archive.org, Al-Husary Muallim dan Alafasy per
+         ayat dari EveryAyah), dan pilihan kecepatan mengatur
+         laju putar audio yang sama di Dengar Ayat dan Hafalan. --- */
       $$(".qari-opt").forEach(function(b){
         b.addEventListener("click", function(){
-          $$(".qari-opt").forEach(function(x){ x.classList.remove("on"); });
-          b.classList.add("on");
-          $("#qariName").textContent = b.getAttribute("data-qari-label");
-          toastA("Qari diganti ke " + b.getAttribute("data-qari-label") + ". Suaranya masih contoh ya, belum rekaman qari asli.");
+          curQari = b.getAttribute("data-qari");
+          var wasPlaying = dengarPlaying();
+          if(!dAudio.paused){ dAudio.pause(); }
+          dAudio.removeAttribute("data-src");
+          repStop(false);
+          syncQariUI();
+          dengarLoad(wasPlaying);
         });
       });
-
-      /* --- Dengar Ayat: pengulangan ayat untuk hafalan.
-         Pilihan 1x / 3x / 5x / Terus dari seg "Ulang ayat"
-         menjalankan putaran ulang ayat yang sedang diputar:
-         setiap putaran ayat dimulai lagi dari awal dan status
-         putarannya tampil, sampai jumlahnya tercapai. --- */
-      var repTarget = 1, repTimer = null, repCount = 0;
-      var repStatus = $("#repStatus"), repStatusTxt = $("#repStatusTxt"), repStartLbl = $("#repStartLbl");
-      function repShowStatus(){
-        if(!repStatus){ return; }
-        repStatus.hidden = false;
-        repStatusTxt.textContent = repTarget > 0
-          ? "Putaran " + Math.max(1, repCount) + " dari " + repTarget + " · Ayat " + (dengarIdx + 1) + " · Surah Al-Ikhlas"
-          : "Putaran " + Math.max(1, repCount) + " · terus mengulang Ayat " + (dengarIdx + 1);
-      }
-      function repStop(done){
-        if(repTimer){ clearInterval(repTimer); repTimer = null; }
-        if(repStartLbl){ repStartLbl.textContent = "Mulai Pengulangan"; }
-        if(repStatus){ repStatus.hidden = true; }
-        if(done){ toastA("Pengulangan selesai! Ayat " + (dengarIdx + 1) + " sudah diulang " + repTarget + " kali. Hafalanmu makin kuat."); }
-      }
-      function repTick(){
-        repCount++;
-        if(repTarget > 0 && repCount > repTarget){ repStop(true); return; }
-        renderDengar();
-        repShowStatus();
-      }
       var repStartBtn = $("#repStart");
       if(repStartBtn){
         repStartBtn.addEventListener("click", function(){
-          if(repTimer){ repStop(false); toastA("Pengulangan dihentikan."); return; }
+          if(repActive){ repStop(false); toastA("Pengulangan dihentikan."); return; }
+          repActive = true;
           repCount = 0;
-          if(!playing){ playBtn.click(); }
           repStartLbl.textContent = "Berhenti";
-          repTick();
-          repTimer = setInterval(repTick, 2600);
+          repShowStatus();
+          if(!dAudio.getAttribute("data-src")){ dengarLoad(true); }
+          else if(!dengarPlaying()){
+            dAudio.currentTime = 0;
+            var p = dAudio.play();
+            if(p && p.catch){ p.catch(function(){}); }
+          }
         });
       }
       $$("#repeatSeg button").forEach(function(b){
         b.addEventListener("click", function(){
           repTarget = parseInt(b.getAttribute("data-rep"), 10) || 0;
-          if(repTimer){ repStop(false); }
+          if(repActive){ repStop(false); }
         });
       });
-      ["#ayatNext", "#ayatPrev"].forEach(function(sel){
-        $(sel).addEventListener("click", function(){
-          repCount = 0;
-          if(repTimer){ repShowStatus(); }
+      $$("#speedSeg button").forEach(function(b){
+        b.addEventListener("click", function(){
+          curSpeed = parseFloat(b.getAttribute("data-speed")) || 1;
+          dAudio.playbackRate = curSpeed;
+          hAudio.playbackRate = curSpeed;
+          syncSpeedUI();
         });
       });
       $$('.view[data-view="dengar"] [data-exit-lesson]').forEach(function(b){
-        b.addEventListener("click", function(){ repStop(false); });
+        b.addEventListener("click", function(){ stopDengarAudio(); });
       });
 
     })();
