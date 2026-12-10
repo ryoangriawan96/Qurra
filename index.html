@@ -1649,6 +1649,11 @@
       .surah-name-caption{ display:inline-block; font-size:18px; line-height:1; vertical-align:-4px; }
       /* sheet pilihan mode: glyph di atas judul latin, di tengah */
       .surah-name-sheet{ display:block; text-align:center; font-size:36px; line-height:1.25; margin-bottom:2px; }
+      /* kartu info surah di dalam sheet: jumlah ayat, tempat
+         turun, arti nama, dan tema surah */
+      .sheet-info{ background:var(--lav-soft); border-radius:16px; padding:10px 14px; margin:0 0 10px; }
+      .sheet-info b{ display:block; font-size:13px; color:var(--purple-dark); text-align:center; }
+      .sheet-info span{ display:block; font-size:12px; color:var(--muted); text-align:center; margin-top:2px; line-height:1.45; }
 
       /* ============================================================
          HAFALAN — layout lebih lega. Jarak antara baris atas,
@@ -4309,6 +4314,11 @@
                             <span class="qdd-txt"><b>Minshawi dengan Anak</b><span>Guru dan anak bergantian · ayat per ayat, enak diikuti</span></span>
                             <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
                           </button>
+                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="husaryAnak">
+                            <span class="qdd-chip qdd-chip-a"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>
+                            <span class="qdd-txt"><b>Husary dengan Anak</b><span>Guru membaca, anak mengulang · ayat per ayat</span></span>
+                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+                          </button>
                           <div class="qdd-cat"><span>Dewasa</span></div>
                           <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="husary">
                             <span class="qdd-chip qdd-chip-b"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></span>
@@ -5553,6 +5563,10 @@
                   <span class="surah-name surah-name-sheet" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
                   <h3 id="sheetTitle">Al-Ikhlas</h3>
                   <p>Pilih satu cara belajar hari ini.</p>
+                  <div class="sheet-info" id="sheetInfo" hidden>
+                    <b id="sheetInfoMeta">4 ayat · Makkiyah · Arti: Ikhlash</b>
+                    <span id="sheetInfoTema"></span>
+                  </div>
                   <button class="mode-btn" type="button" data-mode="hafalan">
                     <span class="m-ico" style="background:#FFF7EA;color:#EA580C"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
                     <span><b>Hafalan</b><span>Baca, sembunyikan ayat, rekam suara</span></span>
@@ -5681,6 +5695,14 @@
          kurikulum per juz di layar Kurikulum. */
       var SURAH_NAMES = ["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Gafir","Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jasiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadalah","Al-Hasyr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Tagabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddassir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","'Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Gasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takasur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kautsar","Al-Kafirun","An-Nasr","Al-Lahab","Al-Ikhlas","Al-Falaq","An-Nas"];
       var SURAH_AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+      /* --- Info surah (jumlah ayat, tempat turun, arti nama,
+         dan tema) untuk kartu info di sheet surah. Data
+         bab/surah terverifikasi; tidak ditampilkan nama
+         sumbernya di layar. QUL_PLACE: M = Makkiyah,
+         D = Madaniyah, urut nomor surah 1-114. --- */
+      var QUL_PLACE = "MDDDDMMDDMMMDMMMMMMMMDMDMMMMMMMMDMMMMMMMMMMMMMDDDMMMMMDMDDDDDDDDDDMMMMMMMMMDMMMMMMMMMMMMMMMMMMMMMDDMMMMMMMMMMDMMMM";
+      var QUL_ARTI = ["Pembukaan","Sapi Betina","Keluarga Imran","Wanita","Jamuan (Hidangan Makanan)","Binatang Ternak","Tempat-tempat Tinggi","Rampasan Perang","Pengampunan","Yunus","Hud","Yusuf","Guruh (Petir)","Ibrahim","Bukit","Lebah Madu","Perjalanan Malam","Para Penghuni Gua","Maryam","Tha-Ha","Para Nabi","Haji","Orang-orang Mukmin","Cahaya","Pembeda","Penyair","Semut","Kisah-kisah","Laba-laba","Bangsa Romawi","Luqman","Sujud","Golongan yang Bersekutu","Saba\\'","Pencipta","Yas Sin","Barisan-barisan","Shad","Para Rombongan","Sang Maha Pengampun","Yang Dijelaskan","Musyawarah","Perhiasan","Kabut","Yang Bertekuk Lutut","Bukit-bukir Pasir","Muhammad","Kemenangan","Kamar-kamar","Qaf","Angin yang Menerbangkan","Bukit","Bintang","Bulan","Yang Maha Pemurah","Hari Kiamat","Besi","Wanita yang Menggugat","Pengusiran","Wanita yang Diuji","Barisan","Hari Jum\\'at","Kaum Munafik","Hari Dinampakkan Kesalahan","Perceraian","Mengharamkan","Kerajaan","Pena","Kenyataan (Hari Kiamat)","Tempat yang Naik","Nuh","Jin","Orang yang Berselimut","Orang yang Berkemul","Hari Berbangkit","Manusia","Malaikat-malaikan yang Diutus","Berita Besar","Malaikat yang Mencabut","Ia Bermuka Masam","Menggulung","Terbelah","Orang-orang Curang","Terbelah","Gugusan Bintang","Yang Datang di Malam Hari","Yang Paling Tinggi","Hari Pembalasan","Fajar","Negeri","Matahari","Malam","Waktu Dhuha","Melapangkan","Buah Tin","Segumpal Darah","Kemuliaan","Pembuktian","Kegoncangan","Berlari Kencang","Hari Kiamat","Bermegah-megahan","Waktu Sore","Pengumpat","Gajah","Suku Quraisy","Barang yang Berguna","Nikmat Berlimpah","Orang-orang Kafir","Pertolongan","Gejolak Api (Sabut)","Ikhlash","Waktu Shubuh","Umat Manusia"];
+      var QUL_TEMA = ["Surat \"Al Faatihah\" (Pembukaan), yang diturunkan di Mekah dan terdiri dari 7 ayat, adalah surat yang paling pertama diturunkan secara…","Dakwah Islamiyah yang dihadapkan kepada umat Islam, ahli kitab dan para musyrikin.","Dalil-dalil dan alasan-alasan yang membantah orang Nasrani yang mempertuhankan Nabi 'Isa a.s.; ketauhidan adalah dasar yang dibawa oleh…","Surat An Nisaa' terdiri dari 176 ayat dan termasuk surat Madaniyyah terpanjang setelah surat Al Baqarah.","Surat Al-Ma-idah terdiri dari 120 ayat dan termasuk surat Madaniyyah. Hanya saja ada ayat-ayat yang diturunkan di Mekah, pada waktu haji…","Dinamakan Al-An'am karena di dalamnya disebut kata \"An'am\" yang memiliki kaitan erat dengan adat istiadat kaum musyrikin; mereka biasa…","Dinamakan \"Al-A'raf\" karena perkataan Al-A'raf terdapat dalam ayat 46 yang mengemukakan tentang keadaan orang-orang yang berada di atas…","Surat Al-Anfal terdiri dari 75 ayat dan termasuk surat Madaniyyah, karena seluruh ayatnya diturunkan di Madinah.","Dinamakan juga dengan \"Baraa'ah\" yang berarti berlepas diri yang di sini maksudnya pernyataan pemutusan hubungan, disebabkan kebanyakan…","Surat Yunus terdiri dari 109 ayat dan termasuk surat Makkiyyah, kecuali ayat 40, 94, dan 95 yang diturunkan di Madinah.","Surat Hud termasuk surat Makkiyyah, terdiri dari 123 ayat, dan diturunkan setelah surat Yunus.","Kenabian Yusuf dan mukjizat-mukjizatnya; menentukan hukum dalam agama adalah hak Allah semata; qadha Allah tak dapat diubah; semua rasul…","Allahlah yang menciptakan dan mengatur alam semesta; ilmu Allah meliputi segala sesuatu; keberadaan malaikat yang selalu memelihara manusia…","Al-Qur'an adalah pembimbing manusia ke jalan Allah; segala sesuatu di alam ini milik Allah; keingkaran manusia terhadap Allah tidaklah…","Kepastian nasib suatu bangsa hanya di tangan Allah; Allah menjamin kemurnian Al-Qur'an sepanjang masa; setan tidak mampu naik ke alam…","Kepastian adanya hari kiamat; keesaan Allah, kekuasaan-Nya dan kesempurnaan ilmu-Nya serta dalil-dalilnya; pertanggungjawaban manusia…","Allah tidak mempunyai anak baik berupa manusia ataupun malaikat; Allah pasti memberikan rezeki kepada manusia; Allah mempunyai nama-nama…","Kekuasaan Allah untuk memberikan hidup kepada manusia di luar hukum kebiasaan; dasar-dasar Tauhid dan keadilan Allah tidak akan berubah…","Allah berbuat sesuatu sesuai dengan kehendak-Nya meskipun tidak sesuai dengan hukum alam; 'Isa bukan anak Allah karena mustahil Allah…","Surat Thaha terdiri dari 135 ayat, diturunkan setelah diturunkannya surat Maryam, dan termasuk surat Makkiyyah.","Surat Al-Anbiya' terdiri dari 112 ayat dan termasuk surat Makkiyyah.","Keimanan tentang adanya kebangkitan dan huru-hara hari kiamat; dari susunan alam semesta dapat diambil bukti-bukti tentang keberadaan Allah…","Kepastian hari kebangkitan dan hal-hal yang terjadi pada hari kiamat; Allah tidak memerlukan anak atau sekutu. Manusia dibebani sesuai…","Kesaksian lidah dan anggota-anggota tubuh atas segala perbuatan manusia pada hari kiamat; hanya Allah yang menguasai langit dan bumi…","Allah Mahabesar berkah dan kebaikan-Nya; hanya Allah yang menguasai langit dan bumi; Allah tidak memiliki anak dan sekutu; Al-Qur'an…","Dinamakan \"Asy Syu'ara'\" yang berarti penyair diambil dari kata \"Asy Syu'ara'\" yang terdapat pada ayat ke-224, ketika Allah secara khusus…","Al-Qur'an adalah rahmat dan petunjuk bagi orang-orang mukmin; keesaan dan kekuasaan Allah dan keadaan-Nya tidak memerlukan sekutu-sekutu…","Allah Yang menentukan segala sesuatu dan manusia harus ridha dengan ketentuan itu; alam adalah fana dan hanya Allah yang Kekal; semuanya…","Bukti-bukti tentang keberadaan hari kebangkitan dan ancaman terhadap orang-orang yang mengingkarinya; setiap jiwa akan merasakan mati dan…","Bukti-bukti kerasulan Nabi Muhammad terkait perkara gaib, seperti kemenangan bangsa Romawi atas kerajaan Persia; bukti-bukti keesaan Allah…","Al-Qur'an merupakan petunjuk dan rahmat yang dirasakan oleh orang-orang mukmin; keadaan di langit dan di bumi serta keajaiban-keajaiban…","Menyatakan bahwa Nabi Muhammad benar-benar seorang rasul dan menjelaskan bahwa kepada musyrikin Mekah belum pernah diutus seorang rasul pun…","Cukuplah Allah saja sebagai Pelindung; takdir Allah tidak dapat ditolak; Nabi Muhammad adalah contoh dan teladan yang paling baik; Nabi…","Ilmu Allah meliputi segala yang ada di langit dan di bumi; kebenaran adanya hari kebangkitan dan hari pembalasan; Nabi Muhammad adalah…","Bukti-bukti kekuasaan Allah dan nikmat-nikmat yang telah Dia anugerahkan; Allah menciptakan para malaikat sesuai dengan bentuk yang Dia…","Bukti-bukti adanya hari kebangkitan; Al-Qur'an bukanlah syair; ilmu, kekuasaan dan rahmat Allah; surga dan sifat-sifatnya yang disediakan…","Dalil-dalil tentang keesaan Allah; keberadaan hari kebangkitan; keberadaan padang mahsyar dan hari kiamat; malaikat-malaikat selalu…","Dalil-dalil tentang kenabian Muhammad, bahwa beliau mengetahui hal-hal yang hanya dapat diketahui melalui jalan wahyu; sumpah Iblis untuk…","Dalil-dalil keesaan dan kekuasaan Allah; malaikat-malaikat berkumpul di sekeliling 'Arsy bertasbih kepada Allah; pada hari kiamat setiap…","Sifat-sifat malaikat yang memikul 'Arsy dan yang berada di sekitarnya; dalil-dalil yang menunjukkan kekuasaan Allah, sifat-sifat Allah yang…","Al-Qur'an dan sikap orang-orang musyrik terhadapnya; kejadian-kejadian langit dan bumi serta apa yang ada pada keduanya membuktikan…","Dalil-dalil tentang Allah Yang Maha Esa dengan menerangkan kejadian langit dan bumi, turunnya hujan, berlayarnya kapal di lautan dengan…","Al-Qur'an berasal dari Lauh Mahfuzh; Nabi 'Isa itu hanyalah seorang hamba Allah; pengakuan Nabi 'Isa bahwa Allahlah Tuhan yang sebenarnya…","Dalil-dalil atas kenabian Muhammad; huru-hara dan kedahsyatan hari kiamat; pada hari kiamat hanya amal-amal yang dapat menolong seseorang…","Keterangan-keterangan dan dalil-dalil atas keberadaan Allah Pencipta langit dan bumi; akibat perbuatan buruk dan baik akan kembali kepada…","Dalil-dalil dan bukti keesaan Allah dan bahwa penyembah-penyembah berhala adalah sesat; orang-orang mukmin akan mendapat kebahagiaan dan…","Orang yang mati syahid akan masuk surga; balasan-balasan yang disediakan di akhirat bagi orang-orang yang takwa dan orang-orang yang…","Allah mempunyai bala tentara di langit dan di bumi; janji Allah kepada orang mukmin bahwa mereka akan mendapat ampunan dan pahala yang…","Masuk Islam harus disempurnakan dengan iman yang sebenar-sebenarnya. Larangan mengambil keputusan yang menyimpang dari ketetapan Allah dan…","Pada hari kiamat semua manusia akan hadir di padang mahsyar diiringi dua orang malaikat, yang satu sebagai pengiringnya dan yang lainnya…","Keadaan orang-orang yang beriman di dalam surga sebagai balasan ketaatan bagi orang yang bertakwa; manusia dan jin diciptakan Allah untuk…","Keadaan orang-orang kafir di dalam neraka dan keadaan orang-orang beriman di dalam surga; bukti kekuasaan dan keesaan Allah; setiap orang…","Al-Qur'an adalah wahyu Allah yang diturunkan kepada Nabi Muhammad dengan perantara melaikat Jibril; kebatilan penyembah berhala; tidak ada…","Pemberitaan bahwa datangnya hari kiamat sudah dekat, semua yang ada di alam adalah dengan ketetapan Allah; kehendak Allah pasti berlaku…","Allah mengajari manusia pandai berbicara; pohon-pohonan dan tumbuh-tumbuhan tunduk kepada Allah; semua makhluk akan hancur; Allah selalu…","Huru hara ketika hari kiamat terjadi; pada hari penghisaban manusia terbagi menjadi tiga golongan: golongan yang bersegera menjalankan…","Hanya kepada Allah semua urusan kembali; beberapa sifat Allah dan beberapa Asma-ul Husna serta pernyataan kekuasaan Allah di langit dan di…","Hukum zhihar dan sanksi-sanksi bagi orang yang melakukannya bila ia menarik kembali perkataannya; larangan menjadikan musuh Allah sebagai…","Apa yang berada di langit dan di bumi bertasbih memuji Allah: Allah pasti mengalahkan musuh-Nya dan musuh-musuh Rasul-Nya; Allah mempunyai…","Larangan mengadakan hubungan persahabatan dengan orang-orang kafir yang memusuhi Islam, namun dibolehkan mengadakan persahabatan dengan…","Semua yang ada di langit dan di bumi bertasbih kepada Allah, anjuran berjihad di jalan Allah, pengikut-pengikut Nabi Musa dan 'Isa pernah…","Menjelaskan sifat-sifat orang-orang munafik dan sifat-safat buruk pada umumnya, di antaranya: berdusta, bersumpah palsu dan penakut…","Keterangan tentang orang-orang munafik dan sifat-sifat mereka yang busuk di antaranya: pendusta, suka bersumpah palsu, sombong, kikir, dan…","Seluruh alam bertasbih kepada Allah, penjelasan tentang kekuasaan Allah serta keluasan ilmu-Nya; penegasan bahwa semua yang terjadi di alam…","Dalam surat ini diterangkan hukum-hukum talak, iddah, dan kewajiban masing-masing suami dan istri dalam masa talak dan iddah, agar tidak…","Kesempatan bertaubat itu hanyalah di dunia saja, segala amal perbuatan manusia di dunia akan dibalas di akhirat. Larangan mengharamkan apa…","Hidup dan mati adalah ujian bagi manusia; Allah menciptakan langit berlapis-lapis dan semua ciptaan-Nya mempunyai keseimbangan; perintah…","Nabi Muhammad bukanlah orang gila tetapi manusia yang berbudi pekerti yang agung; larangan bertoleransi di bidang kepercayaan; larangan…","Peringatan tentang azab pada hari kiamat yang ditimpakan kepada kaum-kaum Tsamud, 'Ad, Fir'aun, kaum Nuh, dan kaum-kaum sebelum mereka yang…","Perintah bersabar kepada Nabi Muhammad dalam menghadapi ejekan dan keingkaran orang-orang kafir, kejadian-kejadian pada hari kiamat; azab…","Ajakan Nabi Nuh kepada kaumnya untuk beriman dan bertaubat kepada Allah; perintah untuk memperhatikan kejadian alam semesta dan kejadian…","Pengetahuan tentang jin diperoleh Nabi Muhammad melalui wahyu; pernyataan iman segolongan jin kepada Allah; jin ada yang mukmin dan yang…","Petunjuk-petunjuk yang harus dilakukan oleh Rasulullah demi menguatkan ruhani guna persiapan menerima wahyu, yaitu dengan bangun pada malam…","Perintah untuk mulai berdakwah mengagungkan Allah, membersihkan pakaian, menjauhi maksiat, memberikan sesuatu dengan ikhlas dan bersabar…","Kepastian terjadinya hari kiamat dan huru-hara yang terjadi padanya; jaminan Allah terhadap ayat-ayat Al-Qur'an dalam dada Nabi sehingga…","Penciptaan manusia; petunjuk-petunjuk untuk mencapai kehidupan yang sempurna dengan menempuh jalan yang lurus; memenuhi nazar; memberi…","Penegasan Allah bahwa semua yang diancamkan-Nya pasti terjadi; peristiwa-peristiwa yang terjadi sebelum hari kebangkitan; peringatan Allah…","Pengingkaran orang-orang musyrik terhadap hari kebangkitan dan ancaman Allah terhadap sikap mereka itu; kekuasaan-kekuasaan Allah yang…","Penegasan Allah tentang adanya hari kiamat dan sikap orang-orang musyrik terhadapnya; manusia dibagi menjadi dua golongan di akhirat…","Dalil-dalil keesaan Allah; keadaan manusia pada hari kiamat. Dalam berdakwah hendaknya tidak membeda-bedakan orang-orang yang didakwahi…","Keguncangan yang terjadi pada hari kiamat; pada hari kiamat setiap jiwa akan mengetahui apa yang telah dikerjakannya di dunia; Al-Qur'an…","Peristiwa-peristiwa yang terjadi pada hari kiamat; peringatan kepada manusia agar tidak teperdaya sehingga durhaka kepada Allah; keberadaan…","Ancaman Allah terhadap orang-orang yang mengurangi hak orang lain dalam timbangan, ukuran, dan takaran; catatan kejahatan manusia…","Peristiwa-peristiwa pada permulaan terjadinya hari kiamat; peringatan bahwa manusia bersusah payah menemui Tuhannya; dalam menemui Tuhannya…","Sikap dan tindakan orang-orang kafir terhadap orang-orang yang mengikuti seruan para rasul; bukti-bukti kekuasaan dan keesaan Allah…","Setiap jiwa selalu dipelihara dan diawasi Allah; merenungkan asal muasal penciptaan diri sendiri, yaitu dari air mani, akan menghilangkan…","Perintah Allah untuk bertasbih dengan menyebut nama-Nya; Nabi Muhammad tidak akan lupa pada ayat-ayat yang dibacakan kepadanya; jalan yang…","Keterangan tentang orang-orang kafir pada hari kiamat dan azab yang ditimpakan kepada mereka; keterangan tentang orang-orang yang beriman…","Allah bersumpah bahwa azab terhadap orang-orang kafir tidak akan dapat dielakkan; beberapa contoh umat-umat yang sudah dibinasakan…","Manusia diciptakan Allah untuk berjuang menghadapi kesulitan; janganlah manusia teperdaya oleh kekuasaan dan kekayaan yang telah…","Kaum Tsamud telah dibinasakan Allah karena kedurhakaannya; Allah menegaskan bahwa membinasakan suatu kaum adalah mudah bagi-Nya…","Usaha manusia itu bermacam-macam dan balasannya pun berbeda-beda pula; orang yang suka berderma, bertakwa, dan membenarkan adanya pahala…","Allah tidak akan meninggalkan Nabi Muhammad; isyarat dari Allah bahwa kehidupan dan dakwah Nabi Muhammad akan bertambah baik dan…","Penegasan tentang nikmat-nikmat Allah yang diberikan kepada Nabi Muhammad dan pernyataan Allah bahwa setelah kesukaran pasti ada kemudahan…","Manusia adalah makhluk yang terbaik secara ruhaniah dan jasmaniah, tetapi ia akan menjadi sangat rendah jika tidak beriman dan beramal…","Perintah membaca Al-Qur'an; manusia diciptakan dari segumpal darah; Allah menjadikan pena sebagai alat mengembangkan ilmu pengetahuan…","Al-Qur'an mulai diturunkan pada malam Lailatul Qadar, yang nilainya lebih dari seribu bulan; para malaikat dan Jibril turun ke dunia pada…","Pernyataan dari ahli Kitab dan orang-orang musyrik bahwa mereka akan tetap berada dalam agama mereka masing-masing sampai datang nabi yang…","Keguncangan bumi yang sangat hebat pada hari kiamat dan kebingungan manusia ketika itu; pada hari kiamat manusia akan dikumpulkan untuk…","Ancaman Allah kepada manusia yang ingkar dan yang sangat mencintai harta benda bahwa mereka akan mendapat balasan yang setimpal ketika…","Kejadian-kejadian pada hari kiamat, yaitu manusia bertebaran, gunung berhamburan, amal perbuatan manusia ditimbang dan dibalasi.","Keinginan manusia untuk bermegah-megahan dalam hal duniawi sering melalaikan manusia dari tujuan hidupnya. Dia baru menyadari kesalahannya…","Semua manusia berada dalam kerugian apabila tidak mengisi waktunya dengan perbuatan-perbuatan baik.","Ancaman Allah terhadap orang-orang yang suka mencela orang lain, suka mengumpat dan suka mengumpulkan harta tetapi tidak menginfakkannya di…","Cerita tentang pasukan bergajah yang diazab oleh Allah dengan mengirimkan sejenis burung yang menyerang mereka sampai binasa.","Peringatan kepada orang Quraisy tentang nikmat-nikmat yang diberikan Allah kepada mereka, karena itu mereka diperintahkan untuk menyembah…","Beberapa sifat manusia yang dipandang sebagai mendustakan hari pembalasan serta ancaman terhadap orang-orang yang melakukan shalat dengan…","Allah telah menganugerahkan sungai \"Al-Kautsar\" di surga. Karena itu, shalatlah dan berkurbanlah. Nabi Muhammad akan mempunyai banyak…","Pernyataan bahwa Tuhan yang disembah Nabi Muhammad dan pengikut-pengikutnya bukanlah apa yang disembah oleh orang-orang kafir, dan Nabi…","Janji bahwa pertolongan Allah akan datang dan Islam akan mendapat kemenangan; perintah dari Allah agar bertasbih memuji-Nya dan memohon…","Kisah Abu Lahab dan istrinya yang menentang Rasulullah. Keduanya akan celaka dan masuk neraka. Harta dan segala usaha Abu Lahab tidak…","Penegasan tentang kemurnian keesaan Allah dan menolak segala macam kemusyrikan dan menerangkan bahwa tidak ada sesuatu yang menyamai-Nya.","Perintah agar kita berlindung kepada Allah dari segala macam kejahatan.","Surat ini terdiri dari 6 ayat, termasuk golongan surat Makkiyyah, dan diturunkan sesudah surat Al-Falaq. Nama An-Nas diambil dari \"An-Nas\"…"];
       var SURAH_JUZ = [1,1,3,4,6,7,8,9,10,11,11,12,13,13,14,14,15,15,16,16,17,17,18,18,18,19,19,20,20,21,21,21,21,22,22,22,23,23,23,24,24,25,25,25,25,26,26,26,26,26,26,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,29,29,29,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30];
       var JUZ_NAMES = ["Alif Lam Mim","Sayaqul","Tilkar Rusul","Lan Tanalu","Wal Muhsanat","La Yuhibbullah","Wa Iza Sami'u","Wa Lau Annana","Qalal Mala'u","Wa A'lamu","Ya'tazirun","Wa Mamin Da'bah","Wa Mabarri'u","Rubama","Subhanalladzi","Qalal Lam","Iqtaraba","Qad Aflaha","Wa Qalalladzina","Amman Khalaqa","Utlu Ma Uhiya","Wa Manyaqnut","Wa Mali","Faman Azlam","Ilaihi Yuraddu","Ha Mim","Qal Fama Khatbukum","Qad Sami'ullah","Tabarakalladzi","Amma Yatasa'alun"];
       var JUZ_RANGE = ["Al-Fatihah \u2013 Al-Baqarah 141","Al-Baqarah 142\u2013252","Al-Baqarah 253 \u2013 Ali 'Imran 92","Ali 'Imran 93 \u2013 An-Nisa 23","An-Nisa 24\u2013147","An-Nisa 148 \u2013 Al-Ma'idah 81","Al-Ma'idah 82 \u2013 Al-An'am 110","Al-An'am 111 \u2013 Al-A'raf 87","Al-A'raf 88 \u2013 Al-Anfal 40","Al-Anfal 41 \u2013 At-Taubah 92","At-Taubah 93 \u2013 Hud 5","Hud 6 \u2013 Yusuf 52","Yusuf 53 \u2013 Ibrahim","Al-Hijr \u2013 An-Nahl","Al-Isra \u2013 Al-Kahf 74","Al-Kahf 75 \u2013 Ta-Ha","Al-Anbiya \u2013 Al-Hajj","Al-Mu'minun \u2013 Al-Furqan 20","Al-Furqan 21 \u2013 An-Naml 55","An-Naml 56 \u2013 Al-'Ankabut 45","Al-'Ankabut 46 \u2013 Al-Ahzab 30","Al-Ahzab 31 \u2013 Ya-Sin 27","Ya-Sin 28 \u2013 Az-Zumar 31","Az-Zumar 32 \u2013 Fussilat 46","Fussilat 47 \u2013 Al-Jasiyah","Al-Ahqaf \u2013 Az-Zariyat 30","Az-Zariyat 31 \u2013 Al-Hadid","Al-Mujadalah \u2013 At-Tahrim","Al-Mulk \u2013 Al-Mursalat","An-Naba \u2013 An-Nas"];
@@ -5892,19 +5914,32 @@
       /* Surah yang sudah tuntas tetap membuka sheet ini: tantangannya
          bisa diulang sepuasnya, progress dan bintang tidak berubah. */
       var SHEET_INFO = {
-        fatihah:{ title:"Al-Fatihah", glyph:"surah001" },
-        ikhlas:{ title:"Al-Ikhlas", glyph:"surah112" },
-        falaq:{ title:"Al-Falaq", glyph:"surah113" },
-        nas:{ title:"An-Nas", glyph:"surah114" },
-        kafirun:{ title:"Al-Kafirun", glyph:"surah109" },
-        kautsar:{ title:"Al-Kautsar", glyph:"surah108" },
-        maun:{ title:"Al-Ma'un", glyph:"surah107" }
+        fatihah:{ title:"Al-Fatihah", glyph:"surah001", num:1 },
+        ikhlas:{ title:"Al-Ikhlas", glyph:"surah112", num:112 },
+        falaq:{ title:"Al-Falaq", glyph:"surah113", num:113 },
+        nas:{ title:"An-Nas", glyph:"surah114", num:114 },
+        kafirun:{ title:"Al-Kafirun", glyph:"surah109", num:109 },
+        kautsar:{ title:"Al-Kautsar", glyph:"surah108", num:108 },
+        maun:{ title:"Al-Ma'un", glyph:"surah107", num:107 }
       };
+      /* Kartu info surah: jumlah ayat, tempat turun (Makkiyah
+         atau Madaniyah), arti nama, dan tema surah, dari data
+         bab terverifikasi yang dibundel di QUL_PLACE, QUL_ARTI,
+         dan QUL_TEMA di atas. */
+      function fillSheetInfo(n){
+        var box = $("#sheetInfo"), meta = $("#sheetInfoMeta"), tema = $("#sheetInfoTema");
+        if(!box || !meta || !tema || !n || n < 1 || n > 114){ return; }
+        var place = QUL_PLACE.charAt(n - 1) === "M" ? "Makkiyah" : "Madaniyah";
+        meta.textContent = SURAH_AYAT[n - 1] + " ayat · " + place + " · Arti: " + QUL_ARTI[n - 1];
+        tema.textContent = QUL_TEMA[n - 1];
+        box.hidden = false;
+      }
       function openSheet(key){
         var info = SHEET_INFO[key] || SHEET_INFO.ikhlas;
         $("#sheetTitle").textContent = info.title;
         var g = sheet.querySelector(".surah-name-sheet");
         if(g){ g.textContent = info.glyph; g.setAttribute("aria-label", "Surah " + info.title); }
+        fillSheetInfo(info.num);
         sheet.classList.add("on");
       }
       /* Semua surah di Daftar Surah bisa dibuka sheet modenya,
@@ -5913,6 +5948,7 @@
         $("#sheetTitle").textContent = SURAH_NAMES[n - 1];
         var g = sheet.querySelector(".surah-name-sheet");
         if(g){ g.textContent = surahGlyph(n); g.setAttribute("aria-label", "Surah " + SURAH_NAMES[n - 1]); }
+        fillSheetInfo(n);
         sheet.classList.add("on");
       }
       /* Semua node surah bisa dibuka: tidak ada surah yang dikunci,
@@ -6544,9 +6580,19 @@
         $("#baraSpeech").textContent = "Satu ayat lagi, kamu bisa! Baca pelan-pelan ya.";
         $("#qariWave").classList.remove("playing");
       }
-      /* ===== Suara qari asli (sumber audio open source) =====
-         Catatan kejujuran format tiap qari (sumber tidak
-         ditampilkan di layar, hanya dicatat di sini):
+      /* ===== Suara qari asli =====
+         Catatan format tiap qari (tidak ditampilkan di layar,
+         hanya dicatat di sini):
+         - Qari yang tersedia di TarteelAI Quranic Universal
+           Library (QUL) memakai data QUL: Minshawi dengan anak,
+           Husary dengan anak, Al-Husary Muallim, dan Mishary
+           Rashid Alafasy. Berkasnya PER AYAT, jadi perpindahan
+           ayat eksak mengikuti berkas ayatnya, dan sorotan kata
+           di Surah Al-Ikhlas mengikuti timing segmen per kata
+           QUL yang dibundel di QUL_SEG_112 (bukan perkiraan),
+           kecuali Minshawi dengan anak yang segmen katanya
+           belum tersedia, sorotan katanya masih proporsional
+           di dalam berkas ayatnya yang eksak.
          - Muhammad Thoha Al Junayd, qari anak: PER SURAH,
            satu berkas satu surah penuh untuk Juz 29 dan 30,
            koleksi "Murrattal Al Quran kids" di Archive.org.
@@ -6561,14 +6607,7 @@
          - Muhammad Al Barrak, qari anak: PER SURAH, satu
            berkas satu surah, koleksi Archive.org
            (MohammadAlBarrak). Perpindahan ayat memakai
-           perkiraan proporsional.
-         - Minshawi dengan anak (Mushaf Muallim): PER AYAT
-           eksak, guru membaca lalu anak mengulang, berkas
-           per ayat pola EveryAyah (Minshawy_Teacher_128kbps).
-         - Al-Husary Muallim (Mahmoud Khalil Al-Husary mengajar
-           anak-anak, pelan, ayat per ayat): EveryAyah.com.
-         - Mishary Rashid Alafasy (murattal, ayat per ayat):
-           EveryAyah.com. */
+           perkiraan proporsional. */
       function pad3(n){ var s = String(n); while(s.length < 3){ s = "0" + s; } return s; }
       var THOHA_FILES = { 1:"001. Al fatihah.MP3", 67:"067. Al Mulk.MP3", 68:"068. Al Qalam.MP3", 69:"069. Al Haaqqah.MP3", 70:"070. Al-Ma'arij.MP3", 71:"071. Nuh.MP3", 72:"072. Al-Jinn.MP3", 73:"073. Al Muzzammil.MP3", 74:"074. Al Muddatstsir.MP3", 75:"075. Al Qiyaamah.MP3", 76:"076. Al Insaan.MP3", 77:"077. Al Mursalaat.MP3", 78:"078. An Naba.mp3", 79:"079. An Naaziaat.mp3", 80:"080. ' Abasa.mp3", 81:"081. At-Takwir.mp3", 82:"082. Al Infitaar.mp3", 83:"083. Al Mutaffiffiin.mp3", 84:"084. Al Insyiqaaq.mp3", 85:"085. Al Buruuj.mp3", 86:"086. Ath Thoriq.mp3", 87:"087.Al A'laa.mp3", 88:"088. Al Ghosyiyah.mp3", 89:"089. Al Fajr.mp3", 90:"090. Al Balad.mp3", 91:"091. Asy Syams.mp3", 92:"092. Al Lail.mp3", 93:"093. Adh Dhuhaa.mp3", 94:"094. Al Insyirah.mp3", 95:"095. At Tiin.mp3", 96:"096. Al Alaq.mp3", 97:"097. Al Qadr.mp3", 98:"098. Al Bayyinah.mp3", 99:"099. Az Zalzaalah.mp3", 100:"100. Al 'Aadiyaat.mp3", 101:"101. Al Qoori'ah.mp3", 102:"102. At Takaatsur.mp3", 103:"103. Al 'Asr.mp3", 104:"104. Al Humazah.mp3", 105:"105. Al Fiil.mp3", 106:"106. Quraysh.mp3", 107:"107. Al Maaun.mp3", 108:"108. Al Kautsar.mp3", 109:"109. Al Kaafirun.mp3", 110:"110. An Nasr.mp3", 111:"111. Al Lahab.mp3", 112:"112. Al Ikhlaas.mp3", 113:"113. Al Falaq.mp3", 114:"114. An Naas.mp3" };
       var QARI = {
@@ -6577,6 +6616,7 @@
         misbahi:{ label:"Ahmad Misbahi", mode:"surah" },
         barrak:{ label:"Muhammad Al Barrak", mode:"surah" },
         minshawi:{ label:"Minshawi dengan Anak", mode:"ayah" },
+        husaryAnak:{ label:"Husary dengan Anak", mode:"ayah" },
         husary:{ label:"Al-Husary Muallim", mode:"ayah" },
         alafasy:{ label:"Mishary Rashid Alafasy", mode:"ayah" }
       };
@@ -6586,6 +6626,7 @@
         misbahi:{ desc:"Qari cilik \u00b7 jernih, satu surah penuh", icon:"#i-star", chip:"qdd-chip-c" },
         barrak:{ desc:"Qari cilik \u00b7 lembut, satu surah penuh", icon:"#i-moon-star", chip:"qdd-chip-b" },
         minshawi:{ desc:"Guru dan anak bergantian \u00b7 ayat per ayat, enak diikuti", icon:"#i-users", chip:"qdd-chip-b" },
+        husaryAnak:{ desc:"Guru membaca, anak mengulang \u00b7 ayat per ayat", icon:"#i-users", chip:"qdd-chip-a" },
         husary:{ desc:"Guru anak-anak \u00b7 pelan, ayat per ayat", icon:"#i-book-open", chip:"qdd-chip-b" },
         alafasy:{ desc:"Murattal \u00b7 merdu dan tenang, ayat per ayat", icon:"#i-volume-2", chip:"qdd-chip-c" }
       };
@@ -6594,6 +6635,7 @@
       var QARI_AYAH_FOLDER = {
         ahmadsaud:"Ahmad_Saud_64kbps",
         minshawi:"Minshawy_Teacher_128kbps",
+        husaryAnak:"Husary_Muallim_128kbps",
         husary:"Husary_Muallim_128kbps",
         alafasy:"Alafasy_128kbps"
       };
@@ -6638,6 +6680,44 @@
           }
         }
         return { seg: b.length - 1, frac: 1 };
+      }
+      /* ===== Timing segmen per kata QUL, Surah Al-Ikhlas =====
+         Segmen [mulaiMs, selesaiMs] tiap kata per ayat dari
+         data segmen audio QUL untuk dua resitasi yang segmennya
+         tersedia: Al-Husary Muallim (dipakai juga oleh Husary
+         dengan Anak, rekaman Mushaf Muallim yang sama) dan
+         Mishary Rashid Alafasy. Sorotan kata untuk qari ini
+         mengikuti segmen eksak ini, bukan perkiraan proporsional.
+         Minshawi dengan anak belum punya segmen kata di data
+         ini, jadi sorotan katanya tetap proporsional di dalam
+         berkas ayatnya yang per ayat eksak. */
+      var QUL_SEG_112 = {
+        husary:{
+          1:[[150,710],[720,1170],[1180,2450],[2460,3150]],
+          2:[[0,1580],[1590,3010]],
+          3:[[250,630],[640,1640],[1650,2490],[2500,3580]],
+          4:[[150,750],[760,1480],[1490,2710],[2720,3980],[3990,4790]]
+        },
+        alafasy:{
+          1:[[30,390],[400,790],[800,1640],[1650,2300]],
+          2:[[40,980],[990,1850]],
+          3:[[60,390],[400,1000],[1010,1720],[1730,2490]],
+          4:[[30,650],[660,1130],[1140,2040],[2050,2950],[2960,3570]]
+        }
+      };
+      var QUL_SEG_KEY = { husary:"husary", husaryAnak:"husary", alafasy:"alafasy" };
+      /* Indeks kata yang sedang dibaca pada posisi tMs menurut
+         segmen QUL, atau -1 bila qari/ayat ini tidak punya
+         segmen (pemanggil memakai cara proporsional lama). */
+      function qulWordAt(qari, ayat, tMs){
+        var key = QUL_SEG_KEY[qari];
+        if(!key || !QUL_SEG_112[key]){ return -1; }
+        var segs = QUL_SEG_112[key][ayat];
+        if(!segs || !segs.length){ return -1; }
+        for(var i = 0; i < segs.length; i++){
+          if(tMs < segs[i][1]){ return i; }
+        }
+        return segs.length - 1;
       }
       var AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
       function arDigit(n){ return String(n).split("").map(function(c){ return AR_DIGITS[parseInt(c, 10)]; }).join(""); }
@@ -6731,7 +6811,7 @@
         { words:["قُلْ","هُوَ","ٱللَّهُ","أَحَدٌ"], id:"Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.", lat:"Qul huwallahu ahad" },
         { words:["ٱللَّهُ","ٱلصَّمَدُ"], id:"Allah tempat meminta segala sesuatu.", lat:"Allahush-shamad" },
         { words:["لَمْ","يَلِدْ","وَلَمْ","يُولَدْ"], id:"(Allah) tidak beranak dan tidak pula diperanakkan.", lat:"Lam yalid wa lam yulad" },
-        { words:["وَلَمْ","يَكُنْ","لَهُ","كُفُوًا","أَحَدٌ"], id:"Dan tidak ada sesuatu yang setara dengan Dia.", lat:"Wa lam yakul lahu kufuwan ahad" }
+        { words:["وَلَمْ","يَكُن","لَّهُۥ","كُفُوًا","أَحَدٌۢ"], id:"Dan tidak ada sesuatu yang setara dengan Dia.", lat:"Wa lam yakul lahu kufuwan ahad" }
       ];
       var hafFrom = 1, hafTo = 4, hafIdx = 0;
       var hafCtx = "dengar", hafSeekPending = false;
@@ -6764,10 +6844,14 @@
         var iq = $("#ikutiQariLbl");
         if(iq){ iq.textContent = "Al-Ikhlas ayat " + (hafIdx + 1) + " · Thoha Anak, pelan"; }
       }
+      function hafHighlightWord(wi){
+        if(!words.length){ return; }
+        words.forEach(function(w, i){ w.classList.toggle("hl", i === wi); });
+      }
       function hafHighlight(frac){
         if(!words.length){ return; }
         var wi = Math.min(words.length - 1, Math.floor(frac * words.length));
-        words.forEach(function(w, i){ w.classList.toggle("hl", i === wi); });
+        hafHighlightWord(wi);
       }
       function hafClearHighlight(){ words.forEach(function(w){ w.classList.remove("hl"); }); }
       function hafPlayAyat(){
@@ -6836,7 +6920,14 @@
         if(hAudio.paused || hAudio.ended){ return; }
         var dur = hAudio.duration;
         if(QARI[curQari].mode !== "surah"){
-          if(isFinite(dur) && dur > 0){ hafHighlight(hAudio.currentTime / dur); }
+          if(isFinite(dur) && dur > 0){
+            /* qari QUL: sorotan kata mengikuti segmen QUL yang
+               eksak; qari per ayat lain tetap proporsional di
+               dalam berkas ayatnya */
+            var hwi = qulWordAt(curQari, hafIdx + 1, hAudio.currentTime * 1000);
+            if(hwi >= 0){ hafHighlightWord(hwi); }
+            else { hafHighlight(hAudio.currentTime / dur); }
+          }
           return;
         }
         if(!isFinite(dur) || dur <= 0){ return; }
@@ -7278,11 +7369,11 @@
       /* --- sambung ayat: 10 soal (Al-Ikhlas, Al-Falaq, An-Nas), tanpa jalan buntu --- */
       var SAMBUNG_Q = [
         { surah:"Surah Al-Ikhlas", ar:'قُلْ هُوَ ٱللَّهُ أَحَدٌ<span class="endmark">١</span>', id:"Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.",
-          opts:["لَمْ يَلِدْ وَلَمْ يُولَدْ","ٱللَّهُ ٱلصَّمَدُ","وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"], right:1, contId:"Allah tempat meminta segala sesuatu." },
+          opts:["لَمْ يَلِدْ وَلَمْ يُولَدْ","ٱللَّهُ ٱلصَّمَدُ","وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"], right:1, contId:"Allah tempat meminta segala sesuatu." },
         { surah:"Surah Al-Ikhlas", ar:'ٱللَّهُ ٱلصَّمَدُ<span class="endmark">٢</span>', id:"Allah tempat meminta segala sesuatu.",
-          opts:["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","قُلْ هُوَ ٱللَّهُ أَحَدٌ","لَمْ يَلِدْ وَلَمْ يُولَدْ"], right:2, contId:"(Allah) tidak beranak dan tidak pula diperanakkan." },
+          opts:["وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ","قُلْ هُوَ ٱللَّهُ أَحَدٌ","لَمْ يَلِدْ وَلَمْ يُولَدْ"], right:2, contId:"(Allah) tidak beranak dan tidak pula diperanakkan." },
         { surah:"Surah Al-Ikhlas", ar:'لَمْ يَلِدْ وَلَمْ يُولَدْ<span class="endmark">٣</span>', id:"(Allah) tidak beranak dan tidak pula diperanakkan.",
-          opts:["وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ","ٱللَّهُ ٱلصَّمَدُ","قُلْ هُوَ ٱللَّهُ أَحَدٌ"], right:0, contId:"Dan tidak ada sesuatu yang setara dengan Dia." },
+          opts:["وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ","ٱللَّهُ ٱلصَّمَدُ","قُلْ هُوَ ٱللَّهُ أَحَدٌ"], right:0, contId:"Dan tidak ada sesuatu yang setara dengan Dia." },
         { surah:"Surah Al-Falaq", ar:'قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ<span class="endmark">١</span>', id:"Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar),",
           opts:["وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ","مِنْ شَرِّ مَا خَلَقَ","وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ"], right:1, contId:"dari kejahatan (makhluk yang) Dia ciptakan," },
         { surah:"Surah Al-Falaq", ar:'مِنْ شَرِّ مَا خَلَقَ<span class="endmark">٢</span>', id:"dari kejahatan (makhluk yang) Dia ciptakan,",
@@ -7422,7 +7513,7 @@
         { words:["قُلْ","هُوَ","ٱللَّهُ","أَحَدٌ"], hl:2, id:'\u201CKatakanlah (Muhammad), Dialah Allah, Yang Maha Esa.\u201D · Ayat 1' },
         { words:["ٱللَّهُ","ٱلصَّمَدُ"], hl:1, id:'\u201CAllah tempat meminta segala sesuatu.\u201D · Ayat 2' },
         { words:["لَمْ","يَلِدْ","وَلَمْ","يُولَدْ"], hl:0, id:'\u201C(Allah) tidak beranak dan tidak pula diperanakkan.\u201D · Ayat 3' },
-        { words:["وَلَمْ","يَكُنْ","لَهُ","كُفُوًا","أَحَدٌ"], hl:3, id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
+        { words:["وَلَمْ","يَكُن","لَّهُۥ","كُفُوًا","أَحَدٌۢ"], hl:3, id:'\u201CDan tidak ada sesuatu yang setara dengan Dia.\u201D · Ayat 4' }
       ];
       var dengarIdx = 1;
       var dengarWord = 1;
@@ -7454,12 +7545,15 @@
           $("#playDur").textContent = "00:00";
         }
       }
-      function dengarHighlight(frac){
-        var a = DENGAR_AYAT[dengarIdx];
-        var wi = Math.min(a.words.length - 1, Math.floor(frac * a.words.length));
+      function dengarHighlightWord(wi){
         if(wi === dengarWord){ return; }
         dengarWord = wi;
         $$("#dengarAr .dw").forEach(function(s, i){ s.classList.toggle("hl-w", i === wi); });
+      }
+      function dengarHighlight(frac){
+        var a = DENGAR_AYAT[dengarIdx];
+        var wi = Math.min(a.words.length - 1, Math.floor(frac * a.words.length));
+        dengarHighlightWord(wi);
       }
       function dengarLoad(play){
         /* Qari mode surah merekam satu surah penuh yang selalu
@@ -7541,7 +7635,12 @@
             dengarHighlight(pos.frac);
           }
         } else {
-          dengarHighlight(dAudio.currentTime / dur);
+          /* qari QUL: sorotan kata mengikuti segmen QUL yang
+             eksak; qari per ayat lain tetap proporsional di
+             dalam berkas ayatnya */
+          var dwi = qulWordAt(curQari, dengarIdx + 1, dAudio.currentTime * 1000);
+          if(dwi >= 0){ dengarHighlightWord(dwi); }
+          else { dengarHighlight(dAudio.currentTime / dur); }
         }
       });
       dAudio.addEventListener("loadedmetadata", function(){
