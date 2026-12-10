@@ -4206,7 +4206,7 @@
                       <button class="btn-soft" type="button" id="ikutiRecBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="ikutiRecLbl">Rekam tiruanku</span></button>
                       <div id="ikutiCompare" hidden>
                         <div class="compare-row">
-                          <span><b>Bacaan qari</b><span id="ikutiQariLbl">Al-Ikhlas ayat 1 · Thoha Anak, pelan</span></span>
+                          <span><b>Bacaan qari</b><span id="ikutiQariLbl">Al-Ikhlas ayat 1 · Minshawi dengan Anak, pelan</span></span>
                           <button type="button" id="ikutiPlayQariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar</button>
                         </div>
                         <div class="compare-row">
@@ -4218,9 +4218,9 @@
                       </div>
                     </div>
                     <div class="set-row">
-                      <span class="lbl">Pilih Qari<span class="qari-default-pill">Default: Thoha Anak</span></span>
+                      <span class="lbl">Pilih Qari<span class="qari-default-pill">Default: Minshawi dengan Anak</span></span>
                       <div class="seg" data-seg id="hafQariSeg">
-                        <button type="button" class="on" data-hqari="thoha">Thoha Anak</button><button type="button" data-hqari="husary">Husary Muallim</button><button type="button" data-hqari="alafasy">Alafasy</button>
+                        <button type="button" class="on" data-hqari="minshawi">Minshawi dengan Anak</button><button type="button" data-hqari="husaryAnak">Husary dengan Anak</button><button type="button" data-hqari="husary">Husary Muallim</button><button type="button" data-hqari="alafasy">Alafasy</button>
                       </div>
                     </div>
                     <div class="set-row">
@@ -4257,7 +4257,7 @@
                     <p class="scr-sub" style="text-align:center">Dengarkan bacaan ayatnya. Ayat yang sedang dibaca akan menyala.</p>
                     <div style="text-align:center;margin-top:14px">
                       <span class="surah-name surah-name-hero" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
-                      <div style="color:var(--muted);font-size:14px" id="qariName">Muhammad Thoha Al Junayd</div>
+                      <div style="color:var(--muted);font-size:14px" id="qariName">Minshawi dengan Anak</div>
                       <span class="qari-default-pill" id="qariDefaultPill">Qari anak · Default</span>
                     </div>
                     <p class="q-count" id="dengarAyatLabel" style="margin:10px 0 0">Ayat 2 dari 4 · Surah Al-Ikhlas</p>
@@ -4282,36 +4282,16 @@
                       <span class="lbl">Pilih Qari</span>
                       <div class="qdd" id="qariDropdown">
                         <button class="qdd-btn" type="button" id="qariDDbtn" aria-haspopup="listbox" aria-expanded="false">
-                          <span class="qdd-chip qdd-chip-a" id="qariChip"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariChipUse" href="#i-user"/></svg></span>
-                          <span class="qdd-txt"><b id="qariDDname">Muhammad Thoha Al Junayd</b><span id="qariDDdesc">Qari anak · murattal Juz 30, satu surah penuh</span></span>
+                          <span class="qdd-chip qdd-chip-b" id="qariChip"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariChipUse" href="#i-users"/></svg></span>
+                          <span class="qdd-txt"><b id="qariDDname">Minshawi dengan Anak</b><span id="qariDDdesc">Guru dan anak bergantian · ayat per ayat, enak diikuti</span></span>
                           <svg class="fa-ic qdd-chev" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg>
                         </button>
                         <div class="qdd-panel" id="qariPanel" role="listbox" aria-label="Pilih Qari" hidden>
                           <div class="qdd-cat"><span>Anak</span></div>
-                          <button class="qdd-opt on" type="button" role="option" aria-selected="true" data-qvalue="thoha">
-                            <span class="qdd-chip qdd-chip-a"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-user"/></svg></span>
-                            <span class="qdd-txt"><b>Muhammad Thoha Al Junayd</b><span>Qari anak · murattal Juz 30, satu surah penuh</span></span>
-                            <span class="qdd-badge">Default</span>
-                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-                          </button>
-                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="ahmadsaud">
-                            <span class="qdd-chip qdd-chip-b"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></span>
-                            <span class="qdd-txt"><b>Ahmad Saud</b><span>Qari cilik Makkah · merdu, ayat per ayat</span></span>
-                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-                          </button>
-                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="misbahi">
-                            <span class="qdd-chip qdd-chip-c"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
-                            <span class="qdd-txt"><b>Ahmad Misbahi</b><span>Qari cilik · jernih, satu surah penuh</span></span>
-                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-                          </button>
-                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="barrak">
-                            <span class="qdd-chip qdd-chip-b"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-moon-star"/></svg></span>
-                            <span class="qdd-txt"><b>Muhammad Al Barrak</b><span>Qari cilik · lembut, satu surah penuh</span></span>
-                            <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
-                          </button>
-                          <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="minshawi">
+                          <button class="qdd-opt on" type="button" role="option" aria-selected="true" data-qvalue="minshawi">
                             <span class="qdd-chip qdd-chip-b"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></span>
                             <span class="qdd-txt"><b>Minshawi dengan Anak</b><span>Guru dan anak bergantian · ayat per ayat, enak diikuti</span></span>
+                            <span class="qdd-badge">Default</span>
                             <span class="qdd-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
                           </button>
                           <button class="qdd-opt" type="button" role="option" aria-selected="false" data-qvalue="husaryAnak">
@@ -6581,72 +6561,40 @@
         $("#qariWave").classList.remove("playing");
       }
       /* ===== Suara qari asli =====
-         Catatan format tiap qari (tidak ditampilkan di layar,
-         hanya dicatat di sini):
-         - Qari yang tersedia di TarteelAI Quranic Universal
-           Library (QUL) memakai data QUL: Minshawi dengan anak,
-           Husary dengan anak, Al-Husary Muallim, dan Mishary
-           Rashid Alafasy. Berkasnya PER AYAT, jadi perpindahan
-           ayat eksak mengikuti berkas ayatnya, dan sorotan kata
-           di Surah Al-Ikhlas mengikuti timing segmen per kata
-           QUL yang dibundel di QUL_SEG_112 (bukan perkiraan),
-           kecuali Minshawi dengan anak yang segmen katanya
-           belum tersedia, sorotan katanya masih proporsional
-           di dalam berkas ayatnya yang eksak.
-         - Muhammad Thoha Al Junayd, qari anak: PER SURAH,
-           satu berkas satu surah penuh untuk Juz 29 dan 30,
-           koleksi "Murrattal Al Quran kids" di Archive.org.
-           Perpindahan ayat di dalam berkas memakai perkiraan
-           proporsional jumlah kata, bukan penanda waktu eksak.
-         - Ahmad Saud, qari anak: PER AYAT eksak, berkas
-           per ayat pola EveryAyah (Ahmad_Saud_64kbps).
-         - Ahmad Misbahi, qari anak: PER SURAH, satu berkas
-           satu surah (koleksi per surah di Archive.org;
-           rujukan aslinya per surah dari sibtayn.com).
-           Perpindahan ayat memakai perkiraan proporsional.
-         - Muhammad Al Barrak, qari anak: PER SURAH, satu
-           berkas satu surah, koleksi Archive.org
-           (MohammadAlBarrak). Perpindahan ayat memakai
-           perkiraan proporsional. */
+         Semua qari di aplikasi ini hanya yang tersedia di
+         TarteelAI Quranic Universal Library (QUL), dan semua
+         memakai data QUL: kategori Anak hanya Minshawi dengan
+         Anak (default) dan Husary dengan Anak; kategori Dewasa
+         Al-Husary Muallim dan Mishary Rashid Alafasy. Berkasnya
+         PER AYAT, jadi perpindahan ayat eksak mengikuti berkas
+         ayatnya, dan sorotan kata di Surah Al-Ikhlas mengikuti
+         timing segmen per kata QUL yang dibundel di
+         QUL_SEG_112 (bukan perkiraan), kecuali Minshawi dengan
+         Anak yang segmen katanya belum tersedia, sorotan
+         katanya masih proporsional di dalam berkas ayatnya
+         yang eksak. */
       function pad3(n){ var s = String(n); while(s.length < 3){ s = "0" + s; } return s; }
-      var THOHA_FILES = { 1:"001. Al fatihah.MP3", 67:"067. Al Mulk.MP3", 68:"068. Al Qalam.MP3", 69:"069. Al Haaqqah.MP3", 70:"070. Al-Ma'arij.MP3", 71:"071. Nuh.MP3", 72:"072. Al-Jinn.MP3", 73:"073. Al Muzzammil.MP3", 74:"074. Al Muddatstsir.MP3", 75:"075. Al Qiyaamah.MP3", 76:"076. Al Insaan.MP3", 77:"077. Al Mursalaat.MP3", 78:"078. An Naba.mp3", 79:"079. An Naaziaat.mp3", 80:"080. ' Abasa.mp3", 81:"081. At-Takwir.mp3", 82:"082. Al Infitaar.mp3", 83:"083. Al Mutaffiffiin.mp3", 84:"084. Al Insyiqaaq.mp3", 85:"085. Al Buruuj.mp3", 86:"086. Ath Thoriq.mp3", 87:"087.Al A'laa.mp3", 88:"088. Al Ghosyiyah.mp3", 89:"089. Al Fajr.mp3", 90:"090. Al Balad.mp3", 91:"091. Asy Syams.mp3", 92:"092. Al Lail.mp3", 93:"093. Adh Dhuhaa.mp3", 94:"094. Al Insyirah.mp3", 95:"095. At Tiin.mp3", 96:"096. Al Alaq.mp3", 97:"097. Al Qadr.mp3", 98:"098. Al Bayyinah.mp3", 99:"099. Az Zalzaalah.mp3", 100:"100. Al 'Aadiyaat.mp3", 101:"101. Al Qoori'ah.mp3", 102:"102. At Takaatsur.mp3", 103:"103. Al 'Asr.mp3", 104:"104. Al Humazah.mp3", 105:"105. Al Fiil.mp3", 106:"106. Quraysh.mp3", 107:"107. Al Maaun.mp3", 108:"108. Al Kautsar.mp3", 109:"109. Al Kaafirun.mp3", 110:"110. An Nasr.mp3", 111:"111. Al Lahab.mp3", 112:"112. Al Ikhlaas.mp3", 113:"113. Al Falaq.mp3", 114:"114. An Naas.mp3" };
       var QARI = {
-        thoha:{ label:"Muhammad Thoha Al Junayd", mode:"surah" },
-        ahmadsaud:{ label:"Ahmad Saud", mode:"ayah" },
-        misbahi:{ label:"Ahmad Misbahi", mode:"surah" },
-        barrak:{ label:"Muhammad Al Barrak", mode:"surah" },
         minshawi:{ label:"Minshawi dengan Anak", mode:"ayah" },
         husaryAnak:{ label:"Husary dengan Anak", mode:"ayah" },
         husary:{ label:"Al-Husary Muallim", mode:"ayah" },
         alafasy:{ label:"Mishary Rashid Alafasy", mode:"ayah" }
       };
       var QARI_UI = {
-        thoha:{ desc:"Qari anak \u00b7 murattal Juz 30, satu surah penuh", icon:"#i-user", chip:"qdd-chip-a" },
-        ahmadsaud:{ desc:"Qari cilik Makkah \u00b7 merdu, ayat per ayat", icon:"#i-mic", chip:"qdd-chip-b" },
-        misbahi:{ desc:"Qari cilik \u00b7 jernih, satu surah penuh", icon:"#i-star", chip:"qdd-chip-c" },
-        barrak:{ desc:"Qari cilik \u00b7 lembut, satu surah penuh", icon:"#i-moon-star", chip:"qdd-chip-b" },
         minshawi:{ desc:"Guru dan anak bergantian \u00b7 ayat per ayat, enak diikuti", icon:"#i-users", chip:"qdd-chip-b" },
         husaryAnak:{ desc:"Guru membaca, anak mengulang \u00b7 ayat per ayat", icon:"#i-users", chip:"qdd-chip-a" },
         husary:{ desc:"Guru anak-anak \u00b7 pelan, ayat per ayat", icon:"#i-book-open", chip:"qdd-chip-b" },
         alafasy:{ desc:"Murattal \u00b7 merdu dan tenang, ayat per ayat", icon:"#i-volume-2", chip:"qdd-chip-c" }
       };
-      /* Folder berkas per ayat di EveryAyah untuk qari mode
-         ayat; qari mode surah memakai berkas Archive.org. */
+      /* Folder berkas per ayat untuk qari QUL (semua qari
+         mode ayat). */
       var QARI_AYAH_FOLDER = {
-        ahmadsaud:"Ahmad_Saud_64kbps",
         minshawi:"Minshawy_Teacher_128kbps",
         husaryAnak:"Husary_Muallim_128kbps",
         husary:"Husary_Muallim_128kbps",
         alafasy:"Alafasy_128kbps"
       };
-      /* Koleksi per surah di Archive.org untuk qari mode
-         surah selain Thoha: nama berkasnya nomor surah tiga
-         digit, misalnya 112.mp3 untuk Al-Ikhlas. */
-      var QARI_SURAH_ITEM = {
-        misbahi:"ahmad-misbahi",
-        barrak:"MohammadAlBarrak"
-      };
-      var curQari = "thoha", curSpeed = 1;
+      var curQari = "minshawi", curSpeed = 1;
       /* ===== Bismillah pembuka surah =====
          Setiap surah dibuka Bismillah sebelum ayat pertama,
          kecuali Surah At-Taubah (nomor 9) yang memang tidak
@@ -6722,13 +6670,6 @@
       var AR_DIGITS = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
       function arDigit(n){ return String(n).split("").map(function(c){ return AR_DIGITS[parseInt(c, 10)]; }).join(""); }
       function qariUrl(qari, surah, ayat){
-        if(qari === "thoha"){
-          var f = THOHA_FILES[surah];
-          return f ? "https://archive.org/download/Muhamadthoha/" + encodeURIComponent(f) : null;
-        }
-        if(QARI_SURAH_ITEM[qari]){
-          return "https://archive.org/download/" + QARI_SURAH_ITEM[qari] + "/" + pad3(surah) + ".mp3";
-        }
         var folder = QARI_AYAH_FOLDER[qari] || "Alafasy_128kbps";
         return "https://everyayah.com/data/" + folder + "/" + pad3(surah) + pad3(ayat) + ".mp3";
       }
@@ -6755,7 +6696,7 @@
         if(qn){ qn.textContent = QARI[curQari].label; }
         var qp = $("#qariDefaultPill");
         if(qp){
-          qp.textContent = curQari === "thoha" ? "Qari anak · Default"
+          qp.textContent = curQari === "minshawi" ? "Qari anak · Default"
             : (curQari === "husary" ? "Guru anak-anak"
             : (curQari === "alafasy" ? "Murattal" : "Qari anak"));
         }
@@ -6796,15 +6737,12 @@
          Anak memilih ayat lewat cip Pilihan Ayat: satu ayat
          tertentu, ayat 1-2, atau semua ayat (hafFrom..hafTo).
          Qari selalu mulai dari ayat yang dipilih / yang sedang
-         tampil, tidak dari awal surah: untuk qari per ayat
-         (Husary Muallim, Alafasy) berkas ayat pilihan itu yang
-         diputar; untuk qari surah penuh (Thoha) berkas diloncat
-         (seek) ke perkiraan awal ayat pilihan. Selama qari
-         membaca, tampilan ayat berpindah mengikuti ayat yang
-         sedang dibaca dan kata yang sedang dibaca tersorot:
-         qari per ayat berpindah saat berkas ayat selesai,
-         qari surah penuh berpindah mengikuti posisi waktu
-         berkas. Bismillah tampil di kartu ayat hanya saat
+         tampil, tidak dari awal surah: semua qari QUL
+         per ayat, jadi berkas ayat pilihan itu yang diputar.
+         Selama qari membaca, tampilan ayat berpindah mengikuti
+         ayat yang sedang dibaca dan kata yang sedang dibaca
+         tersorot: qari per ayat berpindah saat berkas ayat
+         selesai. Bismillah tampil di kartu ayat hanya saat
          ayat 1 yang tampil. */
       var HAF_SURAH = 112;
       var HAF_AYAT = [
@@ -6842,7 +6780,7 @@
         var bis = $("#hafBismillah");
         if(bis){ bis.hidden = !(hafIdx === 0 && surahHasBismillah(HAF_SURAH)); }
         var iq = $("#ikutiQariLbl");
-        if(iq){ iq.textContent = "Al-Ikhlas ayat " + (hafIdx + 1) + " · Thoha Anak, pelan"; }
+        if(iq){ iq.textContent = "Al-Ikhlas ayat " + (hafIdx + 1) + " · " + QARI[curQari].label + ", pelan"; }
       }
       function hafHighlightWord(wi){
         if(!words.length){ return; }
@@ -7039,7 +6977,7 @@
       });
       /* --- Mode Ikuti Aku (Saran 2): tiga langkah di Hafalan.
          1) Ayat diputar pelan (0,75x) dengan qari yang dipilih
-         (bawaan qari anak Thoha). 2) Anak menirukan dan merekam
+         (bawaan qari anak Minshawi dengan Anak). 2) Anak menirukan dan merekam
          dengan pola rekam latihan yang sama seperti tombol
          Rekam. 3) Bandingkan: bacaan qari dan rekaman anak
          ditampilkan berdampingan, lalu hasil perbandingannya
@@ -7500,9 +7438,9 @@
 
       /* --- dengar ayat: pemutar audio qari asli ---
          Satu elemen audio memutar berkas qari terpilih untuk
-         Surah Al-Ikhlas: per ayat untuk qari mode ayat
-         (Al-Husary Muallim dan Alafasy), satu surah penuh
-         untuk qari anak (Thoha). Waktu putar dan durasi
+         Surah Al-Ikhlas: per ayat untuk semua qari QUL
+         (Minshawi dengan Anak, Husary dengan Anak,
+         Al-Husary Muallim, dan Alafasy). Waktu putar dan durasi
          dibaca langsung dari berkas audionya. Pengulangan
          ayat memakai seg Ulang ayat: setiap putaran selesai,
          ayat dimulai lagi sampai jumlah putarannya tercapai. */
@@ -7613,13 +7551,10 @@
       dAudio.addEventListener("pause", dengarSetUI);
       dAudio.addEventListener("timeupdate", function(){
         $("#playTime").textContent = fmtTime(dAudio.currentTime);
-        /* Tampilan ayat mengikuti bacaan qari: untuk qari surah
-           penuh (Thoha), ayat yang sedang dibaca diperkirakan
-           dari posisi waktu berkasnya; untuk qari per ayat
-           (Husary Muallim, Alafasy), perpindahan ayat terjadi
-           saat berkas ayat selesai (lihat pendengar ended) dan
-           kata yang sedang dibaca tersorot dari kemajuan
-           berkas ayat itu. */
+        /* Tampilan ayat mengikuti bacaan qari: semua qari QUL
+           per ayat, jadi perpindahan ayat terjadi saat berkas
+           ayat selesai (lihat pendengar ended) dan kata yang
+           sedang dibaca tersorot dari kemajuan berkas ayat itu. */
         if(dAudio.paused || dAudio.ended){ return; }
         var dur = dAudio.duration;
         if(!isFinite(dur) || dur <= 0){ return; }
@@ -8577,10 +8512,9 @@
       }
 
       /* --- Dengar Ayat: pilihan qari mengganti sumber audio
-         pemutar ke rekaman qari yang dipilih (qari anak Thoha
-         dari Archive.org, Al-Husary Muallim dan Alafasy per
-         ayat dari EveryAyah), dan pilihan kecepatan mengatur
-         laju putar audio yang sama di Dengar Ayat dan Hafalan. --- */
+         pemutar ke rekaman qari QUL yang dipilih (semua per
+         ayat), dan pilihan kecepatan mengatur laju putar audio
+         yang sama di Dengar Ayat dan Hafalan. --- */
       var qdd = $("#qariDropdown"), qddBtn = $("#qariDDbtn"), qddPanel = $("#qariPanel");
       function qddSetOpen(open){
         if(!qdd || !qddBtn || !qddPanel){ return; }
