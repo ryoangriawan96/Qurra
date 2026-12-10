@@ -2895,13 +2895,7 @@
         --safe-top:max(env(safe-area-inset-top, 0px), 44px);
         --ltop:calc(var(--safe-top) + 10px);
       }
-      .screen::after{
-        content:""; position:absolute; top:0; left:0; right:0;
-        height:calc(var(--safe-top) + 40px); z-index:58; pointer-events:none;
-        background:linear-gradient(180deg, rgba(255,220,168,.96) 0%, rgba(255,226,188,.94) var(--safe-top), rgba(255,233,207,0) 100%);
-        -webkit-mask-image:linear-gradient(180deg, #000 0, #000 var(--safe-top), transparent calc(var(--safe-top) + 40px));
-        mask-image:linear-gradient(180deg, #000 0, #000 var(--safe-top), transparent calc(var(--safe-top) + 40px));
-      }
+      .screen::after{ content:none; }
       .scroll{ scroll-padding-top:calc(var(--safe-top) + 10px); }
       .view[data-view="login"] .login-head,
       .view[data-view="daftar"] .login-head,
@@ -5895,25 +5889,6 @@
          layar. Tidak ada blok putih yang ditambahkan di layar
          mana pun: efeknya murni opacity elemen itu sendiri. */
       var allFadeEls = [];
-      $$(".view", phoneA).forEach(function(v){
-        var cands = Array.prototype.slice.call(v.querySelectorAll(".pad > *, .pick > *, .login-head > *, .login-body > *, .detail-body > *, .list-card > *, #storyList > *, .hj-grid > *, .badge-grid > *, .star-grid > *, .pic-grid > *, .theme-grid > *, #mapZone .node, .map-char"));
-        /* Kepala halaman Sertifikat (baris tombol kembali, judul,
-           dan subjudul) TIDAK ikut memudar: posisi diamnya berada
-           di dalam pita pudar atas, jadi efek pudar membuatnya
-           hilang sendiri dan tombol kembalinya tidak terlihat
-           serta tidak bisa diketuk, tidak seperti kepala halaman
-           lain. Dengan dikecualikan di sini, bagian atas halaman
-           Sertifikat selalu tampil penuh dan konsisten: pattern
-           dan gradien di belakangnya sama seperti halaman lain,
-           dan tombol kembali selalu terlihat dan bisa diketuk. */
-        var isCert = v.getAttribute("data-view") === "sertifikat";
-        cands = cands.filter(function(el){
-          if(el === homeStickyEl || el === unitBannerEl){ return false; }
-          if(isCert && (el.classList.contains("back-row") || el.classList.contains("scr-title") || el.classList.contains("scr-sub"))){ return false; }
-          return !cands.some(function(o){ return o !== el && el.contains(o); });
-        });
-        cands.forEach(function(el){ el.__fadeView = v; allFadeEls.push(el); });
-      });
       var bannerUnit = 1, homeScrollTick = false;
       /* --- Posisi tempel banner unit diukur dari kepala Beranda ---
          Banner unit tidak boleh bentrok dengan kartu streak di
@@ -5966,32 +5941,7 @@
         var activeView = $$(".view.on", phoneA)[0];
         if(!activeView){ resetHomeScrollFx(); return; }
         var sr = scrollA.getBoundingClientRect();
-        /* pudar di atas untuk layar aktif mana pun; di Beranda
-           garis pudarnya tepat di bawah kepala yang menempel
-           (kepala tidak pernah memudar atau menyusut) */
         if(activeView === homeViewEl){ syncUnitBannerTop(); }
-        var fadeLine = sr.top + (activeView === homeViewEl ? unitStickyTopPx : 158);
-        allFadeEls.forEach(function(el){
-          if(el.__fadeView !== activeView){
-            if(el.style.opacity){ el.style.opacity = ""; el.style.pointerEvents = ""; }
-            return;
-          }
-          if(el.offsetHeight > 340){
-            if(el.style.opacity){ el.style.opacity = ""; el.style.pointerEvents = ""; }
-            return;
-          }
-          var r = el.getBoundingClientRect();
-          if(r.bottom < sr.top || r.top > sr.bottom){
-            if(el.style.opacity){ el.style.opacity = ""; el.style.pointerEvents = ""; }
-            return;
-          }
-          var o = (r.top - (fadeLine - 72)) / 72;
-          if(o >= 1){ if(el.style.opacity){ el.style.opacity = ""; } el.style.pointerEvents = ""; }
-          else {
-            el.style.opacity = String(Math.max(0, o));
-            el.style.pointerEvents = o <= 0.05 ? "none" : "";
-          }
-        });
         if(activeView !== homeViewEl){
           if(homeStickyEl && (homeStickyEl.style.height || homeStickyEl.style.opacity)){ resetHomeScrollFx(); }
           return;
