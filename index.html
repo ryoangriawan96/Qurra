@@ -7831,15 +7831,15 @@
        benar-benar menang di cascade. Isinya perapian Beranda
        saja, tanpa mengubah warna gradien oranye Smart Focus,
        font, gambar, atau layar lain:
-       1) Avatar header Beranda 64px (aturan dasar .avatar-btn
-          maupun aturan khusus Beranda sama-sama 64px).
+       1) Avatar header Beranda 56px, ringkas tapi tetap jelas
+          dan nyaman disentuh (aturan dasar .avatar-btn di layar
+          lain tetap 64px).
        2) "Halo, Zahra" (#homeGreet) dan subjudul (.home-sub)
-          sama-sama berlatar pill putih transparan bergaya kaca,
-          supaya tidak menyatu dengan pola oranye di belakangnya.
-          Sapaan satu baris jadi pill penuh; subjudul yang
-          membungkus dua baris di layar sempit memakai radius
-          lebih kecil (20px) supaya bentuknya tetap rapi seperti
-          kartu lembut, bukan pill yang melebar aneh.
+          digabung dalam SATU pill kaca putih transparan, bukan
+          dua pill bertumpuk, supaya tidak makan tempat: sapaan
+          satu baris, subjudul pendek satu baris, padding rapat.
+          Tinggi blok sapaan jadi setara avatar, bukan dua kali
+          lipatnya, dan teks tetap terbaca di atas pola oranye.
        3) Jarak antar elemen Beranda dilonggarkan mengikuti
           kelipatan 8: celah header, padding kartu hero, jarak
           judul peta, dan jarak kartu level di bawah peta,
@@ -7856,53 +7856,64 @@
       height: 64px;
     }
     .view[data-view="home"] .avatar-btn {
-      width: 64px;
-      height: 64px;
+      width: 56px;
+      height: 56px;
       flex: none;
     }
-    /* --- Kepala Beranda: avatar, sapaan, subjudul, koin --- */
+    /* --- Kepala Beranda ringkas: avatar, satu pill sapaan, koin.
+       Sapaan + subjudul satu wadah supaya header tidak makan
+       tempat; keduanya satu baris, tanpa pill masing-masing. --- */
     .view[data-view="home"] .home-sticky {
-      padding-bottom: 20px;
+      padding-bottom: 14px;
     }
     .view[data-view="home"] .home-top {
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
     .view[data-view="home"] .home-top .grow {
       display: flex;
+      flex: 0 1 auto;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 6px;
+      justify-content: center;
+      gap: 1px;
       min-width: 0;
-    }
-    .view[data-view="home"] .home-top b#homeGreet,
-    .view[data-view="home"] .home-top .grow span.home-sub {
+      padding: 7px 14px;
+      border-radius: 20px;
       background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .62));
       -webkit-backdrop-filter: blur(8px) saturate(1.3);
       backdrop-filter: blur(8px) saturate(1.3);
       border: 1px solid rgba(255, 255, 255, .85);
       box-shadow: 0 4px 12px rgba(180, 120, 40, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
     }
-    .view[data-view="home"] .home-top b#homeGreet {
-      font-size: 17px;
-      line-height: 1.3;
+    .view[data-view="home"] .home-top b#homeGreet,
+    .view[data-view="home"] .home-top .grow span.home-sub {
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: none;
+      box-shadow: none;
       margin: 0;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 0;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .view[data-view="home"] .home-top b#homeGreet {
+      font-size: 16px;
+      line-height: 1.25;
     }
     .view[data-view="home"] .home-top .grow span.home-sub {
-      font-size: 13px;
-      line-height: 1.45;
+      font-size: 12.5px;
+      line-height: 1.3;
       font-weight: 600;
       color: #5F6B7A;
-      margin: 0;
-      padding: 7px 14px;
-      border-radius: 20px;
     }
     .view[data-view="home"] .home-top .chip-soft {
-      min-height: 44px;
-      padding: 8px 14px;
-      gap: 7px;
+      min-height: 40px;
+      margin-left: auto;
+      padding: 6px 12px;
+      gap: 6px;
       font-size: 15px;
       align-self: center;
     }
@@ -9293,17 +9304,19 @@
     .screen .bottomnav button.on .fa-ic {
       color: var(--purple-dark);
     }
-    /* --- Onboarding: kartu putih, tombol gradien --- */
+    /* --- Onboarding 3 halaman: kartu TETAP gradien oranye
+       Smart Focus seperti semula (jangan ikut diputihkan
+       tema semua halaman), teks dan titik putih di atasnya --- */
     .screen .ob-card {
-      background: #fff;
-      border: 1px solid #F1E7D7;
-      box-shadow: var(--soft-lg);
+      background: var(--qurra-grad);
+      border: none;
+      box-shadow: 0 18px 36px rgba(234, 88, 12, .30), 0 3px 8px rgba(234, 88, 12, .14), inset 0 1px 0 rgba(255, 255, 255, .35);
     }
     .screen .ob-card h2 {
-      color: var(--ink);
+      color: #fff;
     }
     .screen .ob-card p {
-      color: var(--muted);
+      color: rgba(255, 255, 255, .94);
     }
     .screen .login-bara {
       background: #fff;
@@ -9405,6 +9418,84 @@
       flex: 1;
       min-width: 0;
     }
+    /* ===== Misi hari ini: satu baris ramping =====
+       Bukan kartu gradien besar bertumpuk lagi: satu bilah
+       gradien Smart Focus setinggi avatar, kiri streak
+       (api + "Streak / 7 hari", angka streak hanya sekali),
+       garis tegak tipis, kanan progres juz target satu baris
+       "Juz 30 · 0/37 surah tuntas" + bar progres tipis.
+       Label "Misi hari ini" dan kalimat penyemangat dibuang
+       dari tampilan (tetap ada di aria-label kartu). */
+    .view[data-view="home"] .home-hero-card {
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      border-radius: 20px;
+    }
+    .view[data-view="home"] .home-hero-card::before {
+      opacity: .12;
+    }
+    .view[data-view="home"] .hero-streak {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+      min-width: 0;
+    }
+    .view[data-view="home"] .home-hero-card .ikuti-ico {
+      width: 38px;
+      height: 38px;
+      flex: none;
+    }
+    .view[data-view="home"] .home-hero-card .ikuti-ico .fa-ic {
+      font-size: 19px;
+    }
+    .view[data-view="home"] .hero-streak-txt {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .view[data-view="home"] .hero-streak-txt small {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, .9);
+    }
+    .view[data-view="home"] .hero-streak-txt b {
+      font-size: 15px;
+      line-height: 1.2;
+      color: #fff;
+    }
+    .view[data-view="home"] .home-hero-card .hero-div {
+      width: 1px;
+      height: 34px;
+      background: rgba(255, 255, 255, .35);
+      flex: none;
+    }
+    .view[data-view="home"] .hero-juz {
+      flex: 1;
+      min-width: 0;
+    }
+    .view[data-view="home"] .home-hero-card .hero-juz .unit-txt {
+      gap: 5px;
+    }
+    .view[data-view="home"] .home-hero-card .hero-juz b {
+      font-size: 13px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .view[data-view="home"] .home-hero-card .unit-prog {
+      height: 6px;
+      margin-top: 0;
+    }
+    .view[data-view="home"] .map-sec-head {
+      margin-top: 18px;
+    }
     .view[data-view="home"] .home-target-pill {
       flex: none;
       background: var(--lav-soft);
@@ -9449,6 +9540,160 @@
       min-height: 44px;
       font-weight: 700;
       color: var(--purple-dark);
+    }
+    /* ===== PROFIL: tombol Simpan/Batal pill kecil =====
+       Hero Kartu Petualang tetap ukuran semula (avatar
+       besar, Kartu petualang, Zahra 7 tahun, Menuju
+       Level 1 Pemula, streak 7 hari). Yang dikecilkan
+       hanya tombol Simpan/Batal edit foto: pill ringkas
+       setinggi 38px dengan padding kecil, seukuran
+       tombol pendamping lain. Tombol itu hanya tampil
+       saat edit foto profil (pratinjau foto baru), di
+       luar itu disembunyikan lewat atribut hidden. */
+    .view[data-view="profil"] .profil-hero .photo-edit-bar {
+      margin-top: 10px;
+      gap: 8px;
+    }
+    .view[data-view="profil"] .profil-hero .photo-edit-bar[hidden] {
+      display: none !important;
+    }
+    .view[data-view="profil"] .profil-hero .photo-edit-bar .btn-main,
+    .view[data-view="profil"] .profil-hero .photo-edit-bar .btn-soft {
+      width: auto;
+      min-height: 38px;
+      height: 38px;
+      font-size: 14px;
+      padding: 0 16px;
+      border-radius: 999px;
+    }
+    /* ===== PROFIL: hero tidak sesak di layar HP =====
+       Di lebar HP, avatar + identitas + kotak streak
+       sebaris membuat kolom identitas tinggal ~100px,
+       sehingga pill "Kartu petualang", nama, dan pill
+       level semuanya patah jadi dua baris. Di layar
+       sempit hero disusun dua baris: avatar + identitas
+       (pill dan nama utuh sebaris), lalu streak jadi
+       strip putih mendatar selebar kartu di bawahnya,
+       sebelum bar progres level. Susunan lebar (tablet/
+       desktop) tetap sebaris seperti semula. */
+    @media (max-width: 600px) {
+      .view[data-view="profil"] .profil-hero {
+        padding: 18px;
+      }
+      .view[data-view="profil"] .ph-top {
+        display: grid;
+        grid-template-columns: 76px minmax(0, 1fr);
+        grid-template-areas:
+          "avatar id"
+          "streak streak";
+        column-gap: 14px;
+        row-gap: 14px;
+        align-items: center;
+      }
+      .view[data-view="profil"] .profil-hero .avatar-wrap {
+        grid-area: avatar;
+        width: 76px;
+      }
+      .view[data-view="profil"] .profil-hero .avatar-big {
+        width: 76px;
+        height: 76px;
+      }
+      .view[data-view="profil"] .profil-hero .cam-badge {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
+        right: -4px;
+        bottom: -4px;
+      }
+      .view[data-view="profil"] .profil-hero .cam-badge svg {
+        width: 17px;
+        height: 17px;
+      }
+      .view[data-view="profil"] .ph-id {
+        grid-area: id;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .view[data-view="profil"] .ph-hello {
+        margin: 0;
+        padding: 4px 11px;
+        font-size: 12.5px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .view[data-view="profil"] .profil-hero h2 {
+        margin: 0;
+        font-size: clamp(20px, 6vw, 24px);
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      .view[data-view="profil"] .profil-hero .lvl-pill {
+        max-width: 100%;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .view[data-view="profil"] .ph-streak {
+        grid-area: streak;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        padding: 9px 14px;
+        border-radius: 16px;
+      }
+      .view[data-view="profil"] .ph-streak svg {
+        width: 22px;
+        height: 22px;
+        flex: none;
+      }
+      .view[data-view="profil"] .ph-streak b {
+        font-size: 20px;
+        line-height: 1;
+      }
+      .view[data-view="profil"] .ph-streak span {
+        font-size: 13px;
+      }
+      .view[data-view="profil"] .ph-xp {
+        margin-top: 12px;
+        padding: 12px 14px;
+      }
+      .view[data-view="profil"] .ph-xp-text {
+        font-size: 12.5px;
+      }
+    }
+    @media (max-width: 360px) {
+      .view[data-view="profil"] .profil-hero {
+        padding: 16px;
+      }
+      .view[data-view="profil"] .ph-top {
+        grid-template-columns: 64px minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 12px;
+      }
+      .view[data-view="profil"] .profil-hero .avatar-wrap,
+      .view[data-view="profil"] .profil-hero .avatar-big {
+        width: 64px;
+        height: 64px;
+      }
+      .view[data-view="profil"] .ph-hello {
+        padding: 3px 10px;
+        font-size: 12px;
+      }
+      .view[data-view="profil"] .profil-hero h2 {
+        font-size: 20px;
+      }
+      .view[data-view="profil"] .profil-hero .lvl-pill {
+        padding: 5px 10px;
+        font-size: 12px;
+      }
     }
     </style>
   </head>
@@ -10125,21 +10370,17 @@
                     <div class="home-sticky" id="homeSticky">
                     <div class="home-top">
                       <button class="avatar-btn" id="avatarBtn" type="button" data-goto="profil" aria-label="Buka profil Zahra"><svg><use href="#avatar-anak"/></svg><img class="avatar-photo" alt="Foto profil anak" hidden /></button>
-                      <div class="grow"><b id="homeGreet">Halo, Zahra</b><span class="home-sub">Yuk, hafal bareng hari ini! Kamu pasti bisa!</span></div>
+                      <div class="grow"><b id="homeGreet">Halo, Zahra</b><span class="home-sub">Yuk, hafal bareng hari ini!</span></div>
                       <span class="chip-soft"><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-coins"/></svg><span id="coinVal">450</span></span>
                     </div>
-                    <div class="card home-hero-card" id="streakCard">
-                      <span class="hero-kicker">Misi hari ini</span>
+                    <div class="card home-hero-card" id="streakCard" aria-label="Misi hari ini: streak 7 hari dan progres juz target">
                       <div class="hero-streak">
-                        <div class="ikuti-head">
-                          <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span>
-                          <span style="flex:1;min-width:0"><b style="font-size:15px;display:block;line-height:1.25">Streak 7 hari</b><span class="hero-streak-sub">Hebat, lanjutkan ya!</span></span>
-                          <span class="ikuti-step-lbl">7 dari 7 hari</span>
-                        </div>
+                        <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span>
+                        <span class="hero-streak-txt"><small>Streak</small><b>7 hari</b></span>
                       </div>
                       <div class="hero-div" aria-hidden="true"></div>
                       <div class="hero-juz" id="mapUnitBanner">
-                        <span class="unit-txt"><b id="unitBannerTitle">Juz 30 · 0 dari 37 surah tuntas</b><span class="unit-prog" id="unitBannerProgWrap" role="progressbar" aria-label="Progres Juz 30" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0"><span class="unit-prog-fill" id="unitBannerProgFill" style="width:0%"></span></span></span>
+                        <span class="unit-txt"><b id="unitBannerTitle">Juz 30 · 0/37 surah tuntas</b><span class="unit-prog" id="unitBannerProgWrap" role="progressbar" aria-label="Progres Juz 30" aria-valuemin="0" aria-valuemax="37" aria-valuenow="0"><span class="unit-prog-fill" id="unitBannerProgFill" style="width:0%"></span></span></span>
                       </div>
                     </div>
                     </div>
@@ -11095,7 +11336,7 @@
                           <span>hari streak</span>
                         </div>
                       </div>
-                      <div class="photo-edit-bar" id="photoEditBar">
+                      <div class="photo-edit-bar" id="photoEditBar" hidden>
                         <button class="btn-main" type="button" id="photoSave">Simpan</button>
                         <button class="btn-soft" type="button" id="photoCancel">Batal</button>
                       </div>
@@ -12257,6 +12498,10 @@
         if(name === "login" && typeof refreshLoginGreeting === "function"){ refreshLoginGreeting(); }
         if(name === "splash" && typeof obGo === "function"){ obGo(0); }
         if(name === "anak" && typeof window.__centerAgeWheel === "function"){ requestAnimationFrame(function(){ window.__centerAgeWheel(); }); }
+        /* Keluar dari Profil membatalkan edit foto yang belum
+           disimpan, jadi tombol Simpan/Batal tidak nyangkut
+           tampil di hero saat kembali ke Profil. */
+        if(name !== "profil" && typeof window.__cancelPhotoEdit === "function"){ window.__cancelPhotoEdit(); }
       }
       window.__showView = showView;
       $$("[data-goto]", phoneA).forEach(function(b){
@@ -12701,6 +12946,27 @@
           if(svg) svg.style.display = "";
         }
       }
+      /* Tombol Simpan/Batal hanya tampil selama edit foto
+         (foto baru masih pratinjau). Di luar itu bar-nya
+         disembunyikan dengan atribut hidden + kelas on
+         dilepas, jadi hero Profil bersih. */
+      function showPhotoEditBar(){
+        var bar = $("#photoEditBar");
+        bar.hidden = false;
+        bar.classList.add("on");
+      }
+      function hidePhotoEditBar(){
+        var bar = $("#photoEditBar");
+        bar.classList.remove("on");
+        bar.hidden = true;
+      }
+      function cancelPhotoEdit(){
+        if(!pendingPhoto && $("#photoEditBar").hidden) return;
+        pendingPhoto = null;
+        setAvatarPhoto($("#profilAvatar"), savedPhoto);
+        hidePhotoEditBar();
+      }
+      window.__cancelPhotoEdit = cancelPhotoEdit;
       function openPhotoPicker(){ photoInput.click(); }
       $("#profilAvatar").addEventListener("click", openPhotoPicker);
       $("#camBadge").addEventListener("click", openPhotoPicker);
@@ -12721,7 +12987,7 @@
             cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
             pendingPhoto = cv.toDataURL("image/jpeg", 0.92);
             setAvatarPhoto($("#profilAvatar"), pendingPhoto);
-            $("#photoEditBar").classList.add("on");
+            showPhotoEditBar();
             toastA("Ini foto barunya. Kalau sudah pas, ketuk Simpan ya.");
           };
           im.onerror = function(){ toastA("Gambarnya tidak bisa dibuka. Coba gambar lain ya."); };
@@ -12730,18 +12996,14 @@
         rd.readAsDataURL(f);
       });
       $("#photoSave").addEventListener("click", function(){
-        if(!pendingPhoto) return;
+        if(!pendingPhoto){ hidePhotoEditBar(); return; }
         savedPhoto = pendingPhoto; pendingPhoto = null;
         setAvatarPhoto($("#avatarBtn"), savedPhoto);
         setAvatarPhoto($("#anakAvatar"), savedPhoto);
-        $("#photoEditBar").classList.remove("on");
+        hidePhotoEditBar();
         toastA("Foto profilmu sudah disimpan. Bagus!");
       });
-      $("#photoCancel").addEventListener("click", function(){
-        pendingPhoto = null;
-        setAvatarPhoto($("#profilAvatar"), savedPhoto);
-        $("#photoEditBar").classList.remove("on");
-      });
+      $("#photoCancel").addEventListener("click", cancelPhotoEdit);
       /* --- halaman baca buku --- */
       var BOOKS = {
         "Kisah Nabi Musa": { color:"#F97316", icon:"ship", art:"art-musa", cat:"Nabi", dur:10, pages:[
@@ -13912,7 +14174,7 @@
         if(hs){ hs.textContent = info.done + " juz tuntas · " + (info.next ? "kurang " + (info.next.juz - info.done) + " juz lagi" : "seluruh Al-Qur\u2019an tuntas"); }
         var tp = $("#homeTargetPill"); if(tp){ tp.textContent = "Target Juz " + targetJuzSel; }
         var bt = $("#unitBannerTitle");
-        if(bt){ bt.textContent = "Juz " + targetJuzSel + " · " + tDone + " dari " + tList.length + " surah tuntas"; }
+        if(bt){ bt.textContent = "Juz " + targetJuzSel + " · " + tDone + "/" + tList.length + " surah tuntas"; }
         var bp = $("#unitBannerProgFill");
         if(bp){ bp.style.width = (tList.length ? Math.round(tDone / tList.length * 100) : 0) + "%"; }
         var bw = $("#unitBannerProgWrap");
