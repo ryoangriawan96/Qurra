@@ -4660,27 +4660,6 @@
       line-height: 1.5;
       text-wrap: balance;
     }
-    .alert-pop-ok {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 50px;
-      padding: 0 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, .55);
-      background: linear-gradient(135deg, rgba(251, 146, 60, .96), rgba(249, 115, 22, .94));
-      -webkit-backdrop-filter: blur(16px) saturate(1.55);
-      backdrop-filter: blur(16px) saturate(1.55);
-      box-shadow: 0 10px 20px rgba(249, 115, 22, .22), inset 0 1px 0 rgba(255, 255, 255, .5);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .alert-pop-ok:active {
-      transform: scale(.98);
-    }
     #toastA {
       inset: auto;
       left: 16px;
@@ -4710,9 +4689,6 @@
     #toastA .alert-pop-text {
       font-size: 14px;
       margin: 0;
-    }
-    #toastA .alert-pop-ok {
-      display: none;
     }
     .screen:has(.view[data-view="home"].on) #toastA {
       top: auto;
@@ -8490,7 +8466,7 @@
       align-items: center;
       text-align: center;
       gap: 2px;
-      min-height: 152px;
+      min-height: 104px;
       padding: 16px 6px 12px;
       border-radius: 22px;
       border: 2px solid #F1E7D7;
@@ -9265,26 +9241,11 @@
       border-radius: 999px;
       box-shadow: var(--soft-lg);
     }
-    /* --- Navigasi bawah: putih, aktif pill krem oranye --- */
-    .screen .bottomnav {
-      background: rgba(255, 255, 255, .96);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      backdrop-filter: blur(16px) saturate(1.4);
-      border-top: 1px solid #F1E7D7;
-      border-radius: 24px 24px 0 0;
-      box-shadow: 0 -8px 24px rgba(249, 115, 22, .10);
-    }
-    .screen .bottomnav {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-    .screen .bottomnav button {
-      color: var(--muted);
-      border-radius: 999px;
-      font-size: 12px;
-      padding-left: 2px;
-      padding-right: 2px;
-    }
+    /* --- Navigasi bawah: TETAP gradien oranye Smart Focus
+       seperti semula (jangan ikut diputihkan tema semua
+       halaman), teks dan ikon putih, tombol aktif ikonnya
+       membesar tanpa pill. Aturan aslinya di .bottomnav
+       dan .bottomnav button di atas. --- */
     .screen .view .offline-card .set-line b {
       flex: none;
       white-space: nowrap;
@@ -9292,17 +9253,6 @@
     }
     .screen .view .offline-card .set-line span {
       text-align: right;
-    }
-    .screen .bottomnav button .fa-ic {
-      color: var(--muted);
-    }
-    .screen .bottomnav button.on {
-      background: var(--lav-soft);
-      color: var(--purple-dark);
-      box-shadow: inset 0 0 0 1px #FFEDD5;
-    }
-    .screen .bottomnav button.on .fa-ic {
-      color: var(--purple-dark);
     }
     /* --- Onboarding 3 halaman: kartu TETAP gradien oranye
        Smart Focus seperti semula (jangan ikut diputihkan
@@ -9694,6 +9644,334 @@
         padding: 5px 10px;
         font-size: 12px;
       }
+    }
+
+    /* --- Lembar pilih cara belajar (semua surat): pola sheet
+       pelajaran ringkas disesuaikan tema Qurra dan ketentuan
+       UI kita. Putih dominan, satu CTA gradien oranye Smart
+       Focus, kartu pendamping putih bertepi krem, pastel hanya
+       chip ikon, ikon line, target sentuh min 44px, spacing
+       kelipatan 8, teks pendek bahasa anak, tanpa pengulangan:
+       meta satu baris, paragraf tema ensiklopedia dihapus dari
+       tampilan, progres bintang + bar terlihat ringkas. --- */
+    .screen .sheet .panel {
+      padding: 16px 16px 24px;
+      border-radius: 28px 28px 24px 24px;
+    }
+    .screen .sheet .panel::before {
+      width: 40px;
+      height: 4px;
+      background: #FFEDD5;
+      margin: 0 auto 16px;
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sheet-head-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .screen .sheet .panel .sheet-head h3 {
+      margin: 0;
+      text-align: left;
+      font-size: 26px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+    .sheet-meta {
+      display: block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--purple-dark);
+    }
+    .screen .sheet .surah-name-sheet {
+      flex: none;
+      display: grid;
+      place-items: center;
+      min-width: 72px;
+      min-height: 64px;
+      padding: 8px 12px;
+      margin: 0;
+      background: var(--lav-soft);
+      border: 1px solid #FFEDD5;
+      border-radius: 20px;
+      font-size: 30px;
+      line-height: 1.2;
+      text-align: center;
+      color: var(--ink);
+    }
+    .sheet-progress {
+      margin: 16px 0;
+    }
+    .sheet-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .sheet-progress-label {
+      font-size: 12.5px;
+      line-height: 1.4;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .sheet-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+    }
+    .sheet-stars .fa-ic {
+      width: 20px;
+      height: 20px;
+      color: #F5D3AB;
+    }
+    .sheet-stars .fa-ic.filled {
+      color: #FFB300;
+    }
+    .sheet-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--lav);
+      overflow: hidden;
+    }
+    .sheet-track-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--qurra-grad);
+      transition: width .3s ease;
+    }
+    .screen .sheet .mode-btn.mode-primary {
+      /* !important: mengalahkan aturan putih .mode-btn tema */
+      background: var(--qurra-grad) !important;
+      border: none;
+      color: #fff;
+      min-height: 72px;
+      margin: 0 0 8px;
+      padding: 16px;
+      border-radius: 24px;
+      gap: 16px;
+      box-shadow: 0 10px 20px rgba(249, 115, 22, .20), inset 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    .screen .sheet .mode-primary .m-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .22) !important;
+      border: 1px solid rgba(255, 255, 255, .35);
+      color: #fff !important;
+      box-shadow: none;
+    }
+    .screen .sheet .mode-primary .m-ico svg {
+      width: 26px;
+      height: 26px;
+    }
+    .screen .sheet .mode-primary .mode-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .screen .sheet .mode-primary b {
+      font-size: 17px;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .screen .sheet .mode-primary .mode-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, .92);
+    }
+    .screen .sheet .mode-primary .mode-chev {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      color: #fff;
+    }
+    .sheet-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .screen .sheet .sheet-modes .mode-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 8px;
+      min-height: 112px;
+      margin: 0;
+      padding: 16px;
+      border-radius: 24px;
+      background: #fff !important;
+      border: 1px solid #F1E7D7;
+      box-shadow: var(--soft);
+      color: var(--ink);
+    }
+    .screen .sheet .sheet-modes .m-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      box-shadow: none;
+    }
+    .screen .sheet .sheet-modes .m-ico svg {
+      width: 26px;
+      height: 26px;
+    }
+    .screen .sheet .sheet-modes b {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .screen .sheet .sheet-modes .mode-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet-track-fill { transition: none; }
+    }
+
+    /* --- Hafalan seperti game, tampilan diperbaiki dengan pola
+       layar lesson game belajar anak: HUD misi ringkas di atas
+       (chip misi, bar progres tebal, bintang, koin), maskot Bara
+       mendampingi lewat gelembung bicara, tahap misi sebagai
+       jalur node terhubung, kartu ayat sebagai panggung utama
+       ber-banner gradien oranye Smart Focus, satu CTA utama
+       tebal bertepi bawah, dan alat bantu sebagai ubin kecil
+       ber-chip ikon pastel. Disesuaikan tema Qurra: putih
+       dominan, kartu putih bertepi krem #F1E7D7, pastel hanya
+       chip ikon kecil, ikon line, target sentuh min 44px,
+       spacing kelipatan 8, teks min 12px bahasa anak.
+       Pilihan rentang ayat, qari, kecepatan, ulangan, dan
+       tajwid tetap di lembar pengaturan roda gigi; legenda
+       tajwid terlipat di balik tombol info kecil. --- */
+    .view[data-view="hafalan"] .pad { padding-bottom: 40px; max-width: 600px; margin: 0 auto; }
+    /* Baris atas: tutup, chip misi di tengah, roda gigi.
+       Tanpa baris titik per ayat: progres misi terbaca dari
+       chip "Misi Ayat X dari Y" dan bar progres di bawahnya,
+       jadi surat berayat banyak tidak kewalahan. */
+    .haf-top { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; min-height: 44px; }
+    .haf-mission { margin: 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.94); border: 1px solid #F1E7D7; box-shadow: 0 6px 16px rgba(249,115,22,.10); font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .haf-mission svg { width: 18px; height: 18px; color: var(--purple-dark); flex: none; }
+    /* HUD: bar progres tebal plus pill bintang dan koin */
+    .haf-hud { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+    .view[data-view="hafalan"] .track { flex: 1; min-width: 0; height: 16px; margin: 0; background: #FFE3BC; border: 1px solid #F5D3AB; box-shadow: inset 0 2px 4px rgba(234,88,12,.08); }
+    .view[data-view="hafalan"] .track .fill { position: relative; background: var(--qurra-grad); }
+    .view[data-view="hafalan"] .track .fill::after { content: ""; position: absolute; left: 6px; right: 6px; top: 3px; height: 4px; border-radius: 999px; background: rgba(255,255,255,.45); }
+    .haf-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #F1E7D7; box-shadow: 0 4px 12px rgba(31,41,55,.06); font-size: 14px; font-weight: 700; color: var(--ink); flex: none; }
+    .haf-pill svg { width: 18px; height: 18px; }
+    .haf-pill.star svg { color: #F59E0B; fill: #FFC107; }
+    .haf-pill.coin svg { color: #F59E0B; }
+    .haf-pill.pop { animation: hafPop .45s cubic-bezier(.34,1.5,.5,1); }
+    @keyframes hafPop { 0%{ transform:scale(1);} 45%{ transform:scale(1.22);} 100%{ transform:scale(1);} }
+    /* Bara mendampingi: avatar maskot dan gelembung bicara
+       berisi instruksi tahap dan semangat pendek */
+    .haf-coach { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+    .haf-coach-avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; background: #FFEDD5; border: 3px solid #fff; box-shadow: 0 10px 22px rgba(249,115,22,.18); animation: hafCoachBob 3.2s ease-in-out infinite; }
+    .haf-coach-avatar svg { width: 100%; height: 100%; display: block; }
+    @keyframes hafCoachBob { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-4px);} }
+    .haf-coach-bubble { position: relative; flex: 1; min-width: 0; background: #fff; border: 1px solid #F1E7D7; border-radius: 24px; padding: 12px 16px; box-shadow: var(--soft); }
+    .haf-coach-bubble::before { content: ""; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; background: #fff; border-left: 1px solid #F1E7D7; border-bottom: 1px solid #F1E7D7; transform: translateY(-50%) rotate(45deg); border-bottom-left-radius: 4px; }
+    .haf-coach-hint { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+    .haf-coach-say { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--muted); }
+    /* Tahap misi sebagai jalur node terhubung, bukan kartu
+       setara: node aktif gradien oranye membesar, node selesai
+       hijau, garis penghubung ikut terisi */
+    .haf-stages { display: flex; margin: 0 0 12px; padding: 0; list-style: none; }
+    .haf-stages li { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 700; text-align: center; }
+    .haf-stages li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 28px); right: calc(-50% + 28px); height: 6px; border-radius: 999px; background: #F1E7D7; }
+    .haf-stages li.done:not(:last-child)::after { background: #58CC02; }
+    .haf-stage-node { position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid #F1E7D7; color: #C08552; transition: transform .25s cubic-bezier(.34,1.45,.5,1), background .25s ease, color .25s ease; }
+    .haf-stage-node svg { width: 22px; height: 22px; }
+    .haf-stages li.on { color: var(--purple-dark); }
+    .haf-stages li.on .haf-stage-node { background: var(--qurra-grad); border-color: transparent; color: #fff; transform: scale(1.12); box-shadow: 0 10px 20px rgba(249,115,22,.32), 0 0 0 5px #FFF1DE; }
+    .haf-stages li.done { color: #3E8500; }
+    .haf-stages li.done .haf-stage-node { background: #58CC02; border-color: transparent; color: #fff; box-shadow: 0 6px 14px rgba(88,204,2,.28); }
+    /* Kartu ayat sebagai panggung utama: banner gradien
+       Smart Focus berisi judul dan kaligrafi surah, ayat di
+       tengah, arti dalam kotak krem, latin sebagai pill */
+    .view[data-view="hafalan"] .ayat-card { position: relative; padding: 0 20px 16px; margin: 0 0 16px; border: 1px solid #F1E7D7; border-radius: 32px; box-shadow: 0 16px 36px rgba(249,115,22,.12); }
+    .haf-banner { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px 12px; padding: 8px 20px; border-radius: 32px 32px 24px 24px; color: #fff; background-image: radial-gradient(rgba(255,255,255,.22) 1.5px, transparent 1.6px), var(--qurra-grad); background-size: 18px 18px, cover; }
+    .haf-banner h2 { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 20px; color: #fff; }
+    .haf-banner-ico { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.24); }
+    .haf-banner-ico svg { width: 22px; height: 22px; }
+    .haf-banner .surah-name { position: relative; z-index: 1; color: #fff; font-size: 34px; line-height: 1; }
+    .haf-banner-star { position: absolute; fill: #fff; opacity: .28; pointer-events: none; }
+    .haf-banner-star.s1 { width: 22px; height: 22px; left: 44%; top: 8px; }
+    .haf-banner-star.s2 { width: 14px; height: 14px; left: 58%; bottom: 8px; opacity: .2; }
+    .view[data-view="hafalan"] .bismillah { margin: 0 0 4px; padding: 0 0 8px; }
+    .view[data-view="hafalan"] .bismillah .ar { font-size: 24px; line-height: 1.9; }
+    .view[data-view="hafalan"] .ayat-ar { margin: 4px 0; line-height: 2.05; }
+    .view[data-view="hafalan"] .ayat-ar .w { border-radius: 10px; padding: 0 4px; transition: background .25s ease, color .25s ease; }
+    .view[data-view="hafalan"] .ayat-ar .w.hl { background: #FFF3D1; color: var(--purple-dark); }
+    .view[data-view="hafalan"] .ayat-ar .w.hidden-word { background: #FFEDD5; box-shadow: inset 0 -3px 0 #F5D3AB; color: transparent; }
+    .view[data-view="hafalan"] .ayat-id { margin: 12px 0 0; padding: 10px 16px; border-radius: 16px; background: #FFF9F0; border: 1px solid #F7E8D2; font-size: 16px; }
+    .view[data-view="hafalan"] .ayat-lat { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid #F1E7D7; font-size: 13px; }
+    .view[data-view="hafalan"] .ayat-card.haf-hidden { background: #FFFBF3; }
+    .view[data-view="hafalan"] .ayat-card.haf-hidden .ayat-id,
+    .view[data-view="hafalan"] .ayat-card.haf-hidden .ayat-lat { visibility: hidden; background: transparent; border-color: transparent; }
+    .haf-tj-info { margin-top: 12px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid #F1E7D7; background: #fff; color: var(--purple-dark); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    .haf-tj-info svg { width: 16px; height: 16px; }
+    /* Gelombang suara hanya mengambil tempat saat qari berbunyi */
+    .view[data-view="hafalan"] .wave.spectrum { height: 0; margin-top: 0; }
+    .view[data-view="hafalan"] .wave.spectrum.live { height: 40px; margin-top: 8px; }
+    /* Satu CTA utama tebal ala game: pill gradien oranye
+       Smart Focus dengan tepi bawah yang tertekan saat diketuk */
+    .view[data-view="hafalan"] .btn-main { margin-top: 16px; min-height: 64px; height: 64px; font-size: 17px; background: var(--qurra-grad); box-shadow: 0 5px 0 #C2410C, 0 14px 24px rgba(249,115,22,.26); transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease; }
+    .view[data-view="hafalan"] .btn-main svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: rgba(255,255,255,.24); flex: none; }
+    .view[data-view="hafalan"] .btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #C2410C, 0 8px 16px rgba(249,115,22,.22); }
+    .view[data-view="hafalan"] .btn-main:disabled { opacity: .65; }
+    .view[data-view="hafalan"] .btn-main[hidden] { display: none; }
+    /* Alat bantu sebagai ubin kecil ber-chip ikon pastel,
+       jelas di bawah CTA utama */
+    .view[data-view="hafalan"] .tool-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft { flex-direction: column; gap: 6px; height: auto; min-height: 76px; padding: 12px 4px; border-radius: 24px; background: #fff; border: 1px solid #F1E7D7; box-shadow: 0 4px 12px rgba(31,41,55,.06); color: var(--ink); font-size: 12.5px; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft svg { width: 42px; height: 42px; padding: 10px; border-radius: 16px; flex: none; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft:nth-child(1) svg { background: #DBF2FF; color: #0284C7; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft:nth-child(2) svg { background: #FFE3F0; color: #DB2777; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft:nth-child(3) svg { background: #E2F8C6; color: #3E8500; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft:last-child { grid-column: auto; }
+    .view[data-view="hafalan"] .tool-grid .btn-soft:disabled { opacity: .45; box-shadow: none; }
+    .view[data-view="hafalan"] .link-btn { margin: 16px auto 0; min-height: 44px; padding: 8px 20px; border-radius: 999px; border: 1px solid #F1E7D7; background: rgba(255,255,255,.7); color: var(--muted); font-size: 14px; text-decoration: none; }
+    /* Perayaan bintang per ayat */
+    .haf-reward { margin: 0 0 8px; padding: 24px 16px 16px; border-radius: 32px; background: linear-gradient(180deg,#FFF7E6,#fff); border: 1px solid #F1E7D7; box-shadow: 0 12px 28px rgba(249,115,22,.10); text-align: center; }
+    .haf-reward[hidden] { display: none; }
+    .haf-reward .big-star { width: 80px; height: 80px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #FFE9A8, #FFF3D1 68%); display: grid; place-items: center; color: #F59E0B; box-shadow: 0 10px 22px rgba(255,193,7,.30), inset 0 0 0 3px #fff; animation: hafStar .55s cubic-bezier(.34,1.6,.5,1) both; }
+    .haf-reward .big-star svg { width: 44px; height: 44px; fill: #FFC107; }
+    @keyframes hafStar { 0%{ transform:scale(.3) rotate(-24deg); opacity:0;} 60%{ transform:scale(1.15) rotate(6deg); opacity:1;} 100%{ transform:scale(1) rotate(0);} }
+    .haf-reward b.praise { display: block; font-size: 19px; color: var(--ink); }
+    .haf-reward .gain { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid #F1E7D7; font-size: 14px; font-weight: 700; color: var(--purple-dark); }
+    .haf-reward .gain svg { width: 17px; height: 17px; color: #FFB300; }
+    .haf-compare { display: flex; gap: 8px; margin-top: 16px; }
+    .haf-compare .btn-soft { flex: 1; min-height: 52px; border-radius: 20px; font-size: 13px; padding: 0 8px; }
+    .haf-set-panel { max-height: 84%; overflow-y: auto; text-align: left; }
+    .haf-set-panel h3 { margin: 0 0 4px; font-size: 20px; color: var(--ink); }
+    .haf-set-panel .sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .haf-set-panel .set-row { margin-top: 16px; }
+    .haf-set-panel .haf-pick { margin-top: 0; }
+    .haf-set-done { margin-top: 24px; }
+    @media (max-width: 380px) {
+      .haf-mission { font-size: 14px; padding: 8px 12px; }
+      .haf-pill { padding: 6px 10px; }
+      .haf-coach-avatar { width: 64px; height: 64px; }
+      .haf-coach-bubble { padding: 12px; }
+      .haf-banner h2 { font-size: 18px; }
+      .haf-banner .surah-name { font-size: 30px; }
+      .view[data-view="hafalan"] .tool-grid .btn-soft { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .haf-pill.pop, .haf-reward .big-star, .haf-coach-avatar { animation: none; }
+      .haf-stage-node, .view[data-view="hafalan"] .btn-main { transition: none; }
     }
     </style>
   </head>
@@ -10418,18 +10696,39 @@
                   </div>
                 </div>
 
-                <!-- ===== HAFALAN ===== -->
+                <!-- ===== HAFALAN (seperti game: satu ayat satu misi) ===== -->
                 <div class="view" data-view="hafalan">
                   <div class="pad">
-                    <div class="lesson-top">
+                    <div class="haf-top">
                       <button class="round-btn" type="button" data-exit-lesson aria-label="Tutup sesi"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
-                      <div class="track" style="flex:1"><div class="fill" id="lessonProg" style="width:90%"></div></div>
-                      <span class="hearts"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><span id="lessonHearts">3</span></span>
+                      <span class="haf-mission"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-trophy"/></svg><span id="qCount">Misi Ayat 1 dari 4</span></span>
+                      <button class="round-btn" type="button" id="hafSetBtn" aria-label="Pengaturan hafalan"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-settings"/></svg></button>
                     </div>
-                    <h2 class="scr-title mt16">Hafalan <span class="surah-name surah-name-inline" role="img" aria-label="Surah Al-Ikhlas">surah112</span></h2>
-                    <p class="scr-sub">Baca ayat ini pelan-pelan, lalu rekam suaramu.</p>
-                    <div class="q-count" id="qCount">Soal 9 dari 10 · Ayat 1</div>
-                    <div class="ayat-card">
+                    <div class="haf-hud">
+                      <div class="track" aria-hidden="true"><div class="fill" id="lessonProg" style="width:0%"></div></div>
+                      <span class="haf-pill star" id="hafStarPill" role="img" aria-label="Bintang misi"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><span id="hafStars">0</span></span>
+                      <span class="haf-pill coin" id="hafCoinPill" role="img" aria-label="Koin"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-coins"/></svg><span id="hafCoins">450</span></span>
+                    </div>
+                    <div class="haf-coach">
+                      <span class="haf-coach-avatar" role="img" aria-label="Bara menemanimu menghafal"><svg aria-hidden="true" focusable="false"><use href="#head-bara"/></svg></span>
+                      <div class="haf-coach-bubble">
+                        <b class="haf-coach-hint" id="hafStageHint">Dengarkan bacaan qari, ikuti dalam hati ya.</b>
+                        <span class="haf-coach-say" id="baraSpeech">Satu ayat, satu misi. Kamu bisa!</span>
+                      </div>
+                    </div>
+                    <ol class="haf-stages" id="hafStages" aria-label="Tahap misi ayat">
+                      <li data-hafstage="1" class="on"><span class="haf-stage-node"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>Dengar</li>
+                      <li data-hafstage="2"><span class="haf-stage-node"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></span>Tirukan</li>
+                      <li data-hafstage="3"><span class="haf-stage-node"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg></span>Sembunyi</li>
+                      <li data-hafstage="4"><span class="haf-stage-node"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>Bintang</li>
+                    </ol>
+                    <div class="ayat-card" id="hafAyatCard">
+                      <div class="haf-banner">
+                        <svg class="haf-banner-star s1" aria-hidden="true" focusable="false"><use href="#star5"/></svg>
+                        <svg class="haf-banner-star s2" aria-hidden="true" focusable="false"><use href="#star5"/></svg>
+                        <h2><span class="haf-banner-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg></span>Hafalan</h2>
+                        <span class="surah-name surah-name-inline" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
+                      </div>
                       <div class="bismillah" id="hafBismillah">
                         <span class="ar" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</span>
                         <p class="bismillah-id">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang</p>
@@ -10439,7 +10738,10 @@
                       </div>
                       <p class="ayat-id" id="ayatIdText">&ldquo;Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa.&rdquo;</p>
                       <p class="ayat-lat" id="ayatLatText">Qul huwallahu ahad</p>
-                      <div class="tj-legend" data-tj-legend hidden>
+                      <div>
+                        <button class="haf-tj-info" type="button" id="hafTjInfo" aria-expanded="false"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book-open"/></svg>Warna tajwid</button>
+                      </div>
+                      <div class="tj-legend" id="hafTjLegend" data-tj-legend hidden>
                         <span><i style="background:#DD0008"></i>Qalqalah · memantul</span>
                         <span><i style="background:#4050FF"></i>Mad · dibaca panjang</span>
                         <span><i style="background:#169777"></i>Idgham · dilebur</span>
@@ -10448,78 +10750,22 @@
                       </div>
                       <div class="wave" id="qariWave" aria-hidden="true"></div>
                     </div>
-                    <div class="haf-pick">
-                      <span class="haf-pick-lbl">Pilih ayat yang mau dihafal</span>
-                      <div class="haf-pick-chips" id="hafAyatChips">
-                        <button type="button" class="chip-btn" data-hafsel="1">Ayat 1</button>
-                        <button type="button" class="chip-btn" data-hafsel="2">Ayat 2</button>
-                        <button type="button" class="chip-btn" data-hafsel="3">Ayat 3</button>
-                        <button type="button" class="chip-btn" data-hafsel="4">Ayat 4</button>
-                        <button type="button" class="chip-btn" data-hafsel="1-2">Ayat 1–2</button>
-                        <button type="button" class="chip-btn on" data-hafsel="all">Semua ayat</button>
+                    <div class="haf-reward" id="hafReward" hidden>
+                      <div class="big-star"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></div>
+                      <b class="praise" id="hafPraise">Hebat, ayat ini tuntas!</b>
+                      <span class="gain" id="hafGain"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-coins"/></svg><span id="hafGainTxt">+1 bintang · +5 koin</span></span>
+                      <div class="haf-compare">
+                        <button class="btn-soft" type="button" id="hafCmpQari"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar qari</button>
+                        <button class="btn-soft" type="button" id="hafCmpMine"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg>Rekamanku</button>
                       </div>
-                      <p class="haf-pick-note" id="hafPickNote">Semua ayat · ayat 1 sampai 4. Qari mulai dari ayat 1.</p>
                     </div>
+                    <button class="btn-main" type="button" id="hafCta"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="hafCtaIco" href="#i-ear"/></svg><span id="hafCtaLbl">Dengar ayatnya</span></button>
+                    <button class="btn-main" type="button" id="nextQBtn" hidden><span id="nextQLbl">Ayat berikutnya</span><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></button>
                     <div class="tool-grid">
-                      <button class="btn-soft" type="button" id="qariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariBtnIco" href="#i-play"/></svg><span id="qariBtnLbl">Dengar</span></button>
+                      <button class="btn-soft" type="button" id="qariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use id="qariBtnIco" href="#i-play"/></svg><span id="qariBtnLbl">Dengar lagi</span></button>
                       <button class="btn-soft" type="button" id="hideBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-eye-off"/></svg><span id="hideLbl">Sembunyikan</span></button>
-                      <button class="btn-soft" type="button" id="recBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="recLbl">Rekam</span></button>
+                      <button class="btn-soft" type="button" id="recBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="recLbl">Rekam ulang</span></button>
                     </div>
-                    <div class="card ikuti-card" id="ikutiCard">
-                      <div class="ikuti-head">
-                        <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>
-                        <span style="flex:1;min-width:0"><b>Mode Ikuti Aku</b><span>Dengar pelan, tirukan, lalu bandingkan</span></span>
-                        <span class="ikuti-step-lbl" id="ikutiStepLbl">Langkah 1 dari 3</span>
-                      </div>
-                      <ol class="ikuti-steps">
-                        <li id="ikutiStep1" class="on"><b>1</b><span>Dengar pelan</span></li>
-                        <li id="ikutiStep2"><b>2</b><span>Tirukan &amp; rekam</span></li>
-                        <li id="ikutiStep3"><b>3</b><span>Bandingkan</span></li>
-                      </ol>
-                      <p class="ikuti-desc" id="ikutiDesc">Ketuk Putar Pelan, qari anak akan membaca ayat ini perlahan. Dengarkan baik-baik ya.</p>
-                      <button class="btn-soft" type="button" id="ikutiPlayBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg> Putar pelan · Qari anak</button>
-                      <button class="btn-soft" type="button" id="ikutiRecBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="ikutiRecLbl">Rekam tiruanku</span></button>
-                      <div id="ikutiCompare" hidden>
-                        <div class="compare-row">
-                          <span><b>Bacaan qari</b><span id="ikutiQariLbl">Al-Ikhlas ayat 1 · Suara Anak, pelan</span></span>
-                          <button type="button" id="ikutiPlayQariBtn"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Putar</button>
-                        </div>
-                        <div class="compare-row">
-                          <span><b>Rekamanku</b><span id="ikutiRecStatus">Belum direkam</span></span>
-                          <button type="button" id="ikutiPlayMineBtn" disabled><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Dengarkan</button>
-                        </div>
-                        <button class="btn-soft" type="button" id="ikutiCompareBtn" disabled>Bandingkan bacaanku</button>
-                        <div class="feedback" id="ikutiFb" role="status"></div>
-                      </div>
-                    </div>
-                    <div class="set-row">
-                      <span class="lbl">Warna Tajwid</span>
-                      <div class="seg" data-seg id="hafTajwidSeg">
-                        <button type="button" data-tajwid="1">Dengan Tajwid</button><button type="button" class="on" data-tajwid="0">Tanpa Tajwid</button>
-                      </div>
-                    </div>
-                    <div class="set-row">
-                      <span class="lbl">Pilih Qari<span class="qari-default-pill">Default: Suara Anak</span></span>
-                      <div class="seg" data-seg id="hafQariSeg">
-                        <button type="button" class="on" data-hqari="minshawi">Suara Anak</button><button type="button" data-hqari="husary">Husary Muallim</button><button type="button" data-hqari="alafasy">Alafasy</button>
-                      </div>
-                    </div>
-                    <div class="set-row">
-                      <span class="lbl">Kecepatan</span>
-                      <div class="seg" data-seg id="hafSpeedSeg">
-                        <button type="button" data-hspeed="0.75">Lambat</button><button type="button" class="on" data-hspeed="1">Normal</button><button type="button" data-hspeed="1.25">Cepat</button>
-                      </div>
-                    </div>
-                    <div class="set-row">
-                      <span class="lbl">Ulangi Ayat</span>
-                      <div class="seg" data-seg id="hafRepSeg">
-                        <button type="button" class="on" data-hrep="1">1x</button><button type="button" data-hrep="3">3x</button><button type="button" data-hrep="0">Terus</button>
-                      </div>
-                    </div>
-                    <div class="bara-row">
-                      <div class="speech" id="baraSpeech">Satu ayat lagi, kamu bisa! Baca pelan-pelan ya.</div>
-                    </div>
-                    <button class="btn-main mt12" type="button" id="nextQBtn" disabled>Lanjut ke ayat berikutnya</button>
                     <button class="link-btn" type="button" id="skipBtn">Lewati ayat ini</button>
                   </div>
                 </div>
@@ -10678,7 +10924,7 @@
                     <h3 class="fitur-sec">Belajar &amp; Hafalan</h3>
                     <button class="row-card" type="button" data-open-node="ikhlas">
                       <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
-                      <span><b>Hafalan</b><span>Baca, sembunyikan ayat, rekam suara</span></span>
+                      <span><b>Hafalan</b><span>Misi ayat: dengar, tirukan, dapat bintang</span></span>
                     </button>
                     <button class="row-card" type="button" data-goto="dengar">
                       <span class="num"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>
@@ -11363,29 +11609,23 @@
                       </div>
                       <p class="hint">Pilih urutan hafalanmu. Semua surah tetap bisa dibuka.</p>
                       <div class="target-opts" role="group" aria-label="Pilih target hafalan">
-                        <button class="target-opt on" type="button" data-target-juz="30" aria-pressed="true" aria-label="Target Juz 30, Amma Yatasa&rsquo;alun, 37 surah, target pertama">
+                        <button class="target-opt on" type="button" data-target-juz="30" aria-pressed="true" aria-label="Target Juz 30, 37 surah">
                           <span class="tcheck" aria-hidden="true"><svg class="fa-ic" focusable="false"><use href="#i-check"/></svg></span>
                           <span class="tj-label">JUZ</span>
                           <span class="tj">30</span>
-                          <b>Amma Yatasa&rsquo;alun</b>
                           <span class="tsub">37 surah</span>
-                          <span class="torder">target pertama</span>
                         </button>
-                        <button class="target-opt" type="button" data-target-juz="29" aria-pressed="false" aria-label="Target Juz 29, Tabarakalladzi, 11 surah, target kedua">
+                        <button class="target-opt" type="button" data-target-juz="29" aria-pressed="false" aria-label="Target Juz 29, 11 surah">
                           <span class="tcheck" aria-hidden="true"><svg class="fa-ic" focusable="false"><use href="#i-check"/></svg></span>
                           <span class="tj-label">JUZ</span>
                           <span class="tj">29</span>
-                          <b>Tabarakalladzi</b>
                           <span class="tsub">11 surah</span>
-                          <span class="torder">target kedua</span>
                         </button>
-                        <button class="target-opt" type="button" data-target-juz="28" aria-pressed="false" aria-label="Target Juz 28, Qad Sami&rsquo;ullah, 9 surah, target ketiga">
+                        <button class="target-opt" type="button" data-target-juz="28" aria-pressed="false" aria-label="Target Juz 28, 9 surah">
                           <span class="tcheck" aria-hidden="true"><svg class="fa-ic" focusable="false"><use href="#i-check"/></svg></span>
                           <span class="tj-label">JUZ</span>
                           <span class="tj">28</span>
-                          <b>Qad Sami&rsquo;ullah</b>
                           <span class="tsub">9 surah</span>
-                          <span class="torder">target ketiga</span>
                         </button>
                       </div>
                       <p class="profil-soon">Juz 1&ndash;27 <span class="soon-tag">Coming Soon</span> sebagai target. Surahnya tetap bisa dibuka dan dihafal.</p>
@@ -11982,38 +12222,86 @@
               <div class="sheet" id="modeSheet" role="dialog" aria-label="Pilih mode belajar">
                 <div class="scrim" data-close-sheet></div>
                 <div class="panel">
-                  <span class="surah-name surah-name-sheet" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
-                  <h3 id="sheetTitle">Al-Ikhlas</h3>
-                  <p>Pilih satu cara belajar hari ini.</p>
-                  <div class="sheet-info" id="sheetInfo" hidden>
-                    <b id="sheetInfoMeta">4 ayat · Makkiyah · Arti: Ikhlash</b>
-                    <span id="sheetInfoTema"></span>
+                  <div class="sheet-head">
+                    <div class="sheet-head-text">
+                      <h3 id="sheetTitle">Al-Ikhlas</h3>
+                      <span class="sheet-meta" id="sheetInfoMeta">4 ayat · Makkiyah · Arti: Ikhlash</span>
+                    </div>
+                    <span class="surah-name surah-name-sheet" role="img" aria-label="Surah Al-Ikhlas">surah112</span>
                   </div>
-                  <button class="mode-btn" type="button" data-mode="hafalan">
-                    <span class="m-ico" style="background:#FFF7EA;color:#EA580C"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
-                    <span><b>Hafalan</b><span>Baca, sembunyikan ayat, rekam suara</span></span>
+                  <div class="sheet-progress">
+                    <div class="sheet-progress-row">
+                      <span class="sheet-progress-label" id="sheetProgressLabel">Sedang dipelajari · 50%</span>
+                      <span class="sheet-stars" id="sheetStars" role="img" aria-label="2 dari 3 bintang"><svg class="fa-ic filled" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic filled" aria-hidden="true" focusable="false"><use href="#i-star"/></svg><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></span>
+                    </div>
+                    <div class="sheet-track" aria-hidden="true"><div class="sheet-track-fill" id="sheetProgressFill" style="width:50%"></div></div>
+                  </div>
+                  <button class="mode-btn mode-primary" type="button" data-mode="hafalan">
+                    <span class="m-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span>
+                    <span class="mode-text"><b>Hafalan</b><span>Misi ayat: dengar, tirukan, dapat bintang</span></span>
+                    <svg class="fa-ic mode-chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg>
                   </button>
-                  <button class="mode-btn" type="button" data-mode="dengar">
-                    <span class="m-ico" style="background:#EFFBE5;color:#3E8500"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>
-                    <span><b>Dengar Ayat</b><span>Dengar bacaan qari anak, ayatnya menyala</span></span>
-                  </button>
-                  <button class="mode-btn" type="button" data-mode="sambung">
-                    <span class="m-ico" style="background:#FFF3D1;color:#B97E00"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span>
-                    <span><b>Sambung Ayat</b><span>Lanjutkan ayat dari potongan awalnya</span></span>
-                  </button>
+                  <div class="sheet-modes">
+                    <button class="mode-btn" type="button" data-mode="dengar">
+                      <span class="m-ico" style="background:#EFFBE5;color:#3E8500"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-ear"/></svg></span>
+                      <span class="mode-text"><b>Dengar Ayat</b><span>Dengar bacaan qari anak</span></span>
+                    </button>
+                    <button class="mode-btn" type="button" data-mode="sambung">
+                      <span class="m-ico" style="background:#FFF3D1;color:#B97E00"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></span>
+                      <span class="mode-text"><b>Sambung Ayat</b><span>Lanjutkan ayatnya</span></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sheet" id="hafSetSheet" role="dialog" aria-label="Pengaturan hafalan">
+                <div class="scrim" data-close-hafset></div>
+                <div class="panel haf-set-panel">
+                  <h3>Pengaturan Hafalan</h3>
+                  <p class="sub">Atur misi ayatmu di sini, lalu kembali bermain.</p>
+                  <div class="haf-pick">
+                    <span class="haf-pick-lbl">Pilih ayat yang mau dihafal</span>
+                    <div class="haf-pick-chips" id="hafAyatChips">
+                      <button type="button" class="chip-btn" data-hafsel="1">Ayat 1</button>
+                      <button type="button" class="chip-btn" data-hafsel="2">Ayat 2</button>
+                      <button type="button" class="chip-btn" data-hafsel="3">Ayat 3</button>
+                      <button type="button" class="chip-btn" data-hafsel="4">Ayat 4</button>
+                      <button type="button" class="chip-btn" data-hafsel="1-2">Ayat 1–2</button>
+                      <button type="button" class="chip-btn on" data-hafsel="all">Semua ayat</button>
+                    </div>
+                    <p class="haf-pick-note" id="hafPickNote">Semua ayat · ayat 1 sampai 4. Qari mulai dari ayat 1.</p>
+                  </div>
+                  <div class="set-row">
+                    <span class="lbl">Warna Tajwid</span>
+                    <div class="seg" data-seg id="hafTajwidSeg">
+                      <button type="button" data-tajwid="1">Dengan Tajwid</button><button type="button" class="on" data-tajwid="0">Tanpa Tajwid</button>
+                    </div>
+                  </div>
+                  <div class="set-row">
+                    <span class="lbl">Pilih Qari<span class="qari-default-pill">Default: Suara Anak</span></span>
+                    <div class="seg" data-seg id="hafQariSeg">
+                      <button type="button" class="on" data-hqari="minshawi">Suara Anak</button><button type="button" data-hqari="husary">Husary Muallim</button><button type="button" data-hqari="alafasy">Alafasy</button>
+                    </div>
+                  </div>
+                  <div class="set-row">
+                    <span class="lbl">Kecepatan</span>
+                    <div class="seg" data-seg id="hafSpeedSeg">
+                      <button type="button" data-hspeed="0.75">Lambat</button><button type="button" class="on" data-hspeed="1">Normal</button><button type="button" data-hspeed="1.25">Cepat</button>
+                    </div>
+                  </div>
+                  <div class="set-row">
+                    <span class="lbl">Ulangi Ayat</span>
+                    <div class="seg" data-seg id="hafRepSeg">
+                      <button type="button" class="on" data-hrep="1">1x</button><button type="button" data-hrep="3">3x</button><button type="button" data-hrep="0">Terus</button>
+                    </div>
+                  </div>
+                  <button class="btn-main haf-set-done" type="button" data-close-hafset>Selesai, kembali ke misi</button>
                 </div>
               </div>
 
               <div class="alert-pop" id="toastA" role="status" aria-live="polite" hidden>
                 <div class="alert-pop-card">
                   <p class="alert-pop-text" id="toastAText"></p>
-                </div>
-              </div>
-
-              <div class="alert-pop" id="nameAlert" role="dialog" aria-live="polite" hidden>
-                <div class="alert-pop-card">
-                  <p class="alert-pop-text" id="nameAlertText">Tulis namamu dulu ya, supaya Bara tahu namamu.</p>
-                  <button class="alert-pop-ok" type="button">Baik, isi nama dulu</button>
                 </div>
               </div>
 
@@ -12050,9 +12338,11 @@
          sendiri, tanpa tombol OK, tanpa latar gelap, dan tanpa
          mengambil fokus, jadi tidak pernah menghalangi layar.
          Pemanggilan baru saat toast masih tampil mengganti
-         teksnya dan mengulang hitungan dari awal. Modal OK
-         hanya tersisa untuk hal penting lewat #nameAlert
-         (nama anak kosong), yang ditangani terpisah di bawah.
+         teksnya dan mengulang hitungan dari awal. Aturan
+         popup sebelumnya: semua pesan biasa, termasuk
+         peringatan nama anak kosong, lewat toast ini;
+         modal tengah hanya untuk hal penting, dan saat ini
+         tidak ada pesan yang membutuhkannya.
          Isi teks setiap pesan tidak berubah. */
       function makeToast(el){
         var textEl = el.querySelector(".alert-pop-text");
@@ -12604,17 +12894,27 @@
         kautsar:{ title:"Al-Kautsar", glyph:"surah108", num:108 },
         maun:{ title:"Al-Ma'un", glyph:"surah107", num:107 }
       };
-      /* Kartu info surah: jumlah ayat, tempat turun (Makkiyah
-         atau Madaniyah), arti nama, dan tema surah, dari data
-         bab terverifikasi yang dibundel di QUL_PLACE, QUL_ARTI,
-         dan QUL_TEMA di atas. */
+      /* Info surah di lembar pilih cara belajar, berlaku untuk
+         semua surat 1-114: meta satu baris (jumlah ayat, tempat
+         turun, arti nama) dari QUL_PLACE dan QUL_ARTI, plus
+         progres bintang dan bar dari surahStatus. Paragraf tema
+         tidak ditampilkan di lembar ini supaya tidak mengulang
+         meta dan tidak mendorong pilihan cara belajar ke bawah. */
       function fillSheetInfo(n){
-        var box = $("#sheetInfo"), meta = $("#sheetInfoMeta"), tema = $("#sheetInfoTema");
-        if(!box || !meta || !tema || !n || n < 1 || n > 114){ return; }
+        var meta = $("#sheetInfoMeta");
+        if(!meta || !n || n < 1 || n > 114){ return; }
         var place = QUL_PLACE.charAt(n - 1) === "M" ? "Makkiyah" : "Madaniyah";
         meta.textContent = SURAH_AYAT[n - 1] + " ayat · " + place + " · Arti: " + QUL_ARTI[n - 1];
-        tema.textContent = QUL_TEMA[n - 1];
-        box.hidden = false;
+        var st = surahStatus(n);
+        var label = $("#sheetProgressLabel"), fill = $("#sheetProgressFill"), stars = $("#sheetStars");
+        if(label){ label.textContent = st.pct > 0 ? st.t + " · " + st.pct + "%" : st.t; }
+        if(fill){ fill.style.width = st.pct + "%"; }
+        if(stars){
+          var lit = st.pct >= 100 ? 3 : (st.pct >= 50 ? 2 : (st.pct > 0 ? 1 : 0));
+          var icons = stars.querySelectorAll(".fa-ic");
+          for(var i = 0; i < icons.length; i++){ icons[i].classList.toggle("filled", i < lit); }
+          stars.setAttribute("aria-label", lit + " dari 3 bintang");
+        }
       }
       function openSheet(key){
         var info = SHEET_INFO[key] || SHEET_INFO.ikhlas;
@@ -12868,19 +13168,10 @@
 
       /* --- langkah data anak: nama + umur (5-12 tahun) setelah
          Masuk, sebelum Beranda. Nama menyapa anak di Beranda dan
-         nama + umur mengisi Profil Anak. --- */
-      var nameAlert = $("#nameAlert");
-      var nameAlertOk = nameAlert.querySelector(".alert-pop-ok");
-      function showNameAlert(){
-        nameAlert.hidden = false;
-        if(nameAlertOk){ nameAlertOk.focus(); }
-      }
-      function hideNameAlert(){
-        nameAlert.hidden = true;
-        $("#anakNama").focus();
-      }
-      if(nameAlertOk){ nameAlertOk.addEventListener("click", hideNameAlert); }
-      nameAlert.addEventListener("click", function(e){ if(e.target === nameAlert){ hideNameAlert(); } });
+         nama + umur mengisi Profil Anak. Nama kosong adalah
+         pesan biasa, jadi cukup toast kecil di bawah yang
+         hilang sendiri (aturan popup sebelumnya), tanpa modal
+         tengah dan tanpa tombol OK. --- */
       var anakAge = "7";
       /* --- umur dipilih dengan stepper kurang / tambah:
          angka terpilih tampil besar sendirian, titik di
@@ -12916,7 +13207,7 @@
       $("#anakForm").addEventListener("submit", function(e){
         e.preventDefault();
         var nm = $("#anakNama").value.trim();
-        if(!nm){ showNameAlert(); return; }
+        if(!nm){ toastA("Tulis namamu dulu ya, supaya Bara tahu namamu."); $("#anakNama").focus(); return; }
         if(!anakAge){ toastA("Pilih umurmu dulu ya, dari 5 sampai 12 tahun."); return; }
         $("#homeGreet").textContent = "Halo, " + nm;
         $("#profilNameAge").textContent = nm + ", " + anakAge + " tahun";
@@ -13244,6 +13535,10 @@
       /* --- hafalan --- */
       var words = $$("#ayatWords .w");
       var hideLevel = 0, recorded = false, ttsTimer = null;
+      /* Hafalan seperti game: tahap misi per ayat dan bintang
+         yang sudah didapat per ayat (tidak diulang hadiahnya
+         bila misi ayat yang sama dimainkan lagi). */
+      var hafStage = 1, hafHeard = false, hafRewarded = {};
       function stopTTS(){
         if(ttsTimer){ clearInterval(ttsTimer); ttsTimer = null; }
         words.forEach(function(w){ w.classList.remove("hl"); });
@@ -13251,12 +13546,7 @@
       function resetLesson(){
         hideLevel = 0; recorded = false; stopTTS();
         hafIdx = hafFrom - 1;
-        renderHafalan();
-        $("#hideLbl").textContent = "Sembunyikan";
-        $("#recLbl").textContent = "Rekam";
-        $("#nextQBtn").disabled = true;
-        $("#lessonProg").style.width = "90%";
-        $("#baraSpeech").textContent = "Satu ayat lagi, kamu bisa! Baca pelan-pelan ya.";
+        hafSetStage(1);
         $("#qariWave").classList.remove("playing");
       }
       /* ===== Suara qari asli =====
@@ -13460,7 +13750,7 @@
       var hRepTarget = 1, hRepCount = 0;
       function hafSetBtn(){
         var playingNow = !hAudio.paused && !hAudio.ended;
-        $("#qariBtnLbl").textContent = playingNow ? "Jeda" : "Dengar";
+        $("#qariBtnLbl").textContent = playingNow ? "Jeda" : "Dengar lagi";
         $("#qariBtnIco").setAttribute("href", playingNow ? "#i-pause" : "#i-play");
         $("#qariWave").classList.toggle("playing", playingNow);
         hafSpectrum.sync(playingNow);
@@ -13561,11 +13851,10 @@
         });
         $("#ayatIdText").textContent = "\u201C" + a.id + "\u201D";
         $("#ayatLatText").textContent = a.lat;
-        $("#qCount").textContent = "Soal 9 dari 10 · Ayat " + (hafIdx + 1) + " dari " + HAF_AYAT.length;
+        $("#qCount").textContent = "Misi Ayat " + (hafIdx + 1) + " dari " + HAF_AYAT.length;
         var bis = $("#hafBismillah");
         if(bis){ bis.hidden = !(hafIdx === 0 && surahHasBismillah(HAF_SURAH)); }
-        var iq = $("#ikutiQariLbl");
-        if(iq){ iq.textContent = "Al-Ikhlas ayat " + (hafIdx + 1) + " · " + QARI[curQari].label + ", pelan"; }
+        hafSyncGame();
       }
       function hafHighlightWord(wi){
         if(!words.length){ return; }
@@ -13603,18 +13892,38 @@
         return true;
       }
       function hafPlay(){
-        hafCtx = "dengar";
+        /* di misi game qari membaca ayat yang sedang tampil
+           saja, tidak melompat ke ayat berikutnya */
+        hafCtx = "game";
         hRepCount = 0;
         if(hafPlayAyat()){
           $("#baraSpeech").textContent = "Dengarkan bacaan " + QARI[curQari].label + ", ikuti pelan-pelan ya.";
+          if(hafStage === 1){
+            hafHeard = true;
+            $("#hafCtaLbl").textContent = "Sudah dengar, giliranku";
+            $("#hafCtaIco").setAttribute("href", "#i-mic");
+          }
         }
       }
       function hafFinish(){
         hafClearHighlight();
         hafSetBtn();
-        $("#baraSpeech").textContent = "Selesai didengar. Sekarang giliranmu membaca ayatnya ya.";
+        if(hafStage === 1){
+          hafHeard = true;
+          $("#hafCtaLbl").textContent = "Sudah dengar, giliranku";
+          $("#hafCtaIco").setAttribute("href", "#i-mic");
+          $("#baraSpeech").textContent = "Selesai didengar. Sekarang giliranmu menirukan ya.";
+        }
       }
       function hafNextOrPass(){
+        if(hafCtx === "game"){
+          hRepCount++;
+          if(hRepTarget === 0 || hRepCount < hRepTarget){
+            $("#baraSpeech").textContent = "Putaran " + (hRepCount + 1) + (hRepTarget > 0 ? " dari " + hRepTarget : "") + ". Dengarkan lagi baik-baik ya.";
+            hafPlayAyat();
+          } else { hafFinish(); }
+          return;
+        }
         if(hafCtx === "ikuti"){ hafFinish(); return; }
         if(QARI[curQari].mode === "ayah" && hafIdx < hafTo - 1){
           hafIdx++; renderHafalan(); hafPlayAyat(); return;
@@ -13691,7 +14000,9 @@
               : "Ayat " + hafFrom + " sampai " + hafTo + " · qari mulai dari ayat " + hafFrom + ".";
           }
           stopTTS();
-          hafPlay();
+          if(!hAudio.paused){ hAudio.pause(); }
+          recorded = false;
+          hafSetStage(1);
         });
       });
       renderHafalan();
@@ -13736,6 +14047,16 @@
       });
       $("#hideBtn").addEventListener("click", function(){
         stopTTS();
+        if(hafStage === 3){
+          /* intip sebentar saat ayat sembunyi, lalu sembunyikan lagi */
+          hideLevel = hideLevel === 2 ? 0 : 2;
+          renderHafalan();
+          $("#hideLbl").textContent = hideLevel === 2 ? "Intip ayat" : "Sembunyikan lagi";
+          $("#baraSpeech").textContent = hideLevel === 2
+            ? "Ayatnya sembunyi lagi. Ucapkan dari hafalanmu ya."
+            : "Intip sebentar tidak apa-apa. Sudah ingat? Sembunyikan lagi ya.";
+          return;
+        }
         hideLevel = (hideLevel + 1) % 3;
         words.forEach(function(w, idx){
           w.classList.toggle("hidden-word", hideLevel === 2 || (hideLevel === 1 && idx > 0));
@@ -13745,84 +14066,173 @@
           : (hideLevel === 1 ? "Cuma kata pertama yang terlihat. Coba tebak lanjutannya!" : "Semua ayatnya sembunyi. Ucapkan dari hafalanmu, lalu ketuk untuk cek.");
       });
       $("#recBtn").addEventListener("click", function(){
-        if(recorded){ toastA("Rekamanmu sudah ada. Ketuk Lanjut ke ayat berikutnya."); return; }
+        if(hafStage < 2){
+          toastA("Dengarkan dulu ayatnya, baru rekam suaramu ya.");
+          return;
+        }
+        var btn = this;
+        btn.disabled = true;
         $("#recLbl").textContent = "Merekam…";
         $("#baraSpeech").textContent = "Bara mendengarkan. Baca ayatnya dengan jelas ya…";
         setTimeout(function(){
           recorded = true;
-          $("#recLbl").textContent = "Tersimpan";
-          $("#nextQBtn").disabled = false;
-          $("#baraSpeech").textContent = "Rekamanmu tersimpan sebagai latihan. Ketuk Lanjut ke ayat berikutnya untuk selesai.";
+          btn.disabled = false;
+          $("#recLbl").textContent = "Rekam ulang";
+          $("#baraSpeech").textContent = "Rekamanmu tersimpan sebagai latihan. Tenang, ini belum jadi setoran.";
           toastA("Rekamanmu tersimpan. Tenang, ini baru latihan, belum jadi setoran.");
         }, 1600);
       });
       $("#skipBtn").addEventListener("click", function(){
-        toastA("Soal ini dilewati dulu, tidak apa-apa. Hatimu tetap, soalnya kembali di akhir sesi.");
+        stopTTS();
+        if(!hAudio.paused){ hAudio.pause(); }
+        if(hafIdx < hafTo - 1){
+          hafIdx++;
+          recorded = false;
+          hafSetStage(1);
+          toastA("Ayat ini dilewati dulu, tidak apa-apa. Kita coba ayat berikutnya ya.");
+        } else {
+          toastA("Ini ayat terakhir misimu. Selesaikan tahapnya untuk dapat bintang ya.");
+        }
       });
-      /* --- Mode Ikuti Aku (Saran 2): tiga langkah di Hafalan.
-         1) Ayat diputar pelan (0,75x) dengan qari yang dipilih
-         (bawaan qari anak Suara Anak). 2) Anak menirukan dan merekam
-         dengan pola rekam latihan yang sama seperti tombol
-         Rekam. 3) Bandingkan: bacaan qari dan rekaman anak
-         ditampilkan berdampingan, lalu hasil perbandingannya
-         ditunjukkan kata per kata. --- */
-      var ikutiHeard = false, ikutiRecorded = false;
-      function ikutiSetStep(n){
-        $("#ikutiStepLbl").textContent = "Langkah " + n + " dari 3";
-        [1, 2, 3].forEach(function(i){
-          var li = $("#ikutiStep" + i);
+      /* --- Hafalan seperti game: satu ayat satu misi pendek.
+         Tahap berurutan dengan satu CTA utama per tahap:
+         1 Dengar qari, 2 Tirukan dan rekam, 3 Ayat sembunyi
+         lalu ucapkan, 4 Periksa dan bandingkan, bintang dan
+         koin langsung terasa, lalu Ayat Berikutnya. Hadiah
+         besar tuntas surah tetap di layar Selamat. Pengaturan
+         (rentang ayat, qari, kecepatan, ulangan, tajwid) ada
+         di lembar roda gigi, bukan menumpuk di layar misi. --- */
+      var HAF_PRAISE = [
+        "Hebat, ayat ini tuntas!",
+        "Masya Allah, hafalanmu kuat!",
+        "Keren, satu ayat lagi tuntas!",
+        "Luar biasa, surah ini hampir selesai!"
+      ];
+      function hafStarCount(){
+        var n = 0;
+        for(var k in hafRewarded){ if(hafRewarded[k]){ n++; } }
+        return n;
+      }
+      function hafSyncGame(){
+        var st = $("#hafStars"); if(st){ st.textContent = hafStarCount(); }
+        var cn = $("#hafCoins");
+        if(cn){ cn.textContent = (typeof coinTotal === "number" ? coinTotal : 450); }
+        var total = hafTo - hafFrom + 1, done = 0;
+        for(var j = hafFrom; j <= hafTo; j++){ if(hafRewarded[j]){ done++; } }
+        var prog = $("#lessonProg");
+        if(prog){ prog.style.width = Math.round(done / total * 100) + "%"; }
+      }
+      function hafPopPill(id){
+        var el = $(id);
+        if(!el){ return; }
+        el.classList.remove("pop");
+        void el.offsetWidth;
+        el.classList.add("pop");
+      }
+      function hafSetStage(n){
+        hafStage = n;
+        if(n === 1){ hafHeard = false; }
+        hideLevel = n === 3 ? 2 : 0;
+        $$("#hafStages li").forEach(function(li){
+          var i = parseInt(li.getAttribute("data-hafstage"), 10);
           li.classList.toggle("on", i === n);
           li.classList.toggle("done", i < n);
-          var b = li.querySelector("b");
-          b.innerHTML = i < n ? '<svg class="fa-ic" aria-hidden="true" focusable="false" style="width:14px;height:14px"><use href="#i-check"/></svg>' : String(i);
         });
+        var hint = $("#hafStageHint"), cta = $("#hafCta"), next = $("#nextQBtn");
+        $("#hafReward").hidden = n !== 4;
+        $("#hafAyatCard").classList.toggle("haf-hidden", n === 3);
+        cta.hidden = n === 4;
+        next.hidden = n !== 4;
+        cta.disabled = false;
+        $("#hideLbl").textContent = n === 3 ? "Intip ayat" : "Sembunyikan";
+        $("#recLbl").textContent = "Rekam ulang";
+        if(n === 1){
+          hint.textContent = "Dengarkan bacaan qari, ikuti dalam hati ya.";
+          $("#hafCtaLbl").textContent = "Dengar ayatnya";
+          $("#hafCtaIco").setAttribute("href", "#i-ear");
+          $("#baraSpeech").textContent = "Satu ayat, satu misi. Kamu bisa!";
+        } else if(n === 2){
+          hint.textContent = "Sekarang giliranmu. Tirukan ayatnya, lalu rekam suaramu.";
+          $("#hafCtaLbl").textContent = "Rekam suaraku";
+          $("#hafCtaIco").setAttribute("href", "#i-mic");
+          $("#baraSpeech").textContent = "Bara mendengarkan, baca dengan jelas ya.";
+        } else if(n === 3){
+          hint.textContent = "Ayatnya sembunyi. Ucapkan dari hafalanmu!";
+          $("#hafCtaLbl").textContent = "Sudah kuucapkan, cek!";
+          $("#hafCtaIco").setAttribute("href", "#i-eye");
+          $("#baraSpeech").textContent = "Ingat-ingat kata pertamanya, kamu pasti bisa.";
+        } else {
+          hint.textContent = "Ayatnya tampil lagi. Bandingkan dengan bacaanmu ya.";
+          $("#nextQLbl").textContent = hafIdx < hafTo - 1 ? "Ayat berikutnya"
+            : (hafFrom === 1 && hafTo === HAF_AYAT.length ? "Selesai, ambil hadiah!" : "Selesai misi ini");
+          $("#baraSpeech").textContent = "Hebat! Bintang untukmu.";
+        }
+        renderHafalan();
       }
-      function ikutiPlayQari(){
+      function hafRewardAyat(){
+        var ayatNo = hafIdx + 1;
+        var first = !hafRewarded[ayatNo];
+        if(first){
+          hafRewarded[ayatNo] = true;
+          addCoins(5);
+        }
+        $("#hafPraise").textContent = HAF_PRAISE[Math.min(hafIdx, HAF_PRAISE.length - 1)];
+        $("#hafGainTxt").textContent = first ? "+1 bintang · +5 koin" : "Bintang ayat ini sudah kamu dapat";
+        hafSetStage(4);
+        hafPopPill("#hafStarPill");
+        hafPopPill("#hafCoinPill");
+        spawnConfetti($("#hafAyatCard"));
+      }
+      $("#hafCta").addEventListener("click", function(){
         stopTTS();
-        /* Ikuti Aku memutar ayat yang sedang tampil (ayat
-           pilihan anak) secara pelan, bukan selalu ayat 1 */
-        hafCtx = "ikuti";
-        hRepTarget = 1; hRepCount = 0;
-        return hafPlayAyat();
-      }
-      $("#ikutiPlayBtn").addEventListener("click", function(){
-        if(!ikutiPlayQari()){ return; }
-        ikutiHeard = true;
-        ikutiSetStep(2);
-        $("#ikutiRecBtn").disabled = false;
-        $("#ikutiDesc").textContent = "Bagus, kamu sudah dengar bacaannya pelan-pelan. Sekarang ketuk Rekam Tiruanku, lalu baca ayatnya seperti qari tadi ya.";
-        $("#baraSpeech").textContent = "Dengarkan baik-baik ya, bacaan qari diputar pelan khusus untukmu.";
+        if(hafStage === 1){
+          if(!hafHeard){
+            hafHeard = true;
+            hafPlay();
+            $("#hafCtaLbl").textContent = "Sudah dengar, giliranku";
+            $("#hafCtaIco").setAttribute("href", "#i-mic");
+          } else {
+            if(!hAudio.paused){ hAudio.pause(); hafSetBtn(); }
+            hafSetStage(2);
+          }
+        } else if(hafStage === 2){
+          var cta = this;
+          cta.disabled = true;
+          $("#hafCtaLbl").textContent = "Merekam… baca ayatnya ya";
+          $("#baraSpeech").textContent = "Bara mendengarkan. Baca ayatnya dengan jelas dan pelan ya…";
+          setTimeout(function(){
+            recorded = true;
+            toastA("Rekamanmu tersimpan. Tenang, ini baru latihan, belum jadi setoran.");
+            hafSetStage(3);
+          }, 1800);
+        } else if(hafStage === 3){
+          hafRewardAyat();
+        }
       });
-      $("#ikutiRecBtn").addEventListener("click", function(){
-        if(!ikutiHeard || ikutiRecorded){ return; }
-        var btn = this;
-        btn.disabled = true;
-        $("#ikutiRecLbl").textContent = "Merekam…";
-        $("#ikutiDesc").textContent = "Bara mendengarkan. Baca ayatnya dengan jelas dan pelan ya…";
-        setTimeout(function(){
-          ikutiRecorded = true;
-          recorded = true;
-          $("#ikutiRecLbl").textContent = "Tersimpan";
-          $("#ikutiCompare").hidden = false;
-          $("#ikutiRecStatus").textContent = "Sudah direkam · Al-Ikhlas ayat " + (hafIdx + 1);
-          $("#ikutiPlayMineBtn").disabled = false;
-          $("#ikutiCompareBtn").disabled = false;
-          ikutiSetStep(3);
-          $("#ikutiDesc").textContent = "Rekamanmu tersimpan. Sekarang bandingkan: putar bacaan qari dan rekamanmu bergantian, lalu ketuk Bandingkan Bacaanku.";
-          $("#baraSpeech").textContent = "Rekaman tiruanmu tersimpan. Ayo bandingkan dengan bacaan qari!";
-        }, 1800);
+      $("#hafCmpQari").addEventListener("click", function(){ hafPlay(); });
+      $("#hafCmpMine").addEventListener("click", function(){
+        toastA(recorded
+          ? "Rekaman latihanmu tersimpan di sesi ini. Bacaanmu sudah mirip qari, hebat!"
+          : "Belum ada rekaman di ayat ini. Ketuk Rekam ulang untuk mencoba ya.");
       });
-      $("#ikutiPlayQariBtn").addEventListener("click", function(){ ikutiPlayQari(); });
-      $("#ikutiPlayMineBtn").addEventListener("click", function(){
-        toastA("Rekaman latihanmu tersimpan di sesi ini. Ketuk Bandingkan Bacaanku untuk melihat hasilnya ya.");
+      /* lembar pengaturan hafalan di balik roda gigi */
+      $("#hafSetBtn").addEventListener("click", function(){
+        $("#hafSetSheet").classList.add("on");
       });
-      $("#ikutiCompareBtn").addEventListener("click", function(){
-        var fb = $("#ikutiFb");
-        fb.className = "feedback on good";
-        fb.innerHTML = "Perbandingan latihanmu: kata <span class='ar' lang='ar'>قُلْ</span>, <span class='ar' lang='ar'>هُوَ</span>, dan <span class='ar' lang='ar'>ٱللَّهُ</span> sudah jelas dan mirip bacaan qari. Kata <span class='ar' lang='ar'>أَحَدٌ</span> masih perlu dilatih sekali lagi, putar qari pelan-pelan lalu tirukan ya. Hebat, kamu sudah berani mencoba!";
-        $("#nextQBtn").disabled = false;
-        $("#baraSpeech").textContent = "Perbandingannya selesai! Satu kata lagi dilatih, ayat ini makin lancar.";
-        toastA("Bandingkan selesai. Bacaanmu sudah mirip qari, satu kata lagi dilatih ya.");
+      $$("[data-close-hafset]").forEach(function(b){
+        b.addEventListener("click", function(){
+          $("#hafSetSheet").classList.remove("on");
+        });
+      });
+      /* legenda tajwid terlipat di balik tombol info kecil */
+      $("#hafTjInfo").addEventListener("click", function(){
+        if(!tajwidOn){
+          toastA("Warna tajwid belum menyala. Nyalakan dulu di pengaturan roda gigi ya.");
+          return;
+        }
+        var legend = $("#hafTjLegend");
+        legend.hidden = !legend.hidden;
+        this.setAttribute("aria-expanded", legend.hidden ? "false" : "true");
       });
       /* --- Streak & stiker (Saran 3): klaim stiker streak 7 hari
          hanya di Profil, koleksinya ikut terisi di Pencapaian --- */
@@ -13854,6 +14264,7 @@
         coinTotal += add;
         $("#coinVal").textContent = coinTotal;
         var c2 = $("#coinVal2"); if(c2){ c2.textContent = coinTotal; }
+        var hc = $("#hafCoins"); if(hc){ hc.textContent = coinTotal; }
       }
       /* Animasi confetti Lottie (berkas animasi tertanam): keping warna-warni
          jatuh bergoyang, berputar, dan membalik, lalu memudar di akhir. */
@@ -13984,10 +14395,21 @@
       }
       $("#nextQBtn").addEventListener("click", function(){
         stopTTS();
-        $("#lessonProg").style.width = "100%";
-        $("#qCount").textContent = "Soal 10 dari 10 · Selesai!";
-        addCoins(25);
-        setTimeout(function(){ showView("levelup"); spawnConfetti($("#luPad")); }, 450);
+        if(!hAudio.paused){ hAudio.pause(); }
+        if(hafIdx < hafTo - 1){
+          hafIdx++;
+          recorded = false;
+          hafSetStage(1);
+          return;
+        }
+        if(hafFrom === 1 && hafTo === HAF_AYAT.length){
+          $("#lessonProg").style.width = "100%";
+          if(!stateA.ikhlasDone){ addCoins(25); }
+          setTimeout(function(){ showView("levelup"); spawnConfetti($("#luPad")); }, 450);
+        } else {
+          showView("home");
+          toastA("Misi ayat pilihanmu selesai. Hebat, bintangmu bertambah!");
+        }
       });
       $("#luContinue").addEventListener("click", function(){
         completeIkhlas();
@@ -14933,7 +15355,7 @@
         $$("#hafTajwidSeg button, #dengarTajwidSeg button").forEach(function(b){
           b.classList.toggle("on", (b.getAttribute("data-tajwid") === "1") === tajwidOn);
         });
-        $$("[data-tj-legend]").forEach(function(el){ el.hidden = !tajwidOn; });
+        $$("[data-tj-legend]").forEach(function(el){ el.hidden = !tajwidOn || el.id === "hafTjLegend"; });
         renderHafalan();
         renderDengar(true);
       }
@@ -16081,7 +16503,7 @@
         var cn = $("#certProfilNote");
         if(cn){ cn.textContent = "2 sertifikat didapat, 2 lagi menunggu"; }
       }
-      $("#nextQBtn").addEventListener("click", function(){ ikhlasLessonDone = true; });
+      $("#nextQBtn").addEventListener("click", function(){ if(hafStage === 4 && hafFrom === 1 && hafIdx >= HAF_AYAT.length - 1){ ikhlasLessonDone = true; } });
       $("#luContinue").addEventListener("click", unlockIkhlasCerts);
       var luCertBtn = $("#luCert");
       if(luCertBtn){
