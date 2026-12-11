@@ -4798,23 +4798,46 @@
       gap: 10px;
     }
     .view[data-view="home"] .avatar-btn {
-      width: 44px;
-      height: 44px;
+      width: 64px;
+      height: 64px;
     }
     .view[data-view="home"] .home-top .grow {
       flex: 1 1 auto;
       min-width: 0;
     }
     .view[data-view="home"] .home-top b {
+      display: inline-block;
+      max-width: 100%;
       font-size: 14px;
       line-height: 1.3;
       white-space: nowrap;
       letter-spacing: -.2px;
       margin-bottom: 2px;
+      padding: 5px 12px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .60));
+      -webkit-backdrop-filter: blur(8px) saturate(1.3);
+      backdrop-filter: blur(8px) saturate(1.3);
+      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: 0 4px 12px rgba(180, 120, 40, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
     }
     .view[data-view="home"] .home-top .grow span {
       display: block;
       text-wrap: balance;
+    }
+    .view[data-view="home"] .home-top .grow span.home-sub {
+      display: inline-block;
+      max-width: 100%;
+      margin-top: 4px;
+      padding: 5px 12px 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .60));
+      -webkit-backdrop-filter: blur(8px) saturate(1.3);
+      backdrop-filter: blur(8px) saturate(1.3);
+      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: 0 4px 12px rgba(180, 120, 40, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+      font-weight: 600;
+      color: #5F6B7A;
     }
     .view[data-view="home"] .home-top .chip-soft {
       flex: none;
@@ -7064,7 +7087,7 @@
     }
     .map-step {
       position: relative;
-      height: 148px;
+      height: 168px;
     }
     #mapZone .node small {
       font-size: 13px;
@@ -7803,6 +7826,254 @@
       border: 1px solid #F1E7D7;
       box-shadow: none;
     }
+    /* ===== PENUTUP FINAL: Beranda rapi menyeluruh =====
+       Aturan ini sengaja paling akhir di stylesheet supaya
+       benar-benar menang di cascade. Isinya perapian Beranda
+       saja, tanpa mengubah warna gradien oranye Smart Focus,
+       font, gambar, atau layar lain:
+       1) Avatar header Beranda 64px (aturan dasar .avatar-btn
+          maupun aturan khusus Beranda sama-sama 64px).
+       2) "Halo, Zahra" (#homeGreet) dan subjudul (.home-sub)
+          sama-sama berlatar pill putih transparan bergaya kaca,
+          supaya tidak menyatu dengan pola oranye di belakangnya.
+          Sapaan satu baris jadi pill penuh; subjudul yang
+          membungkus dua baris di layar sempit memakai radius
+          lebih kecil (20px) supaya bentuknya tetap rapi seperti
+          kartu lembut, bukan pill yang melebar aneh.
+       3) Jarak antar elemen Beranda dilonggarkan mengikuti
+          kelipatan 8: celah header, padding kartu hero, jarak
+          judul peta, dan jarak kartu level di bawah peta,
+          supaya tidak ada elemen yang dempetan atau tumpang
+          tindih.
+       4) Kartu hero streak tetap gradien oranye Smart Focus
+          dengan teks putih, bukan putih di atas putih; isinya
+          satu baris streak + satu baris progres juz target.
+       5) Label nama surah di bawah bola peta memakai lebar
+          penuh model awal (satu bola per baris jalur S), jadi
+          nama surah tampil utuh tanpa terpotong. */
+    .avatar-btn {
+      width: 64px;
+      height: 64px;
+    }
+    .view[data-view="home"] .avatar-btn {
+      width: 64px;
+      height: 64px;
+      flex: none;
+    }
+    /* --- Kepala Beranda: avatar, sapaan, subjudul, koin --- */
+    .view[data-view="home"] .home-sticky {
+      padding-bottom: 20px;
+    }
+    .view[data-view="home"] .home-top {
+      gap: 14px;
+      align-items: center;
+    }
+    .view[data-view="home"] .home-top .grow {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 0;
+    }
+    .view[data-view="home"] .home-top b#homeGreet,
+    .view[data-view="home"] .home-top .grow span.home-sub {
+      background: linear-gradient(135deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .62));
+      -webkit-backdrop-filter: blur(8px) saturate(1.3);
+      backdrop-filter: blur(8px) saturate(1.3);
+      border: 1px solid rgba(255, 255, 255, .85);
+      box-shadow: 0 4px 12px rgba(180, 120, 40, .12), inset 0 1px 0 rgba(255, 255, 255, .9);
+    }
+    .view[data-view="home"] .home-top b#homeGreet {
+      font-size: 17px;
+      line-height: 1.3;
+      margin: 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .view[data-view="home"] .home-top .grow span.home-sub {
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: #5F6B7A;
+      margin: 0;
+      padding: 7px 14px;
+      border-radius: 20px;
+    }
+    .view[data-view="home"] .home-top .chip-soft {
+      min-height: 44px;
+      padding: 8px 14px;
+      gap: 7px;
+      font-size: 15px;
+      align-self: center;
+    }
+    /* --- Kartu hero: streak 1 baris + progres juz target --- */
+    .view[data-view="home"] .home-hero-card {
+      background: var(--qurra-grad);
+      color: #fff;
+      border: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      padding: 20px;
+      gap: 14px;
+      margin-top: 16px;
+      border-radius: 28px;
+    }
+    .view[data-view="home"] .home-hero-card b,
+    .view[data-view="home"] .home-hero-card .ikuti-head b,
+    .view[data-view="home"] .home-hero-card .hero-juz b {
+      color: #fff;
+    }
+    .view[data-view="home"] .home-hero-card .ikuti-head {
+      gap: 12px;
+    }
+    .view[data-view="home"] .home-hero-card .ikuti-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+    }
+    .view[data-view="home"] .home-hero-card .ikuti-step-lbl {
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+    .view[data-view="home"] .home-hero-card .hero-juz b {
+      font-size: 16px;
+    }
+    .view[data-view="home"] .home-hero-card .unit-prog {
+      height: 10px;
+      margin-top: 10px;
+    }
+    /* --- Peta jalur S: judul dan bola berjarak longgar --- */
+    .view[data-view="home"] .map-sec-title {
+      margin: 28px 0 4px;
+      font-size: 22px;
+    }
+    #mapZone .node {
+      gap: 8px;
+    }
+    #mapZone .node small {
+      max-width: 176px;
+      padding: 6px 14px;
+    }
+    /* --- Kartu level di bawah peta --- */
+    .view[data-view="home"] .level-line {
+      margin-top: 24px;
+      padding: 18px;
+      gap: 12px;
+    }
+    .view[data-view="home"] .level-line span {
+      line-height: 1.5;
+    }
+    /* ===== MATI LAMPU PETA: bola belum dikerjakan redup =====
+       Aturan paling akhir, khusus peta Beranda (#mapZone):
+       - Bola tuntas (.done, hijau) dan bola yang sedang
+         dikerjakan (.active, kuning cerah) TIDAK diubah,
+         tetap berwarna cerah seperti sebelumnya.
+       - Bola yang belum dikerjakan (.next, progres 0%) dan
+         bola terkunci (.locked) dibuat seperti mati lampu:
+         abu-abu pudar tanpa warna, tanpa cahaya/glow,
+         kaligrafi, cincin, dan labelnya ikut meredup.
+       - Gerakan mengambang + ring berdenyut hanya ada di
+         .node.active (aturan .node.active .ringwrap dan
+         .node.active .ball::after di atas); bola redup di
+         bawah ini ditegaskan diam, tidak ikut bergerak.
+       Gradien oranye Smart Focus, font, gambar, audio QUL,
+       dan fungsi layar lain tidak disentuh. */
+    #mapZone .node.next .ball,
+    #mapZone .node.locked .ball {
+      background: linear-gradient(135deg, #ECEEF1 0%, #D8DCE2 100%);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 1px solid #D3D8DF;
+      box-shadow: 0 3px 8px rgba(100, 116, 139, .10), inset 0 1px 0 rgba(255, 255, 255, .65);
+      color: #9AA3B2;
+      filter: grayscale(1);
+    }
+    #mapZone .node.next .ball .ball-glyph,
+    #mapZone .node.locked .ball .ball-glyph {
+      color: #9AA3B2;
+      opacity: .75;
+    }
+    #mapZone .node.next .ring-bg,
+    #mapZone .node.locked .ring-bg {
+      stroke: #E4E7EC;
+    }
+    #mapZone .node.next .ring-fg,
+    #mapZone .node.locked .ring-fg {
+      stroke: transparent;
+    }
+    #mapZone .node.next .ringwrap,
+    #mapZone .node.locked .ringwrap {
+      animation: none;
+    }
+    #mapZone .node.next small,
+    #mapZone .node.locked small {
+      background: #F1F3F5;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 1px solid #E2E6EB;
+      box-shadow: none;
+      color: #9AA3B2;
+    }
+    #mapZone .node.done .ball,
+    #mapZone .node.active .ball {
+      filter: none;
+      opacity: 1;
+    }
+    /* ===== ARAH PETA: dari depan / dari belakang =====
+       Pilihan arah urutan bola peta, tampil hanya di Profil
+       (grup Target Hafalan); Beranda tidak menampilkannya.
+       Tombol terpilih memakai gradien Smart Focus yang sama
+       seperti tombol utama lain (tidak diubah warnanya),
+       tombol lainnya transparan di atas wadah krem. Teks di
+       dalam tombol: judul arah 14px, contoh urutan surah
+       12px, supaya tetap terbaca anak dan orang tua. */
+    .map-dir {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      background: #FFF7EA;
+      border: 1px solid #FFEDD5;
+      border-radius: 999px;
+      box-shadow: var(--soft);
+    }
+    .map-dir-btn {
+      flex: 1;
+      min-width: 0;
+      min-height: 52px;
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      color: var(--purple-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 6px 8px;
+    }
+    .map-dir-btn b {
+      font-size: 14px;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .map-dir-btn span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+      text-align: center;
+    }
+    .map-dir-btn.on {
+      background: var(--qurra-grad);
+      box-shadow: 0 8px 18px rgba(249, 115, 22, .22), inset 0 1px 0 rgba(255, 255, 255, .45);
+      color: #fff;
+    }
+    .map-dir-btn.on span {
+      color: rgba(255, 255, 255, .92);
+    }
+    .view[data-view="profil"] .map-dir {
+      margin: 2px 0 4px;
+    }
     </style>
   </head>
   <body>
@@ -8478,10 +8749,9 @@
                     <div class="home-sticky" id="homeSticky">
                     <div class="home-top">
                       <button class="avatar-btn" id="avatarBtn" type="button" data-goto="profil" aria-label="Buka profil Zahra"><svg><use href="#avatar-anak"/></svg><img class="avatar-photo" alt="Foto profil anak" hidden /></button>
-                      <div class="grow"><b id="homeGreet">Halo, Zahra</b><span>Yuk, hafal bareng hari ini! Kamu pasti bisa!</span></div>
+                      <div class="grow"><b id="homeGreet">Halo, Zahra</b><span class="home-sub">Yuk, hafal bareng hari ini! Kamu pasti bisa!</span></div>
                       <span class="chip-soft"><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-coins"/></svg><span id="coinVal">450</span></span>
                     </div>
-                    <p class="coin-note"><svg class="fa-ic" aria-hidden="true" style="color:#FFB300" focusable="false"><use href="#i-coins"/></svg><span>Koinmu nanti bisa ditukar hadiah.</span></p>
                     <div class="card home-hero-card" id="streakCard">
                       <div class="hero-streak">
                         <div class="ikuti-head">
@@ -8496,10 +8766,9 @@
                       </div>
                     </div>
                     </div>
-                    <button class="btn-main continue-main" type="button" id="continueIkhlasBtn" data-open-node="ikhlas"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>Lanjutkan: Al-Ikhlas</button>
                     <h3 class="map-sec-title">Hafalan Al-Qur'an</h3>
                     <div class="map-zone map-auto" id="mapZone">
-                      <svg class="map-auto-path" id="mapAutoPath" preserveAspectRatio="none" aria-hidden="true"><path id="mapAutoPathLine" fill="none" stroke="#F5D3AB" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14" vector-effect="non-scaling-stroke"/></svg>
+                      <svg class="map-auto-path" id="mapAutoPath" preserveAspectRatio="none" aria-hidden="true"><path id="mapAutoPathLine" fill="none" stroke="none" d=""/><g id="mapAutoDots" fill="#F5D3AB"></g></svg>
                       <div id="mapNodes"></div>
                       <div class="map-sentinel" id="mapSentinel" aria-hidden="true"></div>
                       <div class="map-loading" id="mapLoading" hidden><span class="map-loading-dots" aria-hidden="true"><i></i><i></i><i></i></span>Memuat bulatan surah berikutnya…</div>
@@ -8507,7 +8776,7 @@
                       <p class="map-end-note" id="mapEndNote" hidden></p>
                     </div>
                     <div class="card level-line">
-                      <span class="grow" style="flex:1"><b id="homeLvlTitle">Menuju Level 1 · Pemula</b><span id="homeLvlSub">0 juz tuntas · kurang 1 juz lagi menuju Level 1 · Pemula</span></span>
+                      <span class="grow" style="flex:1"><b id="homeLvlTitle">Menuju Level 1 · Pemula</b><span id="homeLvlSub">0 juz tuntas · kurang 1 juz lagi</span></span>
                       <button class="text-link" type="button" data-goto="profil">Lihat level</button>
                     </div>
                   </div>
@@ -9518,6 +9787,12 @@
                       <p class="tstep">Juz lainnya · Coming Soon</p>
                       <div class="soon-grid" id="soonJuzGrid" role="group" aria-label="Juz 1 sampai 27, belum bisa dipilih sebagai target"></div>
                       <p class="hint" style="margin-top:8px">Juz 1 sampai 27 belum bisa dipilih jadi target hafalan. Surahnya tetap bisa dibuka dan dihafal seperti biasa.</p>
+                      <p class="tstep">Arah peta Beranda</p>
+                      <div class="map-dir" role="group" aria-label="Arah peta Beranda">
+                        <button class="map-dir-btn" type="button" data-map-dir="depan" aria-pressed="false"><b>Dari depan ke bawah</b><span class="mdir-sub">An-Naba dulu</span></button>
+                        <button class="map-dir-btn on" type="button" data-map-dir="belakang" aria-pressed="true"><b>Dari belakang ke atas</b><span class="mdir-sub">An-Nas dulu</span></button>
+                      </div>
+                      <p class="hint">Peta di Beranda langsung berubah mengikuti arah ini, untuk semua juz target: Juz 30, Juz 29, dan Juz 28. Dari depan mulai dari surah pertama juznya di atas, dari belakang mulai dari surah terakhir juznya di atas.</p>
                       <p class="tstep">2 · Levelmu dari juz tuntas</p>
                       <div class="target-flex">
                         <div class="tbull" id="tbull" data-sel="30" aria-hidden="true"><i class="tb-o">28</i><i class="tb-m">29</i><i class="tb-c">30</i></div>
@@ -12269,7 +12544,7 @@
         if(mt){ mt.innerHTML = "Target: <b>Juz " + targetJuzSel + "</b> · " + tDone + " dari " + tList.length + " surah tuntas."; }
         var ht = $("#homeLvlTitle"); if(ht){ ht.textContent = title; }
         var hs = $("#homeLvlSub");
-        if(hs){ hs.textContent = info.done + " juz tuntas · " + (info.next ? "kurang " + (info.next.juz - info.done) + " juz lagi menuju Level " + info.next.num + " · " + info.next.name : "seluruh Al-Qur\u2019an tuntas"); }
+        if(hs){ hs.textContent = info.done + " juz tuntas · " + (info.next ? "kurang " + (info.next.juz - info.done) + " juz lagi" : "seluruh Al-Qur\u2019an tuntas"); }
         var bt = $("#unitBannerTitle");
         if(bt){ bt.textContent = "Juz " + targetJuzSel + " · " + tDone + " dari " + tList.length + " surah tuntas"; }
         var bp = $("#unitBannerProgFill");
@@ -12323,12 +12598,49 @@
          belajar surah itu, sama seperti node peta sebelumnya.
          Ganti target di Profil menggambar ulang peta dari awal
          untuk juz target yang baru. */
-      var MAP_BATCH = 6, MAP_STEP = 148;
-      var MAP_LEFTS = [50, 30, 70, 50, 70, 30];
+      /* Arah peta Beranda: "depan" = urutan Al-Qur'an di dalam
+         juz target, dari surah pertama (di atas) ke surah
+         terakhir (di bawah); "belakang" = urutan dibalik, dari
+         surah terakhir (di atas) ke surah pertama (di bawah),
+         seperti hafalan juz pendek yang dimulai dari surah
+         paling belakang. Berlaku untuk semua juz target
+         (30, 29, 28), dipilih dari kontrol di atas peta
+         Beranda atau di Profil, dan peta langsung digambar
+         ulang mengikuti pilihan. Pilihan ini hanya mengatur
+         urutan tampil peta: status bola tidak berubah (yang
+         tuntas dan yang sedang dikerjakan tetap berwarna,
+         hanya bola aktif yang bergerak dengan ringnya, yang
+         belum dikerjakan tetap redup seperti mati lampu).
+         Bawaan/default saat aplikasi dibuka: "belakang", jadi
+         peta mulai dari surah terakhir juz (untuk Juz 30:
+         An-Nas, lalu Al-Falaq, Al-Ikhlas, dan seterusnya ke
+         atas); "depan" tetap bisa dipilih kapan saja. */
+      var mapDirSel = "belakang";
+      var MAP_BATCH = 6, MAP_STEP = 168;
+      /* Model awal peta (dikembalikan atas permintaan Ryo,
+         menggantikan zigzag ular 3-2-3-2-3): satu bulatan per
+         baris, tersusun vertikal ke bawah, posisi kiri-kanannya
+         bergeser halus seperti jalur huruf S. Pola gesernya
+         berulang tiap 8 bulatan: tengah, kanan, kanan jauh,
+         kanan, tengah, kiri, kiri jauh, kiri, lalu kembali ke
+         tengah, jadi alurnya mengalir turun tanpa patahan dan
+         tanpa baris mendatar berisi banyak bola. */
+      var MAP_S_LEFTS = [50, 64, 74, 64, 50, 36, 26, 36];
+      function mapRowCount(row){ return 1; }
+      function mapRowInfo(idx){
+        return { row: idx, pos: 0, count: 1 };
+      }
+      function mapNodePos(idx){
+        return { row: idx, left: MAP_S_LEFTS[idx % MAP_S_LEFTS.length] };
+      }
+      function mapRowsLoaded(){
+        return mapLoaded;
+      }
       var mapZoneEl = $("#mapZone"), mapNodesEl = $("#mapNodes"),
           mapSentinelEl = $("#mapSentinel"), mapLoadingEl = $("#mapLoading"),
           mapStatusEl = $("#mapLoadStatus"), mapEndEl = $("#mapEndNote"),
-          mapPathSvg = $("#mapAutoPath"), mapPathLine = $("#mapAutoPathLine");
+          mapPathSvg = $("#mapAutoPath"), mapPathLine = $("#mapAutoPathLine"),
+          mapDotsEl = $("#mapAutoDots");
       var mapList = [], mapLoaded = 0, mapLoading = false, mapObserver = null, mapScrollTick = false;
       function mapNodeState(n, idx){
         var name = SURAH_NAMES[n - 1];
@@ -12338,15 +12650,38 @@
         if(n === 112 && stateA.ikhlasDone){ return { cls:"done", pct:100, stars:3, label:label, start:false }; }
         var st = surahStatus(n);
         if(st.pct === 100){ return { cls:"done", pct:100, stars:3, label:label, start:false }; }
+        /* Urutan progres peta WAJIB mengikuti urutan tampil
+           peta (mapList, yang sudah dibalik bila arahnya
+           "belakang"): hanya surah pertama yang belum tuntas
+           dalam urutan itu yang boleh jadi bola aktif
+           (berwarna, bergerak dengan ringnya). Bawaan arah
+           "belakang" berarti untuk Juz 30 urutannya An-Nas,
+           lalu Al-Falaq, lalu Al-Ikhlas: selama An-Nas belum
+           tuntas, An-Nas-lah yang aktif, dan Al-Falaq serta
+           Al-Ikhlas tetap "next" (redup seperti mati lampu).
+           Progres demo lama (Al-Ikhlas 50% di surahStatus)
+           TIDAK boleh membuat Al-Ikhlas aktif lebih dulu:
+           pct-nya ditekan jadi 0 di peta sampai gilirannya
+           tiba, supaya tidak ada bola aktif yang melompati
+           surah sebelumnya yang belum tuntas. */
+        if(typeof idx === "number" && mapList && mapList[idx] === n){
+          var blocked = false;
+          for(var pi = 0; pi < idx; pi++){
+            var pn = mapList[pi];
+            var pDone = (pn === 112 && stateA.ikhlasDone) || surahStatus(pn).pct === 100;
+            if(!pDone){ blocked = true; break; }
+          }
+          if(blocked){ return { cls:"next", pct:0, stars:0, label:label, start:false }; }
+          return { cls:"active", pct:st.pct, stars:st.pct > 0 ? 2 : 0, label:label, start:true };
+        }
         if(st.pct > 0){ return { cls:"active", pct:st.pct, stars:2, label:label, start:true }; }
         return { cls:"next", pct:0, stars:0, label:label, start:false };
       }
-      function buildMapStep(n, idx){
+      function buildMapNode(n, idx){
         var s = mapNodeState(n, idx);
-        var left = MAP_LEFTS[idx % MAP_LEFTS.length];
+        var left = mapNodePos(idx).left;
         var idAttr = n === 112 ? ' id="nodeIkhlas"' : n === 113 ? ' id="nodeFalaq"' : n === 114 ? ' id="nodeNas"' : "";
         var badge = s.stars ? '<span class="crown-badge"' + (n === 112 ? ' id="ikhlasStarBadge"' : "") + '><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>' + s.stars + "</span>" : "";
-        var char = "";
         /* Isi bulatan = identitas surah itu sendiri: nama Arab
            kaligrafi surahnya (glyph SurahName V4 lewat
            surahGlyph(n), sama seperti penanda surah di Daftar
@@ -12357,13 +12692,23 @@
            tanpa nomor. Surah tuntas menambah chip centang
            kecil di sudut bulatan; status lainnya tetap terbaca
            dari warna bulatan, cincin progres, dan lencana
-           bintang seperti sebelumnya. */
+           bintang seperti sebelumnya. Model bulatan tidak
+           berubah; yang kembali ke model awal hanyalah susunan
+           posisinya: satu bulatan per baris menuruni jalur S. */
         var doneCheck = s.cls === "done" ? '<span class="done-check"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>' : "";
-        return mkEl('<div class="map-step">' + char
-          + '<button class="node ' + s.cls + '" type="button" style="left:' + left + '%; top:50%" data-map-surah="' + n + '"' + idAttr + ' aria-label="Surah ' + SURAH_NAMES[n - 1] + ', nomor ' + n + '">'
+        return '<button class="node ' + s.cls + '" type="button" style="left:' + left + '%; top:50%" data-map-surah="' + n + '"' + idAttr + ' aria-label="Surah ' + SURAH_NAMES[n - 1] + ', nomor ' + n + '">'
           + '<span class="ringwrap"><svg class="ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="ring-bg" cx="44" cy="44" r="39"/><circle class="ring-fg" cx="44" cy="44" r="39" pathLength="100" stroke-dasharray="100" stroke-dashoffset="' + (100 - s.pct) + '"/></svg>'
           + '<span class="ball"><span class="surah-name ball-glyph" aria-hidden="true">' + surahGlyph(n) + "</span>" + doneCheck + "</span>" + badge + "</span>"
-          + "<small" + (s.start ? ' class="start"' : "") + ">" + s.label + "</small></button></div>");
+          + "<small" + (s.start ? ' class="start"' : "") + ">" + s.label + "</small></button>";
+      }
+      /* Satu .map-step adalah satu anak tangga peta berisi
+         tepat satu bulatan (posisinya diatur mapNodePos
+         mengikuti pola geser jalur S). */
+      function buildMapRow(from, to){
+        var html = "";
+        for(var i = from; i < to; i++){ html += buildMapNode(mapList[i], i); }
+        if(!html){ return null; }
+        return mkEl('<div class="map-step">' + html + "</div>");
       }
       /* Lebar nyata wadah peta dalam piksel: jalur titik-titik
          digambar ulang dalam koordinat piksel sesuai lebar ini
@@ -12377,24 +12722,51 @@
         if(!w && mapNodesEl){ w = mapNodesEl.clientWidth; }
         return w > 40 ? w : 320;
       }
+      /* Titik-titik penghubung digambar sebagai bulatan kecil
+         yang DISAMPEL di sepanjang kurva jalur itu sendiri
+         (getPointAtLength), jadi dot-nya benar-benar mengikuti
+         lengkungan jalur S antar bola, bukan garis lurus
+         putus-putus antar bola. Path SVG-nya sendiri tidak
+         ditampilkan (stroke none); ia hanya jadi geometri acuan
+         penempatan dot. */
+      function updateMapDots(){
+        if(!mapDotsEl || !mapPathLine){ return; }
+        var total = 0;
+        try { total = mapPathLine.getTotalLength(); } catch(e){ total = 0; }
+        if(!total || mapLoaded < 2){ mapDotsEl.innerHTML = ""; return; }
+        var gap = 17, html = "";
+        try {
+          for(var s = gap / 2; s < total; s += gap){
+            var pt = mapPathLine.getPointAtLength(s);
+            html += '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="2.8"/>';
+          }
+        } catch(e){ html = ""; }
+        mapDotsEl.innerHTML = html;
+      }
       function updateMapPath(){
         if(!mapPathSvg || !mapPathLine){ return; }
-        var h = mapLoaded * MAP_STEP;
+        var h = mapRowsLoaded() * MAP_STEP;
         var w = mapPathWidth();
         mapPathSvg.style.height = h + "px";
         mapPathSvg.setAttribute("viewBox", "0 0 " + w + " " + Math.max(h, 1));
-        if(mapLoaded < 2){ mapPathLine.setAttribute("d", ""); return; }
+        if(mapLoaded < 2){ mapPathLine.setAttribute("d", ""); updateMapDots(); return; }
+        /* Garis lengkung jalur S: tiap ruas adalah kurva kubik
+           vertikal dari bola sebelumnya ke bola berikutnya,
+           titik kendalinya di pertengahan tinggi ruas dengan x
+           masing-masing bola, jadi garisnya meliuk halus
+           mengikuti geseran kiri-kanan pola S. */
         var d = "";
         for(var i = 0; i < mapLoaded; i++){
-          var x = MAP_LEFTS[i % MAP_LEFTS.length] / 100 * w, y = i * MAP_STEP + MAP_STEP / 2;
+          var p = mapNodePos(i), x = p.left / 100 * w, y = p.row * MAP_STEP + MAP_STEP / 2;
           if(i === 0){ d = "M" + x + " " + y; }
           else {
-            var px = MAP_LEFTS[(i - 1) % MAP_LEFTS.length] / 100 * w, py = (i - 1) * MAP_STEP + MAP_STEP / 2;
+            var q = mapNodePos(i - 1), px = q.left / 100 * w, py = q.row * MAP_STEP + MAP_STEP / 2;
             var my = (py + y) / 2;
             d += " C" + px + " " + my + " " + x + " " + my + " " + x + " " + y;
           }
         }
         mapPathLine.setAttribute("d", d);
+        updateMapDots();
       }
       var mapResizeTick = false;
       function redrawMapPathSoon(){
@@ -12418,10 +12790,13 @@
         }
       }
       function appendMapBatch(){
-        var end = Math.min(mapLoaded + MAP_BATCH, mapList.length);
-        while(mapLoaded < end){
-          mapNodesEl.appendChild(buildMapStep(mapList[mapLoaded], mapLoaded));
-          mapLoaded++;
+        var target = Math.min(mapLoaded + MAP_BATCH, mapList.length);
+        while(mapLoaded < target){
+          var info = mapRowInfo(mapLoaded);
+          var rowEnd = Math.min(mapLoaded - info.pos + info.count, mapList.length);
+          var rowEl = buildMapRow(mapLoaded, rowEnd);
+          if(rowEl){ mapNodesEl.appendChild(rowEl); }
+          mapLoaded = rowEnd;
         }
         updateMapPath();
         updateMapStatus();
@@ -12444,9 +12819,40 @@
         var sr = scrollA.getBoundingClientRect(), r = mapSentinelEl.getBoundingClientRect();
         if(r.top < sr.bottom + 600){ loadMoreMap(); }
       }
+      function orderedMapSurahs(){
+        var list = juzSurahs(targetJuzSel);
+        return mapDirSel === "belakang" ? list.slice().reverse() : list;
+      }
+      function syncMapDirUI(){
+        var list = juzSurahs(targetJuzSel);
+        if(!list.length){ return; }
+        var first = SURAH_NAMES[list[0] - 1], last = SURAH_NAMES[list[list.length - 1] - 1];
+        $$(".map-dir-btn").forEach(function(b){
+          var dir = b.getAttribute("data-map-dir");
+          var on = dir === mapDirSel;
+          b.classList.toggle("on", on);
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+          var sub = b.querySelector(".mdir-sub");
+          if(sub){ sub.textContent = dir === "belakang" ? last + " dulu" : first + " dulu"; }
+        });
+        var note = $("#mapDirNote");
+        if(note){
+          note.textContent = mapDirSel === "belakang"
+            ? "Urutan peta: " + last + " di atas, " + first + " di bawah."
+            : "Urutan peta: " + first + " di atas, " + last + " di bawah.";
+        }
+      }
+      function setMapDir(dir){
+        if(dir !== "depan" && dir !== "belakang"){ return; }
+        if(dir === mapDirSel){ syncMapDirUI(); return; }
+        mapDirSel = dir;
+        renderMapForTarget();
+        requestAnimationFrame(function(){ focusMapOnReached(); });
+      }
       function renderMapForTarget(){
         if(!mapZoneEl || !mapNodesEl){ return; }
-        mapList = juzSurahs(targetJuzSel);
+        mapList = orderedMapSurahs();
+        syncMapDirUI();
         mapLoaded = 0; mapLoading = false;
         mapNodesEl.innerHTML = "";
         if(mapLoadingEl){ mapLoadingEl.hidden = true; }
@@ -12461,15 +12867,18 @@
         requestAnimationFrame(checkMapSentinel);
       }
       /* --- Beranda dibuka: peta langsung menuju bola yang dicapai ---
-         Bola tujuan adalah bola yang sedang dipelajari (status
-         active, progres berjalan); kalau belum ada yang berjalan,
-         bola tuntas terakhir; kalau belum ada progres sama sekali,
-         tidak ada tujuan khusus dan peta tetap di awal. Bola tujuan
-         bisa berada jauh di bawah daftar (mis. Al-Ikhlas urutan
-         ke-35 di Juz 30) dan belum tentu sudah dimuat karena
-         pemuatan bertahap per 6 bola, jadi kelompok bola dimuat
-         langsung sampai bola tujuan tampil, lalu wadah Beranda
-         digulir mulus sampai bola itu berada di tengah layar. */
+         Bola tujuan adalah bola yang sedang dikerjakan menurut
+         urutan peta (status active dari mapNodeState: surah
+         pertama yang belum tuntas dalam urutan tampil peta);
+         kalau semua sudah tuntas, bola tuntas terakhir. Dengan
+         bawaan arah "belakang", bola tujuan awal Juz 30 adalah
+         An-Nas (urutan pertama peta), bukan Al-Ikhlas, selama
+         An-Nas belum tuntas. Bola tujuan bisa berada jauh di
+         bawah daftar pada arah lain dan belum tentu sudah
+         dimuat karena pemuatan bertahap per 6 bola, jadi
+         kelompok bola dimuat langsung sampai bola tujuan
+         tampil, lalu wadah Beranda digulir mulus sampai bola
+         itu berada di tengah layar. */
       function mapReachedIndex(){
         var lastDone = -1, active = -1;
         for(var i = 0; i < mapList.length; i++){
@@ -12491,7 +12900,7 @@
         var idx = mapReachedIndex();
         if(idx < 0){ return; }
         ensureMapLoadedThrough(idx);
-        var step = mapNodesEl.children[idx];
+        var step = mapNodesEl.children[mapRowInfo(idx).row];
         if(!step){ return; }
         requestAnimationFrame(function(){
           if(!homeViewEl.classList.contains("on")){ return; }
@@ -12534,6 +12943,9 @@
       }
       $$(".target-opt").forEach(function(b){
         b.addEventListener("click", function(){ renderMapForTarget(); });
+      });
+      $$(".map-dir-btn").forEach(function(b){
+        b.addEventListener("click", function(){ setMapDir(b.getAttribute("data-map-dir")); });
       });
       renderMapForTarget();
 
