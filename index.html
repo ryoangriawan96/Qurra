@@ -646,13 +646,6 @@
       color: #fff;
       box-shadow: var(--soft-lg);
       position: relative;
-      animation: ballBob 2.8s ease-in-out infinite alternate;
-    }
-    .map-step:nth-child(3n+2) .node .ball {
-      animation-delay: -.9s;
-    }
-    .map-step:nth-child(3n) .node .ball {
-      animation-delay: -1.8s;
     }
     .node.next .ball {
       background: var(--purple);
@@ -660,7 +653,6 @@
     .node.active .ball {
       width: 66px;
       height: 66px;
-      animation: ballBob 2.2s ease-in-out infinite alternate;
       background: var(--yellow);
       color: #7A5200;
     }
@@ -5068,6 +5060,7 @@
     .node.active .ringwrap {
       width: 98px;
       height: 98px;
+      animation: ballBob 2.2s ease-in-out infinite alternate;
     }
     .ring {
       position: absolute;
@@ -7056,6 +7049,9 @@
       .map-step .node {
         animation: none;
       }
+      .node.active .ringwrap {
+        animation: none;
+      }
       .map-loading-dots i {
         animation: none;
       }
@@ -8490,17 +8486,8 @@
                       <div class="hero-streak">
                         <div class="ikuti-head">
                           <span class="ikuti-ico"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></span>
-                          <span style="flex:1;min-width:0"><b style="font-size:15px;display:block;line-height:1.25">Streak &amp; Hadiah Harian</b><span style="font-size:13px;color:var(--muted);font-weight:700">Belajar tiap hari, kumpulkan stiker tiap 7 hari</span></span>
+                          <span style="flex:1;min-width:0"><b style="font-size:15px;display:block;line-height:1.25">Streak 7 hari</b></span>
                           <span class="ikuti-step-lbl">7 dari 7 hari</span>
-                        </div>
-                        <div class="streak-days" aria-label="Streak 7 hari penuh">
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sen</span>
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sel</span>
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Rab</span>
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Kam</span>
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Jum</span>
-                          <span class="streak-day done"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i>Sab</span>
-                          <span class="streak-day done today"><i><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-flame"/></svg></i>Min</span>
                         </div>
                       </div>
                       <div class="hero-div" aria-hidden="true"></div>
