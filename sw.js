@@ -1,4 +1,4 @@
-const CACHE = 'qurra-v58';
+const CACHE = 'qurra-v92';
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE).then((cache) => cache.addAll(['./', './index.html'])).then(() => self.skipWaiting())
