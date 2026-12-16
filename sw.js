@@ -1,4 +1,4 @@
-const CACHE = 'qurra-v119';
+const CACHE = 'qurra-v120';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 function isHtml(response) {
@@ -37,6 +37,10 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -44,6 +48,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   const sameOrigin = url.origin === self.location.origin;
+  if (url.searchParams.has('qurra-ping')) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
