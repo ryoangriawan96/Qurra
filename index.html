@@ -12,7 +12,7 @@
          (fitur Selalu Update) dari salinan halaman yang diambil
          langsung dari jaringan. Harus sama dengan APP_VERSION
          di skrip bawah ini dan nomor cache di sw.js. -->
-    <meta name="qurra-version" content="125" />
+    <meta name="qurra-version" content="126" />
     <!-- Font nama surah QUL dimuat paling awal (preload): tanpa
          ini browser baru menemukannya setelah CSS dan markup
          pertama terbaca, jadi teks mentah ligaturnya
@@ -60,7 +60,7 @@
          Pemeriksaan berkala dan sakelarnya diatur skrip
          pembaruan di akhir halaman; inti ini hanya melaporkan
          temuan lewat __qurraUpdate.notify. */
-      var QURRA_APP_VERSION = 125;
+      var QURRA_APP_VERSION = 126;
       window.__qurraUpdate = {
         version: QURRA_APP_VERSION,
         found: false,
@@ -353,7 +353,7 @@
        QPC V4 Tajweed QUL (assets/fonts/qpc-v4/p1..p604.woff2,
        pasangan layout KFGQPC V4 1441H). Keduanya dimuat malas
        per halaman lewat qpcFontEnsure() dengan nama keluarga
-       QPCV2P<halaman> dan QPCV4P<halaman>; teks ayatnya kode
+       QPCV2P[nomor halaman] dan QPCV4P[nomor halaman]; teks ayatnya kode
        glyph per kata dari data QUL di assets/qpages. Font
        halaman 1 V2 di bawah ini untuk bismillah kaligrafi
        (.bsm-glyph) di kartu ayat, dan font halaman 604 V2
@@ -423,9 +423,10 @@
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
     }
-    /* Gerbang muat font nama surah: skrip kecil sebelum
-       </head> memasang kelas sn-loading di <html> sebelum
-       body digambar, dan melepasnya begitu SurahNameV2/V4
+    /* Gerbang muat font nama surah: skrip kecil di akhir
+       bagian kepala dokumen memasang kelas sn-loading pada
+       elemen akar sebelum body digambar, dan melepasnya
+       begitu SurahNameV2/V4
        siap (atau pengaman 1,4 detik bila font gagal). Selama
        menunggu, semua nama surah ditahan transparan supaya
        kode ligatur mentahnya tidak pernah terlihat; saat
@@ -14800,7 +14801,7 @@
        baris yang meluber, tidak pernah membesarkan. */
     .qline.ayah { line-height:2.05; }
     /* Warna tajwid per aturan dari anotasi QUL (mode Tajwid):
-       penggal kata dibungkus span .tj2-<aturan> oleh
+       penggal kata dibungkus span .tj2-aturan oleh
        quranWordHtmlV4; penggal tanpa aturan mewarisi warna
        tinta baris. */
     .tj2-ham_wasl, .tj2-laam_shamsiyah, .tj2-slnt { color:#AAAAAA; }
@@ -17392,7 +17393,7 @@
       /* Pemuatan font nama surah (SurahNameV2/V4 dari QUL)
          dimulai di sini, sebelum body digambar: kedua font
          diminta eksplisit lewat Font Loading API dengan contoh
-         teks ligaturnya ("surah001"), dan <html> memegang
+         teks ligaturnya ("surah001"), dan elemen akar memegang
          kelas sn-loading yang menahan semua .surah-name tetap
          transparan (lihat aturan gerbang di stylesheet).
          Begitu kedua font siap, kelas diganti sn-ready dan
@@ -19898,7 +19899,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v125 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v126 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -21849,11 +21850,11 @@
          - "v2": QPC V2 Font (qul.tarteel.ai/resources/font/
            qpc-v2-font), font glyph mushaf Madinah tanpa
            tajwid, pasangan layout KFGQPC V2 1421H;
-           berkasnya assets/fonts/qpc-v2/p<halaman>.woff2.
+           berkasnya assets/fonts/qpc-v2/p[nomor halaman].woff2.
          - "v4": QPC V4 Tajweed Font (qul.tarteel.ai/
            resources/font/qpc-v4-tajweed-font), font warna
            COLR/CPAL bertajwid, pasangan layout KFGQPC V4
-           1441H; berkasnya assets/fonts/qpc-v4/p<halaman>
+           1441H; berkasnya assets/fonts/qpc-v4/p[nomor halaman]
            .woff2. (Berkas woff2 halaman 328 tidak ada di
            CDN QUL; salinannya diambil dari cermin Quran
            Foundation yang berkasnya terbukti identik
@@ -22011,7 +22012,7 @@
          layout KFGQPC V4 1441H; warna tajwidnya datang
          dari font QUL itu sendiri. Bila font halaman gagal
          dimuat, kata digambar sebagai teks Utsmaninya dan
-         tiap segmen kata dibungkus span .tj2-<aturan>
+         tiap segmen kata dibungkus span .tj2-aturan
          sesuai segmen aturan tajwid anotasi QUL pada kolom
          kedua, segmen tanpa aturan tampil dengan warna
          tinta baris. Kata akhir ayat pada jalur teks
@@ -35288,9 +35289,9 @@
             : "Font glyph ayat belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v125") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v126") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v125 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v126 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
