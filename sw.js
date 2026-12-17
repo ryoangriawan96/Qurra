@@ -1,4 +1,4 @@
-const CACHE = 'qurra-v120';
+const CACHE = 'qurra-v124';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 function isHtml(response) {
