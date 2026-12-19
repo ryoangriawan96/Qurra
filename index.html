@@ -12,7 +12,7 @@
          (fitur Selalu Update) dari salinan halaman yang diambil
          langsung dari jaringan. Harus sama dengan APP_VERSION
          di skrip bawah ini dan nomor cache di sw.js. -->
-    <meta name="qurra-version" content="132" />
+    <meta name="qurra-version" content="133" />
     <!-- Font nama surah QUL dimuat paling awal (preload): tanpa
          ini browser baru menemukannya setelah CSS dan markup
          pertama terbaca, jadi teks mentah ligaturnya
@@ -66,7 +66,7 @@
          Pemeriksaan berkala dan sakelarnya diatur skrip
          pembaruan di akhir halaman; inti ini hanya melaporkan
          temuan lewat __qurraUpdate.notify. */
-      var QURRA_APP_VERSION = 132;
+      var QURRA_APP_VERSION = 133;
       window.__qurraUpdate = {
         version: QURRA_APP_VERSION,
         found: false,
@@ -19922,7 +19922,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v132 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v133 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -35535,9 +35535,9 @@
             : "Font ayat Digital Khatt V2 belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v132") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v133") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v132 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v133 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
@@ -36880,6 +36880,129 @@
       #phoneA.screen .qband-dots { display: none; }
       #phoneA.screen .qband-name { font-size: 40px; }
       #phoneA.screen .haf-banner .surah-name-inline { font-size: 23px; padding: 3px 12px 5px; }
+    }
+
+    /* ===== v133: penyesuaian iPhone 12 mini (375px) ke atas
+       dan Android umum (360/393/412px). Hasil audit render
+       enam lebar pada slide pembuka, Beranda, mushaf, Main,
+       Bintang, dan Atur; hanya yang terbukti meluber,
+       terpotong, atau bertumpuk yang diperbaiki di sini.
+       Desain simple, warna navbar oranye, font (SF Pro di
+       iPhone, Quicksand di Android), dan fungsi tidak
+       berubah. ============================================ */
+
+    /* 1) Bintang: kisi koleksi bintang dan dinding lencana
+       memakai 1fr polos, jadi lebar minimum isinya (gambar
+       bintang 50px + bantalan slot, medali 76px + bantalan
+       kartu) memaksa kolom terakhir keluar layar pada
+       360px dan 375px. Kolom kini boleh menyusut
+       (minmax(0, 1fr)) dan gambar/medali ikut mengecil
+       sebatas kolomnya, tetap besar di layar lega. */
+    #phoneA.screen .view[data-view="pencapaian"] .star-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #phoneA.screen .view[data-view="pencapaian"] .badge-grid,
+    #phoneA.screen .view[data-view="pencapaian"] .sticker-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #phoneA.screen .view[data-view="pencapaian"] .star-slot,
+    #phoneA.screen .view[data-view="pencapaian"] .badge-card {
+      min-width: 0;
+    }
+    /* Akar lebar minimum slot: min-height 76px bertemu
+       aspect-ratio 1, jadi slot tidak bisa lebih sempit
+       dari 76px walau kolomnya menyusut. Tinggi minimum
+       dicabut; slot tetap persegi mengikuti kolomnya
+       (sekitar 64px di 375px, tetap besar untuk disentuh). */
+    #phoneA.screen .view[data-view="pencapaian"] .star-slot {
+      min-height: 0;
+    }
+    #phoneA.screen .view[data-view="pencapaian"] .star-slot .star-ic {
+      width: min(46px, 80%); height: auto; aspect-ratio: 1;
+    }
+    #phoneA.screen .view[data-view="pencapaian"] .badge-card .badge-ico {
+      width: min(60px, 100%); height: auto; aspect-ratio: 1;
+    }
+    /* Nama lencana ("Hafiz Pertama", "Pejuang Seminggu")
+       tidak boleh pecah di tengah kata di kartu sempit:
+       bantalan samping kartu dikecilkan dan huruf nama
+       sedikit diturunkan khusus lebar HP. */
+    @media (max-width: 430px) {
+      #phoneA.screen .view[data-view="pencapaian"] .badge-card {
+        padding-left: 6px; padding-right: 6px;
+      }
+      #phoneA.screen .view[data-view="pencapaian"] .badge-card b {
+        font-size: 13px; overflow-wrap: normal; word-break: normal;
+      }
+    }
+
+    /* 2) Kepala Beranda (dan kertas mushaf) menarik diri
+       sejauh --lx ke tepi layar, tetapi bantalan .pad di
+       HP sempit berubah jadi 18px tanpa --lx ikut berubah,
+       sehingga kepala Beranda meluber 6px di kedua sisi
+       pada 360px. --lx kini selalu sama dengan bantalan
+       .pad: 18px di HP sempit, 32px di tablet. */
+    @media (max-width: 360px) {
+      #phoneA.screen { --lx: 18px; }
+    }
+    @media (min-width: 768px) {
+      #phoneA.screen { --lx: 32px; }
+    }
+
+    /* 3) Mushaf di layar HP: label alat "Tampilan" lebih
+       lebar dari tombolnya sehingga teksnya menimpa tombol
+       tetangga, dan pilihan "Tanpa Tajwid" terpotong jadi
+       "Tanpa Tajw…" pada 360px. Alat dan pilihan kini boleh
+       menyusut, jarak dan huruf label sedikit dikecilkan
+       khusus lebar HP; ikon tetap besar. */
+    @media (max-width: 430px) {
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-tools {
+        gap: 6px; padding: 10px;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-tool {
+        min-width: 0; padding: 6px 1px;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-tool .mq-ic {
+        width: 36px; height: 36px;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mq-lbl {
+        font-size: 11.5px; max-width: 100%; white-space: nowrap;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-fontsize {
+        flex: 1 1 0; min-width: 0; gap: 6px;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-fontsize button {
+        min-width: 0; padding: 0 2px;
+      }
+      #phoneA.screen .view[data-view="mushaf"] .mushaf-choice {
+        min-width: 0; font-size: 14.5px;
+        padding-left: 4px; padding-right: 4px; white-space: nowrap;
+      }
+    }
+
+    /* 4) Main: tombol "Mulai Main" pecah dua baris di
+       360px dan 375px. Labelnya kini satu baris utuh. */
+    #phoneA.screen .view[data-view="games"] .ft-play,
+    #phoneA.screen .view[data-view="games"] .ft-play-txt {
+      white-space: nowrap;
+    }
+    @media (max-width: 430px) {
+      #phoneA.screen .view[data-view="games"] .ft-play {
+        padding-left: 22px; gap: 8px; font-size: 17px;
+      }
+    }
+
+    /* 5) Slide pembuka di layar pendek (iPhone 12 mini
+       375x812, Android 360x800): slide ketiga yang teksnya
+       paling panjang mendorong titik halaman dan petunjuk
+       "Geser untuk lanjut" keluar bawah layar. Gambar dan
+       huruf slide sedikit dikecilkan khusus layar pendek
+       supaya ketiganya tampil utuh tanpa gulir. */
+    @media (max-height: 860px) {
+      #phoneA.screen .onboard .ob-hero-media { width: min(76%, 300px); }
+      #phoneA.screen .ob-card { padding-bottom: 96px; }
+      #phoneA.screen .ob-card h2 { font-size: 30px; }
+      #phoneA.screen .ob-card p { font-size: 15.5px; line-height: 1.55; }
     }
     </style>
     <script>
