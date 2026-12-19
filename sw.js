@@ -25,7 +25,7 @@
    isinya dengan nama berkas yang sama (mis. book.png
    buku biru), supaya ikon baru langsung tampil dan
    tidak tertahan salinan lama di HP. */
-var CACHE = "qurra-v133";
+var CACHE = "qurra-v136";
 /* Basis aplikasi: root situs. Bila berkas ini terdaftar dari
    assets/, basisnya satu tingkat di atasnya. */
 var BASE = new URL(
@@ -69,6 +69,33 @@ var CORE = [
   "assets/quran-close.png",
   "assets/quran-back.png",
   "assets/quran-next.png",
+  /* Gambar 3D ke-28 huruf hijaiyah + harakat pita kepala:
+     ikut precache supaya halaman Hijaiyah tidak pernah
+     menampilkan kartu kosong, termasuk saat offline. */
+  "assets/hj3d-alif.png",
+  "assets/hj3d-ba.png",
+  "assets/hj3d-ta.png",
+  "assets/hj3d-tsa.png",
+  "assets/hj3d-jim.png",
+  "assets/hj3d-dal.png",
+  "assets/hj3d-sin.png",
+  "assets/hj3d-syin.png",
+  "assets/hj3d-shod.png",
+  "assets/hj3d-dhod.png",
+  "assets/hj3d-tho.png",
+  "assets/hj3d-zho.png",
+  "assets/hj3d-ain.png",
+  "assets/hj3d-ghoin.png",
+  "assets/hj3d-fa.png",
+  "assets/hj3d-qof.png",
+  "assets/hj3d-kaf.png",
+  "assets/hj3d-lam.png",
+  "assets/hj3d-mim.png",
+  "assets/hj3d-wawu.png",
+  "assets/hj3d-ha.png",
+  "assets/hj3d-fathah.png",
+  "assets/hj3d-fathatain.png",
+  "assets/hj3d-kasrah.png",
   "assets/map-ball.webp",
   "assets/streak.png",
   "assets/coin.png",

@@ -12,7 +12,7 @@
          (fitur Selalu Update) dari salinan halaman yang diambil
          langsung dari jaringan. Harus sama dengan APP_VERSION
          di skrip bawah ini dan nomor cache di sw.js. -->
-    <meta name="qurra-version" content="133" />
+    <meta name="qurra-version" content="136" />
     <!-- Font nama surah QUL dimuat paling awal (preload): tanpa
          ini browser baru menemukannya setelah CSS dan markup
          pertama terbaca, jadi teks mentah ligaturnya
@@ -66,7 +66,7 @@
          Pemeriksaan berkala dan sakelarnya diatur skrip
          pembaruan di akhir halaman; inti ini hanya melaporkan
          temuan lewat __qurraUpdate.notify. */
-      var QURRA_APP_VERSION = 133;
+      var QURRA_APP_VERSION = 136;
       window.__qurraUpdate = {
         version: QURRA_APP_VERSION,
         found: false,
@@ -4570,9 +4570,9 @@
       justify-content: flex-start;
     }
     .hj-card .hj-letter {
-      font-size: 29px;
-      line-height: 1.3;
-      height: 38px;
+      font-size: 40px;
+      line-height: 1.15;
+      height: 46px;
       flex: none;
       display: flex;
       align-items: center;
@@ -18951,13 +18951,13 @@
                     <p class="scr-sub">Ada 28 huruf, dari Alif sampai Ya. Ketuk kartunya untuk mendengar bunyi hurufnya.</p>
                     <div class="hj-prog-wrap"><div class="hj-prog-txt"><b id="hjKnownTxt">0 dari 28 huruf sudah dikenal</b><span id="hjMasterTxt">0 huruf dikuasai dari latihan</span></div><div class="track"><div class="fill" id="hjProgBar" style="width:0%"></div></div></div>
                     <div class="hj-hero" aria-hidden="true">
-                      <img loading="lazy" style="left:4%;top:16%;height:64px" src="assets/hj3d-alif.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:19%;top:24%;height:52px" src="assets/hj3d-ba.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:36%;top:8%;height:30px" src="assets/hj3d-fathah.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:47%;top:20%;height:58px" src="assets/hj3d-syin.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:64%;top:10%;height:34px" src="assets/hj3d-fathatain.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:76%;top:22%;height:56px" src="assets/hj3d-ain.png" alt="" draggable="false">
-                      <img loading="lazy" style="left:90%;top:26%;height:48px" src="assets/hj3d-ta.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:6%;top:16%;height:64px" src="assets/hj3d-alif.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:20%;top:24%;height:50px" src="assets/hj3d-ba.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:35%;top:8%;height:28px" src="assets/hj3d-fathah.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:50%;top:20%;height:54px" src="assets/hj3d-syin.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:65%;top:10%;height:32px" src="assets/hj3d-fathatain.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:77%;top:22%;height:54px" src="assets/hj3d-ain.png" alt="" draggable="false">
+                      <img loading="lazy" style="left:89%;top:26%;height:44px" src="assets/hj3d-ta.png" alt="" draggable="false">
                     </div>
                     <button class="btn-main" type="button" id="hjPracticeBtn" style="margin-top:0"><svg class="fa-ic" aria-hidden="true" focusable="false"><use href="#i-star"/></svg>Latihan Tebak Huruf</button>
                     <div class="hj-panel" id="hjPanel" hidden>
@@ -19922,7 +19922,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v133 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v136 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -30409,21 +30409,53 @@
       /* --- belajar huruf hijaiyah --- */
       var HJ = [
         ["ا","Alif","A"],["ب","Ba","Ba"],["ت","Ta","Ta"],["ث","Tsa","Tsa"],
-        ["ج","Jim","Ja"],["ح","Ha Besar","Ha"],["خ","Kho","Kha"],["د","Dal","Da"],
+        ["ج","Jim","Ja"],["ح","Ha Besar","\u1E24a","Ha dari tenggorokan"],["خ","Kho","Kha"],["د","Dal","Da"],
         ["ذ","Dzal","Dza"],["ر","Ro","Ra"],["ز","Zai","Za"],["س","Sin","Sa"],
         ["ش","Syin","Sya"],["ص","Shod","Sha"],["ض","Dhod","Dha"],["ط","Tho","Tha"],
-        ["ظ","Zho","Zha"],["ع","Ain","A"],["غ","Ghoin","Gha"],["ف","Fa","Fa"],
+        ["ظ","Zho","Zha"],["ع","Ain","\u2018A","A dari tenggorokan"],["غ","Ghoin","Gha"],["ف","Fa","Fa"],
         ["ق","Qof","Qa"],["ك","Kaf","Ka"],["ل","Lam","La"],["م","Mim","Ma"],
-        ["ن","Nun","Na"],["و","Wawu","Wa"],["ه","Ha Kecil","Ha"],["ي","Ya","Ya"]
+        ["ن","Nun","Na"],["و","Wawu","Wa"],["ه","Ha Kecil","Ha","Ha lembut"],["ي","Ya","Ya"]
       ];
-      /* Huruf yang punya gambar 3D (kiriman Ryo) tampil sebagai
-         gambar di kartu dan pilihan latihan; sisanya tetap teks. */
-      var HJ_IMG = { "ب": "ba", "ت": "ta", "ث": "tsa", "ج": "jim", "د": "dal", "س": "sin", "ش": "syin", "ص": "shod", "ض": "dhod", "ط": "tho", "ظ": "zho", "ع": "ain", "غ": "ghoin", "ف": "fa", "ق": "qof", "ك": "kaf", "ل": "lam", "م": "mim", "و": "wawu", "ه": "ha" };
+      /* Gambar huruf hijaiyah HANYA dari set aset kiriman Ryo
+         (permintaan Ryo, v136). Set kiriman berisi 21 huruf:
+         Alif, Ba, Ta, Tsa, Jim, Dal, Dhod, Fa, Ghoin, Kaf, Lam,
+         Mim, Qof, Shod, Sin, Syin, Tho, Zho, Ain, Wawu, Ha Kecil
+         (plus harakat Fathah, Fathatain, Kasrah). Tujuh huruf
+         TIDAK ada di set kiriman: Ha Besar, Kho, Dzal, Ro, Zai,
+         Nun, Ya; huruf-huruf itu tampil sebagai teks Arab besar
+         sampai Ryo mengirim gambarnya. Gambar buatan baru v134
+         untuk ketujuh huruf itu tidak dipakai lagi (berkasnya
+         tetap disimpan, tidak dihapus). Catatan untuk Ryo: aset
+         kiriman Alif masih berhamzah dan Ha Kecil berbentuk
+         lingkaran hijau; keduanya dipakai apa adanya dari
+         kiriman sampai ada berkas pengganti dari Ryo. */
+      var HJ_IMG = { "ا": "alif", "ب": "ba", "ت": "ta", "ث": "tsa", "ج": "jim", "د": "dal", "ض": "dhod", "ف": "fa", "غ": "ghoin", "ك": "kaf", "ل": "lam", "م": "mim", "ق": "qof", "ص": "shod", "س": "sin", "ش": "syin", "ط": "tho", "ظ": "zho", "ع": "ain", "و": "wawu", "ه": "ha" };
       function hjGlyph(h){
         return HJ_IMG[h[0]]
-          ? '<img loading="lazy" decoding="async" class="hj-img3d" src="assets/hj3d-' + HJ_IMG[h[0]] + '.png" alt="" aria-hidden="true" draggable="false">'
+          ? '<img loading="lazy" decoding="async" class="hj-img3d" data-hj="' + h[0] + '" src="assets/hj3d-' + HJ_IMG[h[0]] + '.png" alt="" aria-hidden="true" draggable="false">'
           : '<span class="ar hj-letter" lang="ar">' + h[0] + '</span>';
       }
+      function hjSpoken(h){ return h[3] || h[2]; }
+      /* Gambar huruf yang gagal dimuat diganti glyph teksnya
+         langsung, supaya tidak ada kartu/pilihan yang kosong. */
+      document.addEventListener("error", function(e){
+        var t = e.target;
+        if(t && t.tagName === "IMG" && t.classList.contains("hj-img3d") && t.getAttribute("data-hj")){
+          var sp = document.createElement("span");
+          sp.className = "ar hj-letter";
+          sp.setAttribute("lang", "ar");
+          sp.textContent = t.getAttribute("data-hj");
+          if(t.parentNode){ t.parentNode.replaceChild(sp, t); }
+        }
+      }, true);
+      /* Begitu halaman Hijaiyah dibuka, semua gambar huruf
+         dimuat sekaligus (bukan lazy per guliran) supaya tidak
+         ada kartu yang masih kosong saat anak menggulir cepat. */
+      document.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest('[data-goto="hijaiyah"]') : null;
+        if(!b){ return; }
+        $$(".hj-img3d, .hj-hero img").forEach(function(im){ im.loading = "eager"; });
+      });
       var hjGrid = $("#hjGrid");
       /* --- Penguasaan hijaiyah persisten (v123): huruf yang
          kartunya pernah diketuk tercatat "dikenal", huruf yang
@@ -30493,7 +30525,7 @@
             hjData.rayakan = 1; hjStoreSave();
             toastA("Masya Allah, semua 28 huruf hijaiyah sudah kamu kenal!");
           }
-          speakID("Huruf " + h[1] + ". Bunyinya " + h[2] + ".");
+          speakID("Huruf " + h[1] + ". Bunyinya " + hjSpoken(h) + ".");
           /* tanpa popup: nama dan bunyi huruf sudah tertulis
              di kartu yang diketuk, kartunya beranimasi
              "playing", dan bunyinya dibacakan langsung */
@@ -30655,10 +30687,10 @@
         if(!hjTarget){ return; }
         if(hjMode === "name"){
           $("#hjHeard").textContent = 'Bunyi huruf ini: "' + hjTarget[2] + '"';
-          speakID("Bunyinya " + hjTarget[2] + ".");
+          speakID("Bunyinya " + hjSpoken(hjTarget) + ".");
         } else {
           $("#hjHeard").textContent = 'Bunyi huruf ' + hjTarget[1] + ': "' + hjTarget[2] + '"';
-          speakID("Huruf " + hjTarget[1] + ". Bunyinya " + hjTarget[2] + ".");
+          speakID("Huruf " + hjTarget[1] + ". Bunyinya " + hjSpoken(hjTarget) + ".");
         }
         /* tanpa popup: bunyi hurufnya sudah tertulis inline
            di #hjHeard tepat di atas tombol ini */
@@ -34037,7 +34069,34 @@
     @keyframes hjImgPop { 0% { transform: scale(.82) rotate(-4deg); } 60% { transform: scale(1.14) rotate(3deg); } 100% { transform: scale(1) rotate(0deg); } }
     /* Pita huruf 3D di kepala halaman Hijaiyah */
     .hj-hero { position: relative; height: 98px; border-radius: 22px; background: #FCE7F3; border: 2px solid #FBCFE8; overflow: hidden; margin: 0 0 14px; }
-    .hj-hero img { position: absolute; object-fit: contain; will-change: transform; animation: cfFloaty 5.6s ease-in-out infinite alternate; filter: drop-shadow(0 5px 8px rgba(190,24,93,.16)); }
+    .hj-hero img { position: absolute; translate: -50% 0; object-fit: contain; will-change: transform; animation: cfFloaty 5.6s ease-in-out infinite alternate; filter: drop-shadow(0 5px 8px rgba(190,24,93,.16)); }
+    /* Cadangan teks huruf (bila gambar 3D gagal dimuat): glyph
+       Digital Khatt V2 sebesar panggung gambarnya, jadi nama
+       huruf tetap sejajar dan hurufnya tidak tampil mungil. */
+    .hj-letter { font-family: "DigitalKhattV2", serif; }
+    .hj-card .hj-letter { height: 46px; font-size: 40px; line-height: 1.15; }
+    .hj-opt .hj-letter { height: 42px; font-size: 38px; line-height: 1.1; display: flex; align-items: center; justify-content: center; }
+    .hj-big .hj-img3d { max-width: 82%; width: auto; object-fit: contain; }
+    /* Kisi kartu tidak boleh meluber di layar sempit (v134):
+       kolom 1fr polos punya lebar minimum sebesar teks
+       "Bunyi: ..." yang nowrap, jadi di lebar 360/375 kolom
+       keempat terpotong keluar layar. minmax(0,1fr) +
+       min-width:0 membuat empat kolom selalu muat, dan teks
+       nama/bunyi mengecil sedikit di layar sempit. */
+    .hj-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hj-card { min-width: 0; }
+    .hj-card .hj-name, .hj-card .hj-sound { max-width: 100%; }
+    .hj-opts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hj-opts.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hj-opt { min-width: 0; }
+    @media (max-width: 400px) {
+      .hj-card .hj-name { font-size: 12.5px; }
+      .hj-card .hj-sound { font-size: 11px; }
+      .hj-card .hj-img3d { height: 42px; }
+      .hj-card .hj-letter { height: 42px; font-size: 36px; }
+      .hj-group-head { font-size: 13.5px; white-space: nowrap; }
+      .hj-group-count { font-size: 12px; }
+    }
     .hj-hero img:nth-child(2) { animation-duration: 6.6s; animation-delay: -1.4s; animation-direction: alternate-reverse; }
     .hj-hero img:nth-child(3) { animation-duration: 4.8s; animation-delay: -2.6s; }
     .hj-hero img:nth-child(4) { animation-duration: 7s; animation-delay: -.7s; animation-direction: alternate-reverse; }
@@ -35535,9 +35594,9 @@
             : "Font ayat Digital Khatt V2 belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v133") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v136") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v133 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v136 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
