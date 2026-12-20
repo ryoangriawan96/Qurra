@@ -12,7 +12,7 @@
          (fitur Selalu Update) dari salinan halaman yang diambil
          langsung dari jaringan. Harus sama dengan APP_VERSION
          di skrip bawah ini dan nomor cache di sw.js. -->
-    <meta name="qurra-version" content="137" />
+    <meta name="qurra-version" content="138" />
     <!-- Font nama surah QUL dimuat paling awal (preload): tanpa
          ini browser baru menemukannya setelah CSS dan markup
          pertama terbaca, jadi teks mentah ligaturnya
@@ -26,12 +26,9 @@
          Beranda, mushaf, Hafalan) langsung tergambar dengan
          fontnya tanpa menunggu dan tanpa berganti rupa. -->
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/digital-khatt-v2.woff2" crossorigin />
-    <!-- Gambar utama slide pembuka pertama juga di-preload:
-         itu lukisan terbesar di layar pertama pengguna baru,
-         dan markup-nya jauh di bawah berkas ini, jadi tanpa
-         preload browser menemukannya terlambat dan slide
-         tampil kosong sesaat. Slide 2 dan 3 tetap lazy. -->
-    <link rel="preload" as="image" type="image/webp" href="assets/onboarding-1.webp" fetchpriority="high" />
+    <!-- v138: aplikasi langsung masuk Beranda, jadi gambar slide
+         pembuka tidak lagi di-preload supaya tidak berebut
+         jaringan dengan isi Beranda saat pertama dibuka. -->
     <script>
       /* Tangkap tawaran install browser sedini mungkin: peristiwa
          beforeinstallprompt bisa datang sebelum skrip di akhir
@@ -66,7 +63,7 @@
          Pemeriksaan berkala dan sakelarnya diatur skrip
          pembaruan di akhir halaman; inti ini hanya melaporkan
          temuan lewat __qurraUpdate.notify. */
-      var QURRA_APP_VERSION = 137;
+      var QURRA_APP_VERSION = 138;
       window.__qurraUpdate = {
         version: QURRA_APP_VERSION,
         found: false,
@@ -17906,7 +17903,7 @@
               <div class="scroll" id="scrollA">
 
                 <!-- ===== PEMBUKA — ONBOARDING 3 HALAMAN ===== -->
-                <div class="view on" data-view="splash">
+                <div class="view" data-view="splash">
                   <div class="onboard" id="onboardEl">
                     <button class="ob-skip" type="button" id="obSkip">Lewati pengenalan</button>
                     <div class="ob-track" id="obTrack">
@@ -18200,7 +18197,7 @@
                 </div>
 
                 <!-- ===== HOME PETA ===== -->
-                <div class="view" data-view="home">
+                <div class="view on" data-view="home">
                   <div class="pad pad-nav">
                     <div class="home-sticky" id="homeSticky">
                     <div class="home-top">
@@ -19922,7 +19919,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v137 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v138 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -20707,7 +20704,7 @@
                 </div>
               </div>
 
-              <nav class="bottomnav" id="mainNav" aria-label="Navigasi utama" style="display:none">
+              <nav class="bottomnav" id="mainNav" aria-label="Navigasi utama" style="display:flex">
                 <button type="button" data-goto="home" class="on" aria-label="Beranda" title="Beranda"><img loading="lazy" decoding="async" class="nav-ic" src="assets/nav-beranda.png" alt="" aria-hidden="true" draggable="false"><span class="nav-lbl">Beranda</span></button>
                 <button type="button" data-goto="surah" aria-label="Al-Qur&rsquo;an" title="Al-Qur&rsquo;an"><img loading="lazy" decoding="async" class="nav-ic" src="assets/nav-surah.png" alt="" aria-hidden="true" draggable="false"><span class="nav-lbl">Qur&rsquo;an</span></button>
                 <button type="button" data-goto="games" aria-label="Fitur" title="Fitur"><img loading="lazy" decoding="async" class="nav-ic" src="assets/nav-fitur.png" alt="" aria-hidden="true" draggable="false"><span class="nav-lbl">Main</span></button>
@@ -24012,7 +24009,15 @@
         function routeAfterSplash(){
           if(routed){ return; }
           routed = true;
-          if(stateA.registered || enteredNoLogin){ showView("home"); }
+          /* v138: membuka Qurra langsung masuk Beranda untuk
+             semua pengguna, termasuk yang belum pernah melewati
+             slide pembuka dan belum mengisi rencana. Slide dan
+             pengenalan rencana bukan gerbang lagi; rencana
+             ditawarkan sebagai kartu kecil di Beranda dan tetap
+             bisa diulang dari Atur. Data belajar dan rencana
+             tersimpan tidak diubah. */
+          markEnteredNoLogin();
+          showView("home");
         }
         if(!st || st.done){
           /* Splash sudah ditutup pengaman skrip kecil sebelum
@@ -35594,9 +35599,9 @@
             : "Font ayat Digital Khatt V2 belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v137") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v138") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v137 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v138 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
@@ -37129,6 +37134,10 @@
     .qr-day.today i { box-shadow:0 0 0 2px #fff, 0 0 0 4px #F97316; }
     .qr-day span { display:block; margin-top:4px; font-size:11px; font-weight:700; color:#9CA3AF; }
     .qr-note { margin-top:12px; background:#FFF8EE; border-radius:16px; padding:11px 14px; font-size:13.5px; line-height:1.55; color:#7C4A21; }
+    .qr-plan-offer { background:linear-gradient(150deg,#FFF3E2,#FFE3C2); }
+    .qr-plan-offer[hidden] { display:none; }
+    .qr-plan-offer .qr-offer-x { appearance:none; border:none; cursor:pointer; width:44px; height:44px; flex:none; border-radius:50%; background:rgba(255,255,255,.75); color:#9A3412; font:inherit; font-size:18px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    #phoneA.qr-gelap .qr-plan-offer, #phoneA.qr-malam .qr-plan-offer { background:#2A2118; }
     .qr-night { background:linear-gradient(150deg,#2B2350,#43307A 60%,#5B3E9E); color:#fff; }
     .qr-night h3 { color:#fff; }
     .qr-night .qr-sub { color:#D9D2F5; }
@@ -37492,7 +37501,13 @@
       homeBlock.className = "qr-block";
       homeBlock.id = "qrHome";
       homeBlock.innerHTML =
-        '<section class="qr-card" aria-label="Target hafalan harian">'
+        '<section class="qr-card qr-plan-offer" id="qrPlanOffer" aria-label="Buat rencana hafalan" hidden>'
+        + '<div class="qr-row"><div class="qr-grow"><h3>Buat Rencana Hafalanmu</h3>'
+        + '<p class="qr-sub">Jawab beberapa pertanyaan singkat bersama Ayah dan Bunda supaya target, jam mengaji, dan qari pilihanmu pas. Boleh nanti saja, Beranda tetap bisa dipakai sekarang.</p></div>'
+        + '<button type="button" class="qr-offer-x" id="qrPlanOfferX" aria-label="Tutup tawaran rencana">\u2715</button></div>'
+        + '<button type="button" class="qr-btn qr-btn-main qr-btn-block" id="qrPlanOfferBtn" style="margin-top:14px">Mulai Buat Rencana</button>'
+        + '</section>'
+        + '<section class="qr-card" aria-label="Target hafalan harian">'
         + '<div class="qr-row"><div class="qr-grow"><h3>Target Hafalan Hari Ini</h3>'
         + '<p class="qr-sub" id="qrTargetSub">Sedikit tapi rutin, itu yang paling dicintai Allah.</p></div>'
         + '<div class="qr-target-num" id="qrTargetNum">0/5</div></div>'
@@ -37622,6 +37637,11 @@
 
       function renderHome(){
         loadPlan();
+        var offer = $("#qrPlanOffer");
+        if(offer){
+          var offerDismissed = lsGet(childKey("qurra-rencana-tawaran-v1"), "") === "tutup";
+          offer.hidden = !!plan.onboardDone || offerDismissed;
+        }
         var ch = activeChild();
         var t = todayLog();
         var done = Math.min(t.ayat, plan.target);
@@ -38862,22 +38882,20 @@
       var redoBtn = $("#qrRedoOnboard");
       if(redoBtn){ redoBtn.addEventListener("click", openOnboarding); }
 
-      /* Pengenalan rencana tampil sekali sesudah slide pembuka
-         yang sudah ada, saat Beranda pertama kali terbuka dan
-         rencana belum pernah diisi. Ada tombol Lewati, dan bisa
-         diulang dari Pengaturan. */
-      var obShownThisSession = false;
-      var homeView = $('.view[data-view="home"]');
-      if(homeView && window.MutationObserver){
-        var obObserver = new MutationObserver(function(){
-          if(obShownThisSession){ return; }
-          if(!homeView.classList.contains("on")){ return; }
-          loadPlan();
-          if(plan.onboardDone){ obShownThisSession = true; return; }
-          obShownThisSession = true;
-          setTimeout(openOnboarding, 350);
+      /* v138: pengenalan rencana TIDAK lagi membuka sendiri di
+         depan Beranda. Ia ditawarkan sebagai kartu kecil di
+         Beranda yang bisa ditutup (penutupan diingat per anak,
+         rencana dan data belajar tidak diubah), dan tetap bisa
+         dibuka kapan saja dari Atur lewat tombol ulangi. */
+      var offerBtn = $("#qrPlanOfferBtn");
+      if(offerBtn){ offerBtn.addEventListener("click", openOnboarding); }
+      var offerX = $("#qrPlanOfferX");
+      if(offerX){
+        offerX.addEventListener("click", function(){
+          lsSet(childKey("qurra-rencana-tawaran-v1"), "tutup");
+          var offer = $("#qrPlanOffer");
+          if(offer){ offer.hidden = true; }
         });
-        obObserver.observe(homeView, { attributes:true, attributeFilter:["class"] });
       }
 
       /* ---------- mulai ---------- */
