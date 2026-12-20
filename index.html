@@ -12,7 +12,7 @@
          (fitur Selalu Update) dari salinan halaman yang diambil
          langsung dari jaringan. Harus sama dengan APP_VERSION
          di skrip bawah ini dan nomor cache di sw.js. -->
-    <meta name="qurra-version" content="136" />
+    <meta name="qurra-version" content="137" />
     <!-- Font nama surah QUL dimuat paling awal (preload): tanpa
          ini browser baru menemukannya setelah CSS dan markup
          pertama terbaca, jadi teks mentah ligaturnya
@@ -66,7 +66,7 @@
          Pemeriksaan berkala dan sakelarnya diatur skrip
          pembaruan di akhir halaman; inti ini hanya melaporkan
          temuan lewat __qurraUpdate.notify. */
-      var QURRA_APP_VERSION = 136;
+      var QURRA_APP_VERSION = 137;
       window.__qurraUpdate = {
         version: QURRA_APP_VERSION,
         found: false,
@@ -19922,7 +19922,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v136 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v137 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -35594,9 +35594,9 @@
             : "Font ayat Digital Khatt V2 belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v136") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v137") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v136 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v137 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
@@ -37091,6 +37091,1813 @@
           name.parentNode.insertBefore(span, name);
         }
       );
+    })();
+    </script>
+    <style>
+    /* ============================================================
+       RENCANA HARIAN QURRA (v137) — pola Quranly versi anak:
+       dua jalur (hafalan harian ber target ayat + Qur'an bebas),
+       target 1/3/5/10 ayat, streak sepekan, bacaan malam anak,
+       statistik, tantangan bertahap, jelajah (cari, permata hati,
+       lompat halaman), onboarding satu pertanyaan per layar, dan
+       pengaturan tambahan. Putih + oranye Smart Focus, tombol
+       bulat seimbang, navbar oranye tidak diubah.
+       ============================================================ */
+    #phoneA { --qr-ar: 32px; --qr-id: 15px; }
+    .qr-block { margin: 14px 0 0; }
+    .qr-card { background:#fff; border-radius:24px; box-shadow:0 10px 28px rgba(234,88,12,.10), 0 2px 8px rgba(31,41,55,.05); padding:18px; margin:0 0 14px; }
+    .qr-card h3 { margin:0; font-size:19px; line-height:1.25; color:#1F2937; }
+    .qr-sub { margin:4px 0 0; font-size:13.5px; line-height:1.5; color:#6B7280; }
+    .qr-row { display:flex; align-items:center; gap:12px; }
+    .qr-grow { flex:1; min-width:0; }
+    .qr-btn { appearance:none; border:none; cursor:pointer; font:inherit; font-weight:800; border-radius:999px; min-height:52px; padding:12px 22px; font-size:16px; line-height:1.2; display:inline-flex; align-items:center; justify-content:center; gap:8px; text-align:center; }
+    .qr-btn-main { background:linear-gradient(135deg,#FFB03A,#F97316 55%,#EA580C); color:#fff; box-shadow:0 10px 22px rgba(234,88,12,.28); }
+    .qr-btn-soft { background:#FFF3E2; color:#C2410C; }
+    .qr-btn-ghost { background:#fff; color:#374151; box-shadow:inset 0 0 0 2px #F3E2CC; }
+    .qr-btn[disabled] { opacity:.45; cursor:default; }
+    .qr-btn-block { width:100%; }
+    .qr-chip { appearance:none; border:none; cursor:pointer; font:inherit; font-weight:700; font-size:14px; border-radius:999px; min-height:44px; padding:9px 16px; background:#FFF3E2; color:#9A3412; display:inline-flex; align-items:center; gap:6px; }
+    .qr-chip.on { background:linear-gradient(135deg,#FFB03A,#EA580C); color:#fff; }
+    .qr-chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .qr-track { height:12px; border-radius:999px; background:#FDEBD3; overflow:hidden; }
+    .qr-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#FFB03A,#EA580C); transition:width .35s ease; }
+    .qr-target-num { font-size:34px; font-weight:800; color:#EA580C; line-height:1; white-space:nowrap; }
+    .qr-week { display:flex; gap:6px; margin-top:14px; }
+    .qr-day { flex:1; min-width:0; text-align:center; }
+    .qr-day i { display:flex; align-items:center; justify-content:center; width:34px; height:34px; margin:0 auto; border-radius:50%; background:#FFF3E2; color:#C2410C; font-style:normal; font-weight:800; font-size:13px; }
+    .qr-day.done i { background:linear-gradient(135deg,#FFB03A,#EA580C); color:#fff; }
+    .qr-day.today i { box-shadow:0 0 0 2px #fff, 0 0 0 4px #F97316; }
+    .qr-day span { display:block; margin-top:4px; font-size:11px; font-weight:700; color:#9CA3AF; }
+    .qr-note { margin-top:12px; background:#FFF8EE; border-radius:16px; padding:11px 14px; font-size:13.5px; line-height:1.55; color:#7C4A21; }
+    .qr-night { background:linear-gradient(150deg,#2B2350,#43307A 60%,#5B3E9E); color:#fff; }
+    .qr-night h3 { color:#fff; }
+    .qr-night .qr-sub { color:#D9D2F5; }
+    .qr-night .qr-track { background:rgba(255,255,255,.22); }
+    .qr-night .qr-fill { background:linear-gradient(90deg,#FFD166,#FFB03A); }
+    .qr-night .qr-chip { background:rgba(255,255,255,.16); color:#fff; }
+    .qr-night .qr-chip.on { background:#FFB03A; color:#3B2403; }
+    .qr-night .qr-btn-main { background:linear-gradient(135deg,#FFD166,#FFB03A); color:#3B2403; box-shadow:none; }
+    .qr-tabs { display:flex; background:#FFF3E2; border-radius:999px; padding:4px; gap:4px; }
+    .qr-tabs button { flex:1; appearance:none; border:none; cursor:pointer; font:inherit; font-weight:800; font-size:14px; min-height:42px; border-radius:999px; background:transparent; color:#9A3412; padding:8px 6px; }
+    .qr-tabs button.on { background:#fff; color:#EA580C; box-shadow:0 3px 10px rgba(234,88,12,.16); }
+    .qr-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
+    .qr-stat { background:#FFF8EE; border-radius:18px; padding:12px 4px 10px; text-align:center; min-width:0; }
+    .qr-stat b { display:block; font-size:19px; line-height:1.15; color:#1F2937; overflow-wrap:anywhere; }
+    .qr-stat span { display:block; margin-top:3px; font-size:11.5px; font-weight:700; color:#9A3412; }
+    .qr-grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .qr-menu-btn { appearance:none; border:none; cursor:pointer; font:inherit; text-align:left; background:#FFF8EE; border-radius:20px; padding:15px 14px; min-height:78px; display:flex; flex-direction:column; gap:3px; justify-content:center; }
+    .qr-menu-btn b { font-size:15.5px; color:#1F2937; line-height:1.25; }
+    .qr-menu-btn span { font-size:12.5px; line-height:1.4; color:#6B7280; }
+    .qr-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .qr-back { appearance:none; border:none; cursor:pointer; width:48px; height:48px; flex:none; border-radius:50%; background:#FFF3E2; color:#C2410C; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    .qr-head h2 { margin:0; font-size:23px; line-height:1.2; color:#1F2937; }
+    .qr-pills { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+    .qr-pill { background:#FFF3E2; color:#9A3412; font-weight:800; font-size:13px; border-radius:999px; padding:8px 14px; min-height:36px; display:inline-flex; align-items:center; }
+    .qr-ayat-card { background:#fff; border-radius:26px; box-shadow:0 12px 30px rgba(234,88,12,.12); padding:24px 20px 20px; text-align:center; position:relative; }
+    .qr-bismillah { font-family:"DigitalKhattV2",serif; font-size:calc(var(--qr-ar) * .82); line-height:1.9; color:#9A3412; margin:0 0 8px; direction:rtl; }
+    .qr-ayat-ar { font-family:"DigitalKhattV2",serif; font-size:var(--qr-ar); line-height:2.05; color:#1F2937; margin:0; direction:rtl; overflow-wrap:anywhere; }
+    .qr-ayat-id { margin:16px 0 0; font-size:var(--qr-id); line-height:1.65; color:#374151; text-wrap:pretty; }
+    .qr-ayat-ref { margin-top:12px; font-size:12.5px; font-weight:800; color:#EA580C; }
+    .qr-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .qr-act { appearance:none; border:none; cursor:pointer; font:inherit; font-weight:800; font-size:13.5px; min-height:48px; padding:10px 16px; border-radius:999px; background:#FFF3E2; color:#9A3412; display:inline-flex; align-items:center; gap:6px; }
+    .qr-act.on { background:linear-gradient(135deg,#FFB03A,#EA580C); color:#fff; }
+    .qr-reader-bar { position:sticky; bottom:0; z-index:5; display:flex; gap:10px; align-items:stretch; padding:14px 0 calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); background:linear-gradient(180deg,rgba(255,248,238,0),#FFF8EE 34%); margin-top:18px; }
+    .qr-reader-bar .qr-btn { min-height:58px; }
+    .qr-reader-bar .qr-prevnext { flex:0 1 29%; padding-left:6px; padding-right:6px; font-size:13.5px; white-space:nowrap; }
+    .qr-reader-bar .qr-done { flex:1; font-size:18px; }
+    .qr-float { position:absolute; right:18px; top:14px; font-weight:800; color:#EA580C; font-size:19px; opacity:0; pointer-events:none; }
+    .qr-float.go { animation:qrFloat 1.15s ease forwards; }
+    @keyframes qrFloat { 0%{opacity:0;transform:translateY(8px)} 22%{opacity:1} 100%{opacity:0;transform:translateY(-30px)} }
+    .qr-input, .qr-textarea { width:100%; box-sizing:border-box; font:inherit; font-size:16px; border:2px solid #F3E2CC; border-radius:18px; padding:13px 16px; background:#fff; color:#1F2937; min-height:54px; }
+    .qr-textarea { min-height:96px; resize:vertical; line-height:1.55; }
+    .qr-result { appearance:none; border:none; cursor:pointer; font:inherit; width:100%; text-align:left; background:#fff; border-radius:20px; box-shadow:0 6px 18px rgba(234,88,12,.08); padding:15px 16px; margin:0 0 10px; display:block; }
+    .qr-result b { display:block; font-size:15px; color:#EA580C; }
+    .qr-result span { display:block; margin-top:4px; font-size:14px; line-height:1.55; color:#374151; }
+    .qr-result .qr-result-ar { font-family:"DigitalKhattV2",serif; font-size:22px; line-height:1.9; direction:rtl; text-align:right; color:#1F2937; }
+    .qr-stage { margin:0 0 14px; }
+    .qr-stage-head { display:flex; align-items:center; gap:14px; }
+    .qr-stage-letter { width:58px; height:58px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:"DigitalKhattV2",serif; font-size:30px; color:#fff; }
+    .qr-chal { display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box; appearance:none; border:none; cursor:pointer; font:inherit; text-align:left; background:#FFF8EE; border-radius:18px; padding:13px 14px; margin-top:9px; min-height:60px; }
+    .qr-chal .qr-check { width:34px; height:34px; flex:none; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 2px #F3D9B8; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; }
+    .qr-chal.done .qr-check { background:linear-gradient(135deg,#7ED957,#38B24D); box-shadow:none; }
+    .qr-chal b { display:block; font-size:15px; color:#1F2937; line-height:1.3; }
+    .qr-chal span { display:block; font-size:12.5px; color:#6B7280; margin-top:2px; line-height:1.4; }
+    .qr-opt { appearance:none; cursor:pointer; font:inherit; width:100%; text-align:left; background:#fff; border:2px solid #F3E2CC; border-radius:20px; padding:16px; margin:0 0 10px; min-height:62px; display:flex; align-items:center; gap:12px; box-sizing:border-box; }
+    .qr-opt b { display:block; font-size:16px; color:#1F2937; line-height:1.3; }
+    .qr-opt span { display:block; font-size:13px; color:#6B7280; margin-top:2px; line-height:1.45; }
+    .qr-opt.on { border-color:#F97316; background:#FFF8EE; box-shadow:0 8px 20px rgba(234,88,12,.14); }
+    .qr-ob { display:flex; flex-direction:column; min-height:calc(100dvh - 40px); }
+    .qr-ob-top { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+    .qr-ob-prog { flex:1; height:8px; border-radius:999px; background:#FDEBD3; overflow:hidden; }
+    .qr-ob-prog i { display:block; height:100%; background:linear-gradient(90deg,#FFB03A,#EA580C); border-radius:999px; transition:width .3s ease; }
+    .qr-ob-skip { appearance:none; border:none; background:none; cursor:pointer; font:inherit; font-weight:800; font-size:14px; color:#9A3412; min-height:44px; padding:8px 4px; }
+    .qr-ob h2 { margin:0 0 8px; font-size:27px; line-height:1.25; color:#1F2937; text-wrap:balance; }
+    .qr-ob .qr-ob-lead { margin:0 0 18px; font-size:15.5px; line-height:1.6; color:#6B7280; }
+    .qr-ob-foot { margin-top:auto; padding-top:20px; position:sticky; bottom:0; background:linear-gradient(180deg,rgba(255,248,238,0),#FFF8EE 36%); padding-bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .qr-hold { width:168px; height:168px; margin:18px auto; border-radius:50%; border:none; cursor:pointer; font:inherit; font-weight:800; font-size:16px; color:#fff; background:radial-gradient(circle at 35% 30%,#FFB03A,#EA580C 72%); box-shadow:0 16px 34px rgba(234,88,12,.32); position:relative; touch-action:none; user-select:none; -webkit-user-select:none; padding:20px; line-height:1.35; }
+    .qr-hold.done { background:radial-gradient(circle at 35% 30%,#7ED957,#2F9E44 72%); }
+    .qr-set-row { display:flex; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid #F7E8D2; }
+    .qr-set-row:last-child { border-bottom:none; }
+    .qr-set-row b { display:block; font-size:15.5px; color:#1F2937; line-height:1.3; }
+    .qr-set-row span { display:block; font-size:12.5px; color:#6B7280; margin-top:2px; line-height:1.45; }
+    .qr-switch { appearance:none; border:none; cursor:pointer; flex:none; width:60px; height:36px; border-radius:999px; background:#E7DFD2; position:relative; padding:0; }
+    .qr-switch i { position:absolute; top:4px; left:4px; width:28px; height:28px; border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.18); transition:left .2s ease; }
+    .qr-switch.on { background:linear-gradient(135deg,#FFB03A,#EA580C); }
+    .qr-switch.on i { left:28px; }
+    .qr-range { width:100%; accent-color:#F97316; min-height:44px; }
+    .qr-preview { background:#FFF8EE; border-radius:18px; padding:16px; text-align:center; margin-top:10px; }
+    .qr-preview .qr-ayat-ar { font-size:var(--qr-ar); }
+    .qr-toast { position:absolute; left:50%; transform:translateX(-50%) translateY(16px); bottom:calc(92px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:90; background:#1F2937; color:#fff; font-weight:700; font-size:14px; line-height:1.45; border-radius:999px; padding:12px 20px; max-width:min(88%,420px); text-align:center; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; box-shadow:0 14px 30px rgba(0,0,0,.25); }
+    .qr-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    .qr-empty { text-align:center; color:#6B7280; font-size:14.5px; line-height:1.6; padding:18px 10px; }
+    /* Penampilan Gelap dan Malam: permukaan utama dan modul
+       rencana; navbar oranye tetap. */
+    #phoneA.qr-gelap, #phoneA.qr-malam { --ink:#F3F4F6; }
+    #phoneA.qr-gelap.screen { background:linear-gradient(180deg,#171C26,#10141D 60%,#0D1119); }
+    #phoneA.qr-malam.screen { background:linear-gradient(180deg,#241B4D,#171233 58%,#120E2A); }
+    #phoneA.qr-gelap .card, #phoneA.qr-malam .card,
+    #phoneA.qr-gelap .qr-card, #phoneA.qr-malam .qr-card,
+    #phoneA.qr-gelap .qr-ayat-card, #phoneA.qr-malam .qr-ayat-card,
+    #phoneA.qr-gelap .qr-result, #phoneA.qr-malam .qr-result,
+    #phoneA.qr-gelap .qr-opt, #phoneA.qr-malam .qr-opt { background:#1E2432; box-shadow:0 10px 28px rgba(0,0,0,.35); }
+    #phoneA.qr-malam .card, #phoneA.qr-malam .qr-card, #phoneA.qr-malam .qr-ayat-card,
+    #phoneA.qr-malam .qr-result, #phoneA.qr-malam .qr-opt { background:#221A45; }
+    #phoneA.qr-gelap .qr-card h3, #phoneA.qr-malam .qr-card h3,
+    #phoneA.qr-gelap .qr-head h2, #phoneA.qr-malam .qr-head h2,
+    #phoneA.qr-gelap .qr-ob h2, #phoneA.qr-malam .qr-ob h2,
+    #phoneA.qr-gelap .qr-ayat-ar, #phoneA.qr-malam .qr-ayat-ar,
+    #phoneA.qr-gelap .qr-stat b, #phoneA.qr-malam .qr-stat b,
+    #phoneA.qr-gelap .qr-menu-btn b, #phoneA.qr-malam .qr-menu-btn b,
+    #phoneA.qr-gelap .qr-chal b, #phoneA.qr-malam .qr-chal b,
+    #phoneA.qr-gelap .qr-opt b, #phoneA.qr-malam .qr-opt b,
+    #phoneA.qr-gelap .qr-set-row b, #phoneA.qr-malam .qr-set-row b,
+    #phoneA.qr-gelap .scr-title, #phoneA.qr-malam .scr-title { color:#F8FAFC; }
+    #phoneA.qr-gelap .qr-sub, #phoneA.qr-malam .qr-sub,
+    #phoneA.qr-gelap .qr-ayat-id, #phoneA.qr-malam .qr-ayat-id,
+    #phoneA.qr-gelap .qr-result span, #phoneA.qr-malam .qr-result span { color:#C7CEDD; }
+    #phoneA.qr-gelap .qr-stat, #phoneA.qr-malam .qr-stat,
+    #phoneA.qr-gelap .qr-menu-btn, #phoneA.qr-malam .qr-menu-btn,
+    #phoneA.qr-gelap .qr-chal, #phoneA.qr-malam .qr-chal,
+    #phoneA.qr-gelap .qr-preview, #phoneA.qr-malam .qr-preview,
+    #phoneA.qr-gelap .qr-note, #phoneA.qr-malam .qr-note { background:rgba(255,255,255,.07); }
+    #phoneA.qr-gelap .qr-note, #phoneA.qr-malam .qr-note { color:#F5D9B8; }
+    #phoneA.qr-gelap .qr-reader-bar, #phoneA.qr-gelap .qr-ob-foot { background:linear-gradient(180deg,rgba(13,17,25,0),#0D1119 36%); }
+    #phoneA.qr-malam .qr-reader-bar, #phoneA.qr-malam .qr-ob-foot { background:linear-gradient(180deg,rgba(18,14,42,0),#120E2A 36%); }
+    #phoneA.qr-gelap .qr-bismillah, #phoneA.qr-malam .qr-bismillah { color:#FFB03A; }
+    #phoneA.qr-gelap .qr-input, #phoneA.qr-malam .qr-input,
+    #phoneA.qr-gelap .qr-textarea, #phoneA.qr-malam .qr-textarea { background:#1E2432; color:#F8FAFC; border-color:#39415A; }
+    @media (max-width:380px) {
+      .qr-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .qr-target-num { font-size:29px; }
+      .qr-day i { width:31px; height:31px; }
+      .qr-reader-bar .qr-prevnext { font-size:13.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .qr-fill, .qr-ob-prog i, .qr-switch i, .qr-toast { transition:none; }
+      .qr-float.go { animation:none; opacity:0; }
+    }
+    </style>
+    <script>
+    /* ============================================================
+       RENCANA HARIAN QURRA (v137)
+       Adaptasi pola Quranly untuk anak, bukan salinan merek,
+       teks, atau angkanya. Semua angka dari data nyata anak di
+       perangkat ini: target ayat harian, catatan ayat selesai,
+       pahala hitungan huruf (1 huruf = 10, hadis Tirmidzi),
+       streak yang sudah ada, dan progres surah yang sudah ada.
+       Jalur hafalan harian dan Qur'an bebas dipisah jelas:
+       membaca bebas tidak mengubah target harian.
+       Data belajar lama tidak dihapus dan tidak diubah bentuknya;
+       modul ini hanya menambah kunci qurra-rencana-v1 per anak
+       dan, saat target harian tercapai, mencatat hari ini ke
+       catatan streak yang sama seperti aktivitas belajar lain.
+       ============================================================ */
+    (function(){
+      "use strict";
+      var phoneA = document.getElementById("phoneA");
+      var scrollA = document.getElementById("scrollA");
+      if(!phoneA || !scrollA){ return; }
+      function $(s, r){ return (r || document).querySelector(s); }
+      function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+      function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      function pad3(n){ var s = String(n); while(s.length < 3){ s = "0" + s; } return s; }
+      function fmtNum(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+      function fmtDur(sec){
+        sec = Math.max(0, Math.round(sec));
+        if(sec < 60){ return sec + " dtk"; }
+        var m = Math.floor(sec / 60);
+        if(m < 60){ return m + " mnt"; }
+        return Math.floor(m / 60) + " jam " + (m % 60) + " mnt";
+      }
+      function fmtClock(sec){
+        sec = Math.max(0, Math.floor(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      var SURAH_NAMES = ["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus","Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Gafir","Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jasiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadalah","Al-Hasyr","Al-Mumtahanah","As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Tagabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddassir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi'at","'Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Gasyiyah","Al-Fajr","Al-Balad","Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat","Al-Qari'ah","At-Takasur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kautsar","Al-Kafirun","An-Nasr","Al-Lahab","Al-Ikhlas","Al-Falaq","An-Nas"];
+      var SURAH_AYAT = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+      var AYAH_OFFSET = [0];
+      (function(){ var run = 0; for(var i = 0; i < 114; i++){ AYAH_OFFSET.push(run); run += SURAH_AYAT[i]; } })();
+      var QARI = {
+        minshawi:{ label:"Suara Anak", desc:"Suara anak ayat per ayat, enak diikuti. Untuk surah selain Al-Ikhlas, Al-Falaq, dan An-Nas memakai murattal Minshawi.", folder:"minshawi", ed:"ar.minshawi" },
+        husary:{ label:"Al-Husary Muallim", desc:"Guru anak-anak, pelan ayat per ayat.", folder:"husary", ed:"ar.husary" },
+        alafasy:{ label:"Mishary Rashid Alafasy", desc:"Murattal merdu dan tenang, ayat per ayat.", folder:"alafasy", ed:"ar.alafasy" }
+      };
+
+      /* ---------- penyimpanan per anak (pola kunci yang sama) ---------- */
+      function lsGet(key, fallback){
+        try { var v = JSON.parse(window.localStorage.getItem(key) || "null"); return (v === null || v === undefined) ? fallback : v; }
+        catch(e){ return fallback; }
+      }
+      function lsSet(key, val){
+        try { window.localStorage.setItem(key, JSON.stringify(val)); return true; } catch(e){ return false; }
+      }
+      function childrenData(){
+        var d = lsGet("qurra-anak-v1", null);
+        if(d && d.list && d.list.length){ return d; }
+        return { activeId:"anak-1", list:[{ id:"anak-1", name:"Zahra", surahDone:{}, surahProgress:{} }] };
+      }
+      function activeChild(){
+        var d = childrenData();
+        for(var i = 0; i < d.list.length; i++){ if(d.list[i].id === d.activeId){ return d.list[i]; } }
+        return d.list[0];
+      }
+      function childKey(base){
+        var d = childrenData();
+        return d.activeId === d.list[0].id ? base : base + "-" + d.activeId;
+      }
+      var PLAN_KEY = "qurra-rencana-v1";
+      var plan = null;
+      function planDefaults(){
+        return {
+          target:5, qari:"minshawi", speed:1,
+          showPahala:true, showTerjemah:true,
+          fontAr:32, fontId:15, jam:"19:30", pengingat:true,
+          streakGoal:7, tema:"terang",
+          onboardDone:false, answers:{},
+          pos:{ s:112, a:1 },
+          days:{}, night:{}, notes:{}, notifiedDay:""
+        };
+      }
+      function loadPlan(){
+        var saved = lsGet(childKey(PLAN_KEY), null);
+        plan = planDefaults();
+        if(saved && typeof saved === "object"){
+          Object.keys(plan).forEach(function(k){ if(saved[k] !== undefined){ plan[k] = saved[k]; } });
+        }
+        if([1,3,5,10].indexOf(plan.target) === -1){ plan.target = 5; }
+        if(!QARI[plan.qari]){ plan.qari = "minshawi"; }
+        if(!plan.pos || !(plan.pos.s >= 1 && plan.pos.s <= 114)){ plan.pos = { s:112, a:1 }; }
+        plan.pos.a = Math.min(Math.max(1, plan.pos.a | 0 || 1), SURAH_AYAT[plan.pos.s - 1]);
+        return plan;
+      }
+      function savePlan(){ lsSet(childKey(PLAN_KEY), plan); }
+      loadPlan();
+
+      function dayKey(d){
+        d = d || new Date();
+        var m = d.getMonth() + 1, t = d.getDate();
+        return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (t < 10 ? "0" : "") + t;
+      }
+      function dayLog(key){
+        key = key || dayKey();
+        if(!plan.days[key]){ plan.days[key] = { ayat:0, pahala:0, detik:0 }; }
+        return plan.days[key];
+      }
+      function todayLog(){ return dayLog(dayKey()); }
+      function streakDays(){
+        var d = lsGet(childKey("qurra-streak-v1"), { days:[] });
+        return (d && Array.isArray(d.days)) ? d.days : [];
+      }
+      function markStreakToday(){
+        var key = childKey("qurra-streak-v1");
+        var d = lsGet(key, { days:[], claims:[] });
+        if(!d || typeof d !== "object"){ d = { days:[], claims:[] }; }
+        if(!Array.isArray(d.days)){ d.days = []; }
+        if(!Array.isArray(d.claims)){ d.claims = []; }
+        if(d.days.indexOf(dayKey()) === -1){
+          d.days.push(dayKey()); d.days.sort();
+          lsSet(key, d);
+        }
+      }
+      function surahPct(n){
+        var ch = activeChild();
+        if(ch.surahDone && ch.surahDone[n]){ return 100; }
+        var p = (ch.surahProgress && ch.surahProgress[n]) || 0;
+        return Math.min(100, Math.max(0, p | 0));
+      }
+      function readLogPages(){
+        var rl = lsGet(childKey("qurra-read-log"), { days:{}, pages:{} });
+        if(!rl || typeof rl !== "object"){ rl = { days:{}, pages:{} }; }
+        return rl;
+      }
+      function ayahMarks(){
+        var m = lsGet(childKey("qurra-ayah-marks"), { bmk:[], hl:[] });
+        if(!m || typeof m !== "object"){ m = { bmk:[], hl:[] }; }
+        if(!Array.isArray(m.bmk)){ m.bmk = []; }
+        if(!Array.isArray(m.hl)){ m.hl = []; }
+        return m;
+      }
+      function toggleBookmark(s, a){
+        var m = ayahMarks(), k = s + ":" + a, i = m.bmk.indexOf(k);
+        if(i === -1){ m.bmk.push(k); } else { m.bmk.splice(i, 1); }
+        lsSet(childKey("qurra-ayah-marks"), m);
+        return i === -1;
+      }
+
+      /* ---------- toast kecil modul ini ---------- */
+      var toastEl = document.createElement("div");
+      toastEl.className = "qr-toast";
+      toastEl.setAttribute("role", "status");
+      phoneA.appendChild(toastEl);
+      var toastTimer = null;
+      function toast(msg){
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if(toastTimer){ clearTimeout(toastTimer); }
+        toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+      }
+
+      /* ---------- navigasi: pakai showView aplikasi ---------- */
+      var NAV_KEEP = { jelajah:1, tantangan:1 };
+      function go(name){
+        stopReaderTimer();
+        if(typeof window.__showView === "function"){ window.__showView(name); }
+        else {
+          $$(".view", scrollA).forEach(function(v){ v.classList.toggle("on", v.getAttribute("data-view") === name); });
+        }
+        var nav = document.getElementById("mainNav");
+        if(nav && NAV_KEEP[name]){
+          nav.style.display = "flex";
+          $$(".bottomnav button", phoneA).forEach(function(b){
+            b.classList.toggle("on", b.getAttribute("data-goto") === "home");
+          });
+        }
+        scrollA.scrollTop = 0;
+        if(name === "home"){ renderHome(); }
+        if(name === "tantangan"){ renderTantangan(); }
+        if(name === "jelajah"){ renderJelajahLists(); }
+      }
+
+      /* ---------- data ayat dari berkas surah aplikasi ---------- */
+      var surahCache = {};
+      var surahWaiters = {};
+      function loadSurah(n, done){
+        if(surahCache[n]){ done(surahCache[n]); return; }
+        if(surahWaiters[n]){ surahWaiters[n].push(done); return; }
+        surahWaiters[n] = [done];
+        fetch("assets/quran/" + pad3(n) + ".json", { cache:"force-cache" })
+          .then(function(r){ if(!r.ok){ throw new Error(r.status); } return r.json(); })
+          .then(function(d){ finish(d); })
+          .catch(function(){
+            fetch("https://api.quran.com/api/v4/verses/by_chapter/" + n + "?translations=33&fields=text_uthmani&per_page=300")
+              .then(function(r){ if(!r.ok){ throw new Error(r.status); } return r.json(); })
+              .then(function(d){
+                var ta = document.createElement("textarea");
+                var ayat = (d.verses || []).map(function(v){
+                  var tr = (v.translations && v.translations[0] && v.translations[0].text) || "";
+                  ta.innerHTML = String(tr).replace(/<sup[^>]*>[\s\S]*?<\/sup>/g, "").replace(/<[^>]*>/g, "");
+                  return [v.text_uthmani || "", ta.value];
+                });
+                finish({ n:n, page:0, ayat:ayat });
+              })
+              .catch(function(){ finish(null); });
+          });
+        function finish(d){
+          if(d && d.ayat && d.ayat.length){ surahCache[n] = d; }
+          var ws = surahWaiters[n] || [];
+          surahWaiters[n] = null;
+          ws.forEach(function(cb){ cb(surahCache[n] || null); });
+        }
+      }
+      function hurufCount(ar){
+        var clean = String(ar || "").replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, "");
+        var m = clean.match(/[\u0621-\u064A\u0671]/g);
+        return m ? m.length : 0;
+      }
+      function stripAr(s){
+        return String(s || "").replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, "")
+          .replace(/[ٱإأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+      }
+
+      /* ============================================================
+         BERANDA SATU FOKUS: target harian + streak sepekan,
+         lanjut hafalan, bacaan malam anak, statistik, surah
+         populer anak, dan pintu jelajah. Disisipkan sesudah
+         kepala Beranda yang sudah ada; peta hafalan tetap di
+         bawahnya seperti sebelumnya.
+         ============================================================ */
+      var homeBlock = document.createElement("div");
+      homeBlock.className = "qr-block";
+      homeBlock.id = "qrHome";
+      homeBlock.innerHTML =
+        '<section class="qr-card" aria-label="Target hafalan harian">'
+        + '<div class="qr-row"><div class="qr-grow"><h3>Target Hafalan Hari Ini</h3>'
+        + '<p class="qr-sub" id="qrTargetSub">Sedikit tapi rutin, itu yang paling dicintai Allah.</p></div>'
+        + '<div class="qr-target-num" id="qrTargetNum">0/5</div></div>'
+        + '<div class="qr-track" style="margin-top:14px" role="progressbar" aria-label="Progres target harian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qrTargetTrack"><div class="qr-fill" id="qrTargetFill" style="width:0%"></div></div>'
+        + '<div class="qr-week" id="qrWeek" aria-label="Hari belajar sepekan terakhir"></div>'
+        + '<p class="qr-sub" id="qrWeekLbl" style="margin-top:10px"></p>'
+        + '<div class="qr-note" id="qrBelumNote" hidden>Kamu belum hafalan hari ini. Yuk mulai dari satu ayat saja, pelan-pelan ya.</div>'
+        + '<div class="qr-chips" style="margin-top:14px" role="group" aria-label="Pilih target ayat per hari" id="qrTargetChips"></div>'
+        + '</section>'
+        + '<section class="qr-card" aria-label="Lanjut hafalan harian">'
+        + '<h3>Lanjut Hafalan</h3><p class="qr-sub" id="qrLanjutSub"></p>'
+        + '<p style="margin:12px 0 4px;font-size:21px;font-weight:800;color:#1F2937" id="qrLanjutTitle"></p>'
+        + '<p class="qr-sub" id="qrLanjutMeta"></p>'
+        + '<div class="qr-track" style="margin:12px 0 16px"><div class="qr-fill" id="qrLanjutFill" style="width:0%"></div></div>'
+        + '<button type="button" class="qr-btn qr-btn-main qr-btn-block" id="qrLanjutBtn">Mulai Hafalan Hari Ini</button>'
+        + '<p class="qr-sub" style="margin-top:10px;text-align:center">Ini jalur hafalan harianmu. Tab Qur&rsquo;an di bawah bebas dibaca dan tidak mengubah target ini.</p>'
+        + '</section>'
+        + '<section class="qr-card qr-night" aria-label="Bacaan malam sebelum tidur">'
+        + '<div class="qr-row"><div class="qr-grow"><h3>Bacaan Malam</h3>'
+        + '<p class="qr-sub">Rangkaian ayat pendek sebelum tidur, dibaca pelan-pelan bersama Ayah dan Bunda.</p></div>'
+        + '<div class="qr-target-num" id="qrNightNum" style="color:#FFD166">0/16</div></div>'
+        + '<div class="qr-track" style="margin-top:14px"><div class="qr-fill" id="qrNightFill" style="width:0%"></div></div>'
+        + '<div class="qr-chips" style="margin-top:14px" role="group" aria-label="Pilih paket bacaan malam">'
+        + '<button type="button" class="qr-chip on" data-qr-night="ringan">Paket Ringan · 16 ayat</button>'
+        + '<button type="button" class="qr-chip" data-qr-night="lengkap">Paket Lengkap · 48 ayat</button></div>'
+        + '<p class="qr-sub" id="qrNightDesc" style="margin-top:10px"></p>'
+        + '<button type="button" class="qr-btn qr-btn-main qr-btn-block" id="qrNightBtn" style="margin-top:14px">Mulai Bacaan Malam</button>'
+        + '</section>'
+        + '<section class="qr-card" aria-label="Statistik hafalan">'
+        + '<h3>Statistikku</h3>'
+        + '<div class="qr-tabs" style="margin-top:12px" role="group" aria-label="Rentang statistik" id="qrStatTabs">'
+        + '<button type="button" data-qr-stat="hari" class="on">Hari ini</button>'
+        + '<button type="button" data-qr-stat="minggu">Minggu</button>'
+        + '<button type="button" data-qr-stat="semua">Semua</button></div>'
+        + '<div class="qr-stats" id="qrStats"></div>'
+        + '<p class="qr-sub" style="margin-top:12px" id="qrStatNote"></p>'
+        + '</section>'
+        + '<section class="qr-card" aria-label="Surah populer anak">'
+        + '<h3>Surah Kesayangan Anak</h3><p class="qr-sub">Ketuk untuk membaca bebas. Target harianmu tidak berubah.</p>'
+        + '<div class="qr-chips" style="margin-top:14px" id="qrPopuler"></div>'
+        + '</section>'
+        + '<section class="qr-card" aria-label="Jelajah Qurra">'
+        + '<h3>Jelajah</h3><p class="qr-sub">Cari ayat, temukan permata hati, dan selesaikan tantangan bertahap.</p>'
+        + '<div class="qr-grid2" style="margin-top:14px">'
+        + '<button type="button" class="qr-menu-btn" id="qrGoCari"><b>Cari Qur&rsquo;an</b><span>Cari kata di terjemahan atau ayat</span></button>'
+        + '<button type="button" class="qr-menu-btn" id="qrGoPermata"><b>Permata Hati</b><span>Ayat untuk sabar, syukur, berani, dan lainnya</span></button>'
+        + '<button type="button" class="qr-menu-btn" id="qrGoTantangan"><b>Tantangan Bertahap</b><span>Empat tahap berlencana: Alif, Lam, Mim, Waw</span></button>'
+        + '<button type="button" class="qr-menu-btn" id="qrGoMushaf"><b>Mushaf per Halaman</b><span>Lompat ke halaman mushaf 1 sampai 604</span></button>'
+        + '</div></section>';
+      var homeSticky = document.getElementById("homeSticky");
+      if(homeSticky && homeSticky.parentNode){
+        homeSticky.parentNode.insertBefore(homeBlock, homeSticky.nextSibling);
+      }
+
+      /* Keterangan dua jalur di tab Qur'an bebas yang sudah ada. */
+      (function(){
+        var surahPad = $('.view[data-view="surah"] .pad');
+        if(!surahPad || document.getElementById("qrBebasNote")){ return; }
+        var note = document.createElement("div");
+        note.className = "qr-note";
+        note.id = "qrBebasNote";
+        note.style.margin = "0 0 14px";
+        note.textContent = "Ini Qur'an bebasmu. Membaca di sini tidak mengubah target hafalan harianmu, jadi bacalah surah apa pun yang kamu suka.";
+        var head = surahPad.querySelector(".q-head");
+        if(head && head.nextSibling){ surahPad.insertBefore(note, head.nextSibling); }
+        else { surahPad.insertBefore(note, surahPad.firstChild); }
+      })();
+
+      var statRange = "hari";
+      var nightPaket = "ringan";
+      var NIGHT = {
+        ringan:{ label:"Paket Ringan", desc:"Al-Ikhlas, Al-Falaq, An-Nas, lalu Ayat Kursi. Ringan untuk sebelum tidur.", list:null },
+        lengkap:{ label:"Paket Lengkap", desc:"Tiga Qul, Ayat Kursi, Al-Baqarah 285-286, lalu Al-Mulk 1-30. Untuk anak yang lebih besar.", list:null }
+      };
+      function rangeList(s, a1, a2){ var out = []; for(var a = a1; a <= a2; a++){ out.push({ s:s, a:a }); } return out; }
+      NIGHT.ringan.list = rangeList(112,1,4).concat(rangeList(113,1,5), rangeList(114,1,6), [{ s:2, a:255 }]);
+      NIGHT.lengkap.list = NIGHT.ringan.list.concat([{ s:2, a:285 }, { s:2, a:286 }], rangeList(67,1,30));
+      function nightDoneKeys(paket){
+        var rec = plan.night[dayKey()];
+        if(!rec || rec.paket !== paket || !Array.isArray(rec.done)){ return []; }
+        return rec.done;
+      }
+
+      var POPULER = [1, 112, 113, 114, 67, 36, 18, 55, 56, 78];
+      (function(){
+        var host = $("#qrPopuler");
+        if(!host){ return; }
+        host.innerHTML = POPULER.map(function(n){
+          return '<button type="button" class="qr-chip" data-qr-pop="' + n + '">' + esc(SURAH_NAMES[n - 1]) + '</button>';
+        }).join("");
+        $$("[data-qr-pop]", host).forEach(function(b){
+          b.addEventListener("click", function(){
+            openReader({ mode:"bebas", list:rangeList(Number(b.getAttribute("data-qr-pop")), 1, SURAH_AYAT[Number(b.getAttribute("data-qr-pop")) - 1]), idx:0, title:"Baca Bebas", returnTo:"home" });
+          });
+        });
+      })();
+
+      function statsFor(range){
+        var ayat = 0, pahala = 0, detik = 0, halaman = 0;
+        var rl = readLogPages();
+        var keys = Object.keys(plan.days);
+        var now = new Date();
+        function inRange(key){
+          if(range === "semua"){ return true; }
+          if(range === "hari"){ return key === dayKey(now); }
+          var p = key.split("-");
+          var d = new Date(+p[0], +p[1] - 1, +p[2]);
+          var diff = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - d) / 86400000);
+          return diff >= 0 && diff < 7;
+        }
+        keys.forEach(function(k){
+          if(!inRange(k)){ return; }
+          var d = plan.days[k] || {};
+          ayat += d.ayat | 0; pahala += d.pahala | 0; detik += d.detik | 0;
+        });
+        if(range === "semua"){
+          halaman = Object.keys(rl.pages || {}).length;
+        } else {
+          Object.keys(rl.days || {}).forEach(function(k){
+            var p = k.split("-");
+            var norm = p[0] + "-" + (p[1].length < 2 ? "0" : "") + p[1] + "-" + (p[2].length < 2 ? "0" : "") + p[2];
+            if(inRange(norm)){ halaman += (rl.days[k] || []).length; }
+          });
+        }
+        return { ayat:ayat, pahala:pahala, detik:detik, halaman:halaman };
+      }
+
+      function renderHome(){
+        loadPlan();
+        var ch = activeChild();
+        var t = todayLog();
+        var done = Math.min(t.ayat, plan.target);
+        var num = $("#qrTargetNum");
+        if(num){ num.textContent = t.ayat + "/" + plan.target; }
+        var fill = $("#qrTargetFill");
+        if(fill){ fill.style.width = Math.min(100, Math.round(t.ayat / plan.target * 100)) + "%"; }
+        var track = $("#qrTargetTrack");
+        if(track){ track.setAttribute("aria-valuenow", Math.min(100, Math.round(t.ayat / plan.target * 100))); }
+        var sub = $("#qrTargetSub");
+        if(sub){
+          sub.textContent = t.ayat >= plan.target
+            ? "Masya Allah, target hari ini tercapai. Boleh lanjut bonus kalau masih semangat."
+            : "Sedikit tapi rutin, itu yang paling dicintai Allah. Kurang " + (plan.target - t.ayat) + " ayat lagi hari ini.";
+        }
+        var belum = $("#qrBelumNote");
+        if(belum){ belum.hidden = t.ayat > 0; }
+        /* Lingkaran hari sepekan terakhir dari catatan streak
+           dan catatan hafalan harian yang nyata. */
+        var week = $("#qrWeek");
+        if(week){
+          var sDays = streakDays();
+          var initials = ["M", "S", "S", "R", "K", "J", "S"];
+          var names = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+          var html = "", count = 0;
+          for(var i = 6; i >= 0; i--){
+            var d = new Date(); d.setDate(d.getDate() - i);
+            var k = dayKey(d);
+            var isDone = sDays.indexOf(k) !== -1 || (plan.days[k] && plan.days[k].ayat > 0);
+            if(isDone){ count++; }
+            html += '<div class="qr-day' + (isDone ? " done" : "") + (i === 0 ? " today" : "") + '"><i>' + (isDone ? "✓" : initials[d.getDay()]) + '</i><span>' + names[d.getDay()] + '</span></div>';
+          }
+          week.innerHTML = html;
+          var wl = $("#qrWeekLbl");
+          if(wl){ wl.textContent = count + " dari 7 hari terakhir kamu belajar. Target streak pertamamu " + plan.streakGoal + " hari beruntun."; }
+        }
+        var chips = $("#qrTargetChips");
+        if(chips){
+          chips.innerHTML = [1, 3, 5, 10].map(function(n){
+            return '<button type="button" class="qr-chip' + (plan.target === n ? " on" : "") + '" data-qr-target="' + n + '">' + n + ' ayat/hari</button>';
+          }).join("");
+          $$("[data-qr-target]", chips).forEach(function(b){
+            b.addEventListener("click", function(){
+              plan.target = Number(b.getAttribute("data-qr-target"));
+              savePlan(); renderHome(); renderSettings();
+              toast("Target harianmu sekarang " + plan.target + " ayat.");
+            });
+          });
+        }
+        /* Lanjut hafalan dari posisi terakhir jalur harian. */
+        var pos = plan.pos;
+        var pct = surahPct(pos.s);
+        var lt = $("#qrLanjutTitle"), lm = $("#qrLanjutMeta"), ls = $("#qrLanjutSub"), lf = $("#qrLanjutFill"), lb = $("#qrLanjutBtn");
+        if(lt){ lt.textContent = SURAH_NAMES[pos.s - 1] + " · Ayat " + pos.a; }
+        if(ls){ ls.textContent = "Halo " + (ch.name || "teman kecil") + ", ini posisi terakhir hafalan harianmu."; }
+        if(lm){
+          lm.textContent = "Surah " + pos.s + " · " + SURAH_AYAT[pos.s - 1] + " ayat"
+            + " · progres hafalan surah ini " + pct + "%"
+            + (pct >= 100 ? " · sudah tuntas, boleh diulang" : (pct > 0 ? "" : " · belum mulai dihafal"))
+            + " · sisa " + (SURAH_AYAT[pos.s - 1] - pos.a + 1) + " ayat di surah ini";
+        }
+        if(lf){ lf.style.width = pct + "%"; }
+        if(lb){ lb.textContent = t.ayat >= plan.target ? "Lanjut Bonus Hafalan" : (t.ayat > 0 ? "Lanjut Hafalan Hari Ini" : "Mulai Hafalan Hari Ini"); }
+        /* Bacaan malam */
+        var list = NIGHT[nightPaket].list;
+        var nd = nightDoneKeys(nightPaket).length;
+        var nn = $("#qrNightNum"), nf = $("#qrNightFill"), ndesc = $("#qrNightDesc"), nbtn = $("#qrNightBtn");
+        if(nn){ nn.textContent = nd + "/" + list.length; }
+        if(nf){ nf.style.width = Math.round(nd / list.length * 100) + "%"; }
+        if(ndesc){ ndesc.textContent = NIGHT[nightPaket].desc + (nd >= list.length ? " Malam ini sudah selesai, masya Allah." : (nd > 0 ? " Sudah " + nd + " ayat malam ini, lanjutkan ya." : "")); }
+        if(nbtn){ nbtn.textContent = nd >= list.length ? "Ulangi Bacaan Malam" : (nd > 0 ? "Lanjut Bacaan Malam" : "Mulai Bacaan Malam"); }
+        $$("[data-qr-night]").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-qr-night") === nightPaket);
+        });
+        /* Statistik */
+        $$("#qrStatTabs button").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-qr-stat") === statRange);
+        });
+        var st = statsFor(statRange);
+        var host = $("#qrStats");
+        if(host){
+          var cells = [];
+          if(plan.showPahala){ cells.push({ v:fmtNum(st.pahala), l:"Pahala" }); }
+          cells.push({ v:fmtNum(st.ayat), l:"Ayat selesai" });
+          cells.push({ v:fmtDur(st.detik), l:"Waktu mengaji" });
+          cells.push({ v:fmtNum(st.halaman), l:"Halaman mushaf" });
+          host.style.gridTemplateColumns = "repeat(" + cells.length + ",minmax(0,1fr))";
+          host.innerHTML = cells.map(function(c){
+            return '<div class="qr-stat"><b>' + esc(c.v) + '</b><span>' + esc(c.l) + '</span></div>';
+          }).join("");
+        }
+        var sn = $("#qrStatNote");
+        if(sn){
+          sn.textContent = plan.showPahala
+            ? "Pahala dihitung jujur dari huruf ayat yang kamu selesaikan: satu huruf sepuluh pahala."
+            : "Angka pahala sedang disembunyikan. Nyalakan lagi di Pengaturan bila mau melihatnya.";
+        }
+      }
+      $$("#qrStatTabs button").forEach(function(b){
+        b.addEventListener("click", function(){ statRange = b.getAttribute("data-qr-stat"); renderHome(); });
+      });
+      $$("[data-qr-night]").forEach(function(b){
+        b.addEventListener("click", function(){ nightPaket = b.getAttribute("data-qr-night"); renderHome(); });
+      });
+      var lanjutBtn = $("#qrLanjutBtn");
+      if(lanjutBtn){ lanjutBtn.addEventListener("click", function(){ startHarian(); }); }
+      var nightBtn = $("#qrNightBtn");
+      if(nightBtn){ nightBtn.addEventListener("click", function(){ startNight(nightPaket); }); }
+      [["#qrGoCari", "cari"], ["#qrGoPermata", "permata"], ["#qrGoMushaf", "mushaf"]].forEach(function(pair){
+        var b = $(pair[0]);
+        if(b){ b.addEventListener("click", function(){ go("jelajah"); jelajahTab(pair[1]); }); }
+      });
+      var goTantangan = $("#qrGoTantangan");
+      if(goTantangan){ goTantangan.addEventListener("click", function(){ go("tantangan"); }); }
+
+      /* ============================================================
+         LAYAR BACA / HAFAL: kepala surah dan ayat, pil statistik
+         sesi, batang progres, kartu ayat putih, aksi qari,
+         penanda, nota, bagikan, dan bilah bawah
+         Sebelumnya - Selesai - Berikutnya.
+         ============================================================ */
+      var readerView = document.createElement("div");
+      readerView.className = "view";
+      readerView.setAttribute("data-view", "baca-harian");
+      readerView.innerHTML =
+        '<div class="pad pad-nav">'
+        + '<div class="qr-head"><button type="button" class="qr-back" id="qrReaderBack" aria-label="Kembali">‹</button>'
+        + '<div class="qr-grow"><h2 id="qrReaderTitle">Hafalan Harian</h2><p class="qr-sub" id="qrReaderSub"></p></div></div>'
+        + '<div class="qr-pills" id="qrReaderPills"></div>'
+        + '<div class="qr-track" style="margin-bottom:16px" role="progressbar" aria-label="Progres sesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qrReaderTrack"><div class="qr-fill" id="qrReaderFill" style="width:0%"></div></div>'
+        + '<section class="qr-ayat-card" aria-label="Ayat yang dibaca">'
+        + '<div class="qr-float" id="qrFloat"></div>'
+        + '<p class="qr-bismillah" id="qrBismillah" lang="ar" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>'
+        + '<p class="qr-ayat-ar" id="qrAyatAr" lang="ar">Sebentar ya…</p>'
+        + '<p class="qr-ayat-id" id="qrAyatId"></p>'
+        + '<p class="qr-ayat-ref" id="qrAyatRef"></p>'
+        + '<div class="qr-actions">'
+        + '<button type="button" class="qr-act" id="qrPlay">▶ Dengar qari</button>'
+        + '<button type="button" class="qr-act" id="qrRepeat">↺ Ulangi</button>'
+        + '<button type="button" class="qr-act" id="qrBookmark" aria-pressed="false">Penanda</button>'
+        + '<button type="button" class="qr-act" id="qrNoteBtn">Nota</button>'
+        + '<button type="button" class="qr-act" id="qrShare">Bagikan</button>'
+        + '</div>'
+        + '<div id="qrNoteBox" hidden style="margin-top:16px;text-align:left">'
+        + '<label for="qrNoteText" style="font-weight:800;font-size:14px;color:#9A3412">Notaku untuk ayat ini</label>'
+        + '<textarea class="qr-textarea" id="qrNoteText" style="margin-top:8px" placeholder="Tulis hal yang kamu ingat dari ayat ini…"></textarea>'
+        + '<button type="button" class="qr-btn qr-btn-soft qr-btn-block" id="qrNoteSave" style="margin-top:10px">Simpan Nota</button></div>'
+        + '</section>'
+        + '<div class="qr-note" id="qrReaderNote"></div>'
+        + '<div class="qr-reader-bar">'
+        + '<button type="button" class="qr-btn qr-btn-ghost qr-prevnext" id="qrPrev">‹ Sebelumnya</button>'
+        + '<button type="button" class="qr-btn qr-btn-main qr-done" id="qrDone">Selesai</button>'
+        + '<button type="button" class="qr-btn qr-btn-ghost qr-prevnext" id="qrNext">Berikutnya ›</button>'
+        + '</div></div>';
+      scrollA.appendChild(readerView);
+
+      var reader = null; /* {mode,list,idx,title,returnTo,sessionAyat,sessionPahala,seconds,doneSet} */
+      var readerAudio = new Audio();
+      readerAudio.preload = "auto";
+      var readerTimer = null;
+      function stopReaderTimer(){
+        if(readerTimer){ clearInterval(readerTimer); readerTimer = null; }
+        if(reader && !readerAudio.paused){ readerAudio.pause(); }
+      }
+      function readerCounted(){ return reader && reader.mode !== "bebas"; }
+      function startReaderTimer(){
+        stopReaderTimer();
+        readerTimer = setInterval(function(){
+          if(!reader){ return; }
+          reader.seconds++;
+          if(readerCounted()){
+            var d = todayLog(); d.detik++;
+            if(reader.seconds % 5 === 0){ savePlan(); }
+          }
+          renderReaderPills();
+        }, 1000);
+      }
+      function nextPos(s, a){
+        if(a < SURAH_AYAT[s - 1]){ return { s:s, a:a + 1 }; }
+        return { s: s >= 114 ? 1 : s + 1, a:1 };
+      }
+      function startHarian(){
+        loadPlan();
+        var t = todayLog();
+        var sisa = Math.max(1, plan.target - t.ayat);
+        var list = [], cur = { s:plan.pos.s, a:plan.pos.a };
+        for(var i = 0; i < sisa; i++){ list.push({ s:cur.s, a:cur.a }); cur = nextPos(cur.s, cur.a); }
+        openReader({ mode:"harian", list:list, idx:0, title:"Hafalan Harian", returnTo:"home" });
+      }
+      function startNight(paket){
+        loadPlan();
+        var list = NIGHT[paket].list.slice();
+        var done = nightDoneKeys(paket);
+        var idx = 0;
+        while(idx < list.length && done.indexOf(list[idx].s + ":" + list[idx].a) !== -1){ idx++; }
+        if(idx >= list.length){ idx = 0; }
+        openReader({ mode:"malam", paket:paket, list:list, idx:idx, title:"Bacaan Malam · " + NIGHT[paket].label, returnTo:"home" });
+      }
+      function openReader(opts){
+        loadPlan();
+        reader = {
+          mode:opts.mode, paket:opts.paket || "", list:opts.list, idx:opts.idx || 0,
+          title:opts.title, returnTo:opts.returnTo || "home",
+          sessionAyat:0, sessionPahala:0, seconds:0, doneSet:{}
+        };
+        if(reader.mode === "malam"){
+          nightDoneKeys(reader.paket).forEach(function(k){ reader.doneSet[k] = 1; });
+        }
+        go("baca-harian");
+        startReaderTimer();
+        renderReader();
+      }
+      function currentAyat(){ return reader ? reader.list[reader.idx] : null; }
+      function renderReaderPills(){
+        if(!reader){ return; }
+        var host = $("#qrReaderPills");
+        if(!host){ return; }
+        var t = todayLog();
+        var pills = [];
+        if(reader.mode === "harian"){
+          pills.push("Target hari ini " + t.ayat + "/" + plan.target + " ayat");
+        } else if(reader.mode === "malam"){
+          pills.push("Malam ini " + Object.keys(reader.doneSet).length + "/" + reader.list.length + " ayat");
+        } else if(reader.mode === "tantangan"){
+          pills.push("Tantangan " + reader.sessionAyat + "/" + reader.list.length + " ayat");
+        } else {
+          pills.push("Baca bebas · target harian tidak berubah");
+        }
+        pills.push("Sesi ini " + reader.sessionAyat + " ayat");
+        if(plan.showPahala && readerCounted()){ pills.push("Pahala sesi +" + fmtNum(reader.sessionPahala)); }
+        pills.push("Waktu " + fmtClock(reader.seconds));
+        host.innerHTML = pills.map(function(p){ return '<span class="qr-pill">' + esc(p) + '</span>'; }).join("");
+        var total = reader.list.length;
+        var doneCount = reader.mode === "malam" ? Object.keys(reader.doneSet).length : reader.idx;
+        var pct = total ? Math.min(100, Math.round(doneCount / total * 100)) : 0;
+        var fill = $("#qrReaderFill");
+        if(fill){ fill.style.width = pct + "%"; }
+        var track = $("#qrReaderTrack");
+        if(track){ track.setAttribute("aria-valuenow", pct); }
+      }
+      function renderReader(){
+        if(!reader){ return; }
+        var cur = currentAyat();
+        if(!cur){ return; }
+        $("#qrReaderTitle").textContent = reader.title;
+        $("#qrReaderSub").textContent = SURAH_NAMES[cur.s - 1] + " · Ayat " + cur.a + " dari " + SURAH_AYAT[cur.s - 1]
+          + " · sisa " + (SURAH_AYAT[cur.s - 1] - cur.a) + " ayat di surah ini"
+          + " · urutan " + (reader.idx + 1) + " dari " + reader.list.length;
+        $("#qrBismillah").hidden = !(cur.a === 1 && cur.s !== 9 && cur.s !== 1);
+        $("#qrAyatRef").textContent = "QS. " + SURAH_NAMES[cur.s - 1] + " · " + cur.a;
+        $("#qrNoteBox").hidden = true;
+        var marks = ayahMarks();
+        var bm = $("#qrBookmark");
+        var isBm = marks.bmk.indexOf(cur.s + ":" + cur.a) !== -1;
+        bm.classList.toggle("on", isBm);
+        bm.setAttribute("aria-pressed", isBm ? "true" : "false");
+        bm.textContent = isBm ? "★ Penanda" : "Penanda";
+        var note = $("#qrReaderNote");
+        if(reader.mode === "bebas"){
+          note.textContent = "Ini Qur'an bebasmu. Membaca di sini tidak mengubah target hafalan harianmu.";
+        } else if(reader.mode === "malam"){
+          note.textContent = "Baca pelan-pelan, lalu ketuk Selesai. Ayat bacaan malam ikut mengisi target harianmu.";
+        } else {
+          note.textContent = "Dengarkan qari, tirukan dengan suara lantang, lalu ketuk Selesai untuk lanjut ke ayat berikutnya.";
+        }
+        $("#qrPrev").disabled = reader.idx <= 0;
+        $("#qrNext").disabled = reader.idx >= reader.list.length - 1;
+        $("#qrDone").textContent = reader.idx >= reader.list.length - 1 ? "Selesai · Tuntas" : "Selesai";
+        renderReaderPills();
+        var arEl = $("#qrAyatAr"), idEl = $("#qrAyatId");
+        arEl.textContent = "Sebentar ya…";
+        idEl.textContent = "";
+        var want = cur.s + ":" + cur.a;
+        loadSurah(cur.s, function(d){
+          var now = currentAyat();
+          if(!now || (now.s + ":" + now.a) !== want){ return; }
+          if(!d || !d.ayat[cur.a - 1]){
+            arEl.textContent = "Ayat belum bisa dimuat.";
+            idEl.textContent = "Periksa internetmu, lalu ketuk Berikutnya atau kembali dan coba lagi ya.";
+            return;
+          }
+          arEl.textContent = d.ayat[cur.a - 1][0];
+          idEl.textContent = plan.showTerjemah ? d.ayat[cur.a - 1][1] : "";
+          idEl.hidden = !plan.showTerjemah;
+        });
+        updatePlayBtn();
+      }
+      function audioUrl(s, a){
+        var q = QARI[plan.qari];
+        if(s >= 112 && s <= 114){
+          return "assets/audio/" + q.folder + "/" + pad3(s) + pad3(a) + ".mp3";
+        }
+        return "https://cdn.islamic.network/quran/audio/128/" + q.ed + "/" + (AYAH_OFFSET[s] + a) + ".mp3";
+      }
+      function updatePlayBtn(){
+        var b = $("#qrPlay");
+        if(b){ b.textContent = readerAudio.paused ? "▶ Dengar qari" : "❚❚ Jeda"; }
+      }
+      function playCurrent(restart){
+        var cur = currentAyat();
+        if(!cur){ return; }
+        var sw = document.querySelector('[data-set-lbl="Suara qari"]');
+        if(sw && !sw.classList.contains("on")){
+          toast("Suara qari sedang mati. Nyalakan di Pengaturan ya.");
+          return;
+        }
+        if(!restart && !readerAudio.paused && readerAudio.dataset.key === cur.s + ":" + cur.a + ":" + plan.qari){
+          readerAudio.pause(); updatePlayBtn(); return;
+        }
+        var url = audioUrl(cur.s, cur.a);
+        readerAudio.dataset.key = cur.s + ":" + cur.a + ":" + plan.qari;
+        readerAudio.dataset.fb = "";
+        readerAudio.src = url;
+        readerAudio.playbackRate = plan.speed || 1;
+        var p = readerAudio.play();
+        if(p && p.catch){ p.catch(function(){ toast("Audio qari belum bisa diputar. Periksa internetmu ya."); updatePlayBtn(); }); }
+        updatePlayBtn();
+      }
+      readerAudio.addEventListener("play", updatePlayBtn);
+      readerAudio.addEventListener("pause", updatePlayBtn);
+      readerAudio.addEventListener("ended", updatePlayBtn);
+      readerAudio.addEventListener("error", function(){
+        var cur = currentAyat();
+        if(!cur || readerAudio.dataset.fb){ return; }
+        readerAudio.dataset.fb = "1";
+        var q = QARI[plan.qari];
+        readerAudio.src = "https://cdn.islamic.network/quran/audio/128/" + q.ed + "/" + (AYAH_OFFSET[cur.s] + cur.a) + ".mp3";
+        readerAudio.playbackRate = plan.speed || 1;
+        var p = readerAudio.play();
+        if(p && p.catch){ p.catch(function(){ toast("Audio qari belum bisa diputar. Periksa internetmu ya."); }); }
+      });
+      $("#qrPlay").addEventListener("click", function(){ playCurrent(false); });
+      $("#qrRepeat").addEventListener("click", function(){ playCurrent(true); });
+      $("#qrReaderBack").addEventListener("click", function(){
+        var to = reader ? reader.returnTo : "home";
+        reader = null;
+        go(to);
+      });
+      $("#qrPrev").addEventListener("click", function(){
+        if(reader && reader.idx > 0){ reader.idx--; readerAudio.pause(); renderReader(); }
+      });
+      $("#qrNext").addEventListener("click", function(){
+        if(reader && reader.idx < reader.list.length - 1){ reader.idx++; readerAudio.pause(); renderReader(); }
+      });
+      $("#qrBookmark").addEventListener("click", function(){
+        var cur = currentAyat();
+        if(!cur){ return; }
+        var on = toggleBookmark(cur.s, cur.a);
+        toast(on ? "Ayat ini masuk penanda dan favoritmu." : "Penanda ayat ini dihapus.");
+        renderReader();
+      });
+      $("#qrNoteBtn").addEventListener("click", function(){
+        var cur = currentAyat();
+        if(!cur){ return; }
+        var box = $("#qrNoteBox");
+        box.hidden = !box.hidden;
+        if(!box.hidden){
+          $("#qrNoteText").value = plan.notes[cur.s + ":" + cur.a] || "";
+          $("#qrNoteText").focus();
+        }
+      });
+      $("#qrNoteSave").addEventListener("click", function(){
+        var cur = currentAyat();
+        if(!cur){ return; }
+        var v = $("#qrNoteText").value.trim();
+        if(v){ plan.notes[cur.s + ":" + cur.a] = v; }
+        else { delete plan.notes[cur.s + ":" + cur.a]; }
+        savePlan();
+        $("#qrNoteBox").hidden = true;
+        toast(v ? "Notamu tersimpan di perangkat ini." : "Nota ayat ini dihapus.");
+      });
+      $("#qrShare").addEventListener("click", function(){
+        var cur = currentAyat();
+        if(!cur){ return; }
+        var text = "QS. " + SURAH_NAMES[cur.s - 1] + " ayat " + cur.a + "\n"
+          + $("#qrAyatAr").textContent + "\n" + $("#qrAyatId").textContent + "\n— dibaca di Qurra";
+        if(navigator.share){
+          navigator.share({ title:"Ayat Al-Qur'an", text:text }).catch(function(){});
+        } else if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(text).then(function(){ toast("Ayat tersalin, siap ditempel di mana saja."); }, function(){ toast("Belum bisa menyalin ayat ini."); });
+        } else {
+          toast("Berbagi belum tersedia di perangkat ini.");
+        }
+      });
+      $("#qrDone").addEventListener("click", function(){
+        if(!reader){ return; }
+        var cur = currentAyat();
+        if(!cur){ return; }
+        readerAudio.pause();
+        var last = reader.idx >= reader.list.length - 1;
+        if(readerCounted()){
+          var key = cur.s + ":" + cur.a;
+          var already = reader.mode === "malam" && reader.doneSet[key];
+          if(!already){
+            var arText = $("#qrAyatAr").textContent;
+            var pahala = hurufCount(arText) * 10;
+            var d = todayLog();
+            d.ayat++; d.pahala += pahala;
+            reader.sessionAyat++; reader.sessionPahala += pahala;
+            if(reader.mode === "malam"){
+              reader.doneSet[key] = 1;
+              var rec = plan.night[dayKey()];
+              if(!rec || rec.paket !== reader.paket){ rec = { paket:reader.paket, done:[] }; }
+              if(rec.done.indexOf(key) === -1){ rec.done.push(key); }
+              plan.night[dayKey()] = rec;
+            }
+            if(reader.mode === "harian"){
+              plan.pos = nextPos(cur.s, cur.a);
+            }
+            savePlan();
+            if(d.ayat >= plan.target){ markStreakToday(); }
+            if(plan.showPahala && pahala > 0){
+              var fl = $("#qrFloat");
+              fl.textContent = "+" + fmtNum(pahala);
+              fl.classList.remove("go");
+              void fl.offsetWidth;
+              fl.classList.add("go");
+            }
+          }
+        } else {
+          reader.sessionAyat++;
+        }
+        if(last){
+          var mode = reader.mode, to = reader.returnTo;
+          var t = todayLog();
+          reader = null;
+          go(to);
+          if(mode === "harian"){
+            toast(t.ayat >= plan.target ? "Masya Allah, target hafalan hari ini tercapai." : "Sesi selesai. Semangat, sedikit lagi menuju target.");
+          } else if(mode === "malam"){
+            toast("Bacaan malam selesai. Selamat beristirahat, semoga mimpi indah.");
+          } else if(mode === "tantangan"){
+            toast("Tantangan selesai. Lihat lencanamu ya.");
+          } else {
+            toast("Selesai membaca surah ini. Barakallah.");
+          }
+          return;
+        }
+        reader.idx++;
+        renderReader();
+      });
+
+      /* ============================================================
+         JELAJAH: cari Qur'an, permata hati topik emosi anak,
+         dan lompat halaman mushaf. Semua hasil membuka jalur
+         baca bebas, tidak mengubah target harian.
+         ============================================================ */
+      var jelajahView = document.createElement("div");
+      jelajahView.className = "view";
+      jelajahView.setAttribute("data-view", "jelajah");
+      jelajahView.innerHTML =
+        '<div class="pad pad-nav">'
+        + '<div class="qr-head"><button type="button" class="qr-back" id="qrJelajahBack" aria-label="Kembali ke Beranda">‹</button>'
+        + '<div class="qr-grow"><h2>Jelajah</h2><p class="qr-sub">Cari ayat, permata hati, dan halaman mushaf.</p></div></div>'
+        + '<div class="qr-tabs" role="group" aria-label="Pilihan jelajah" id="qrJelajahTabs">'
+        + '<button type="button" data-qr-jtab="cari" class="on">Cari</button>'
+        + '<button type="button" data-qr-jtab="permata">Permata Hati</button>'
+        + '<button type="button" data-qr-jtab="mushaf">Mushaf</button></div>'
+        + '<div id="qrJTabCari" style="margin-top:16px">'
+        + '<section class="qr-card"><h3>Cari Qur&rsquo;an</h3>'
+        + '<p class="qr-sub">Cari kata di terjemahan Bahasa Indonesia, atau potongan ayat Arab tanpa harakat.</p>'
+        + '<div class="qr-tabs" style="margin:14px 0" role="group" aria-label="Mode pencarian" id="qrSearchMode">'
+        + '<button type="button" data-qr-smode="terjemahan" class="on">Terjemahan</button>'
+        + '<button type="button" data-qr-smode="ayat">Ayat Arab</button></div>'
+        + '<input class="qr-input" id="qrSearchInput" type="search" placeholder="Misalnya: sabar, syukur, orang tua" aria-label="Kata yang dicari">'
+        + '<button type="button" class="qr-btn qr-btn-main qr-btn-block" id="qrSearchBtn" style="margin-top:12px">Cari Ayat</button>'
+        + '<p class="qr-sub" id="qrSearchStatus" style="margin-top:12px" role="status"></p></section>'
+        + '<div id="qrSearchResults"></div></div>'
+        + '<div id="qrJTabPermata" style="margin-top:16px" hidden>'
+        + '<p class="qr-sub" style="margin:0 0 14px">Ayat pilihan untuk perasaan anak. Ketuk topiknya, lalu ketuk ayat untuk membaca bebas.</p>'
+        + '<div id="qrPermataList"></div></div>'
+        + '<div id="qrJTabMushaf" style="margin-top:16px" hidden>'
+        + '<section class="qr-card"><h3>Mushaf per Halaman</h3>'
+        + '<p class="qr-sub">Mushaf Madinah punya 604 halaman. Tulis nomor halamannya, Qurra membukakan surah yang mulai di halaman itu atau sebelumnya, di jalur baca bebas.</p>'
+        + '<div class="qr-row" style="margin-top:14px"><input class="qr-input qr-grow" id="qrPageInput" type="number" inputmode="numeric" min="1" max="604" placeholder="Nomor halaman 1-604" aria-label="Nomor halaman mushaf">'
+        + '<button type="button" class="qr-btn qr-btn-main" id="qrPageGo">Lompat</button></div>'
+        + '<p class="qr-sub" id="qrPageStatus" style="margin-top:12px" role="status"></p>'
+        + '<button type="button" class="qr-btn qr-btn-soft qr-btn-block" id="qrOpenQuranTab" style="margin-top:8px">Buka Tab Qur&rsquo;an Bebas</button>'
+        + '</section></div>'
+        + '</div>';
+      scrollA.appendChild(jelajahView);
+      $("#qrJelajahBack").addEventListener("click", function(){ go("home"); });
+      function jelajahTab(name){
+        $$("#qrJelajahTabs button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-qr-jtab") === name); });
+        $("#qrJTabCari").hidden = name !== "cari";
+        $("#qrJTabPermata").hidden = name !== "permata";
+        $("#qrJTabMushaf").hidden = name !== "mushaf";
+      }
+      $$("#qrJelajahTabs button").forEach(function(b){
+        b.addEventListener("click", function(){ jelajahTab(b.getAttribute("data-qr-jtab")); });
+      });
+      $("#qrOpenQuranTab").addEventListener("click", function(){
+        var navBtn = $('.bottomnav button[data-goto="surah"]');
+        if(navBtn){ navBtn.click(); } else { go("surah"); }
+      });
+
+      var searchMode = "terjemahan";
+      $$("#qrSearchMode button").forEach(function(b){
+        b.addEventListener("click", function(){
+          searchMode = b.getAttribute("data-qr-smode");
+          $$("#qrSearchMode button").forEach(function(x){ x.classList.toggle("on", x === b); });
+          $("#qrSearchInput").placeholder = searchMode === "ayat" ? "Tulis potongan ayat Arab, misalnya: الحمد" : "Misalnya: sabar, syukur, orang tua";
+        });
+      });
+      var allLoaded = false, allLoading = false;
+      function loadAllSurah(progress, done){
+        if(allLoaded){ done(true); return; }
+        if(allLoading){ return; }
+        allLoading = true;
+        var total = 114, finished = 0, okCount = 0;
+        for(var n = 1; n <= 114; n++){
+          (function(nn){
+            loadSurah(nn, function(d){
+              finished++;
+              if(d){ okCount++; }
+              if(progress){ progress(finished, total); }
+              if(finished >= total){
+                allLoading = false;
+                allLoaded = okCount > 0;
+                done(okCount > 0);
+              }
+            });
+          })(n);
+        }
+      }
+      function openBebasAt(s, a, returnTo){
+        openReader({ mode:"bebas", list:rangeList(s, 1, SURAH_AYAT[s - 1]), idx:a - 1, title:"Baca Bebas", returnTo:returnTo || "jelajah" });
+      }
+      function doSearch(){
+        var q = $("#qrSearchInput").value.trim();
+        var status = $("#qrSearchStatus"), host = $("#qrSearchResults");
+        if(q.length < 2){ status.textContent = "Tulis dulu kata yang mau dicari ya, minimal dua huruf."; return; }
+        status.textContent = "Menyiapkan teks Al-Qur'an…";
+        host.innerHTML = "";
+        loadAllSurah(function(doneCount, total){
+          status.textContent = "Menyiapkan teks Al-Qur'an… " + doneCount + " dari " + total + " surah";
+        }, function(ok){
+          if(!ok){ status.textContent = "Teks Al-Qur'an belum bisa dimuat. Periksa internetmu, lalu coba lagi ya."; return; }
+          var needle = searchMode === "ayat" ? stripAr(q) : q.toLowerCase();
+          var results = [];
+          for(var n = 1; n <= 114; n++){
+            var d = surahCache[n];
+            if(!d){ continue; }
+            for(var i = 0; i < d.ayat.length; i++){
+              var hay = searchMode === "ayat" ? stripAr(d.ayat[i][0]) : String(d.ayat[i][1] || "").toLowerCase();
+              if(hay.indexOf(needle) !== -1){
+                results.push({ s:n, a:i + 1, ar:d.ayat[i][0], id:d.ayat[i][1] });
+                if(results.length >= 300){ break; }
+              }
+            }
+            if(results.length >= 300){ break; }
+          }
+          if(!results.length){
+            status.textContent = "Belum ketemu ayat dengan kata itu. Coba kata lain ya.";
+            return;
+          }
+          status.textContent = "Ketemu " + results.length + " ayat" + (results.length > 60 ? ", menampilkan 60 pertama" : "") + ". Ketuk untuk membaca bebas.";
+          host.innerHTML = results.slice(0, 60).map(function(r){
+            return '<button type="button" class="qr-result" data-qr-open="' + r.s + ':' + r.a + '">'
+              + '<b>QS. ' + esc(SURAH_NAMES[r.s - 1]) + ' · Ayat ' + r.a + '</b>'
+              + (searchMode === "ayat"
+                  ? '<span class="qr-result-ar" lang="ar">' + esc(r.ar) + '</span><span>' + esc(r.id) + '</span>'
+                  : '<span>' + esc(r.id) + '</span>')
+              + '</button>';
+          }).join("");
+          $$("[data-qr-open]", host).forEach(function(b){
+            b.addEventListener("click", function(){
+              var p = b.getAttribute("data-qr-open").split(":");
+              openBebasAt(Number(p[0]), Number(p[1]), "jelajah");
+            });
+          });
+        });
+      }
+      $("#qrSearchBtn").addEventListener("click", doSearch);
+      $("#qrSearchInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ doSearch(); } });
+
+      var PERMATA = [
+        { topik:"Sabar", desc:"Saat menunggu dan saat hati terasa berat", ayat:[[2,153],[3,200],[94,6]] },
+        { topik:"Syukur", desc:"Mengingat nikmat Allah setiap hari", ayat:[[14,7],[2,152],[55,13]] },
+        { topik:"Berani", desc:"Allah selalu bersama orang yang beriman", ayat:[[3,139],[20,46],[9,51]] },
+        { topik:"Sayang Orang Tua", desc:"Berbakti kepada Ayah dan Bunda", ayat:[[17,23],[31,14],[29,8]] },
+        { topik:"Jujur", desc:"Berkata benar itu mulia", ayat:[[9,119],[33,70],[49,15]] },
+        { topik:"Tenang", desc:"Hati tenang dengan mengingat Allah", ayat:[[13,28],[48,4],[89,27]] }
+      ];
+      var permataOpen = -1;
+      function renderJelajahLists(){
+        var host = $("#qrPermataList");
+        if(!host){ return; }
+        host.innerHTML = PERMATA.map(function(p, i){
+          return '<section class="qr-card" style="margin-bottom:12px">'
+            + '<button type="button" class="qr-chal" data-qr-permata="' + i + '" style="margin-top:0;background:none;padding:0;min-height:52px">'
+            + '<span class="qr-grow"><b style="font-size:18px">' + esc(p.topik) + '</b><span>' + esc(p.desc) + '</span></span>'
+            + '<span aria-hidden="true" style="font-weight:800;color:#EA580C">' + (permataOpen === i ? "Tutup" : "Buka") + '</span></button>'
+            + '<div data-qr-permata-body="' + i + '"' + (permataOpen === i ? "" : " hidden") + '></div></section>';
+        }).join("");
+        $$("[data-qr-permata]", host).forEach(function(b){
+          b.addEventListener("click", function(){
+            var i = Number(b.getAttribute("data-qr-permata"));
+            permataOpen = permataOpen === i ? -1 : i;
+            renderJelajahLists();
+          });
+        });
+        if(permataOpen >= 0){
+          var body = $('[data-qr-permata-body="' + permataOpen + '"]', host);
+          var topic = PERMATA[permataOpen];
+          if(body){
+            body.innerHTML = '<p class="qr-sub" style="margin-top:10px">Sebentar ya…</p>';
+            var loaded = {};
+            var pending = topic.ayat.length;
+            topic.ayat.forEach(function(ref){
+              loadSurah(ref[0], function(d){
+                loaded[ref[0] + ":" + ref[1]] = d && d.ayat[ref[1] - 1] ? d.ayat[ref[1] - 1] : null;
+                pending--;
+                if(pending > 0){ return; }
+                body.innerHTML = topic.ayat.map(function(r){
+                  var pair = loaded[r[0] + ":" + r[1]];
+                  return '<button type="button" class="qr-result" style="margin-top:10px" data-qr-open="' + r[0] + ':' + r[1] + '">'
+                    + '<b>QS. ' + esc(SURAH_NAMES[r[0] - 1]) + ' · Ayat ' + r[1] + '</b>'
+                    + (pair ? '<span class="qr-result-ar" lang="ar">' + esc(pair[0]) + '</span><span>' + esc(pair[1]) + '</span>'
+                            : '<span>Ayat belum bisa dimuat, periksa internetmu ya.</span>')
+                    + '</button>';
+                }).join("");
+                $$("[data-qr-open]", body).forEach(function(b){
+                  b.addEventListener("click", function(){
+                    var p = b.getAttribute("data-qr-open").split(":");
+                    openBebasAt(Number(p[0]), Number(p[1]), "jelajah");
+                  });
+                });
+              });
+            });
+          }
+        }
+      }
+      $("#qrPageGo").addEventListener("click", function(){
+        var page = parseInt($("#qrPageInput").value, 10);
+        var status = $("#qrPageStatus");
+        if(!(page >= 1 && page <= 604)){
+          status.textContent = "Nomor halamannya 1 sampai 604 ya.";
+          return;
+        }
+        status.textContent = "Mencari halaman " + page + " di mushaf…";
+        loadAllSurah(null, function(ok){
+          if(!ok){ status.textContent = "Data mushaf belum bisa dimuat. Periksa internetmu, lalu coba lagi ya."; return; }
+          var best = 1, bestPage = 1;
+          for(var n = 1; n <= 114; n++){
+            var d = surahCache[n];
+            if(d && d.page && d.page <= page && d.page >= bestPage){ best = n; bestPage = d.page; }
+          }
+          status.textContent = "Halaman " + page + " ada di Surah " + SURAH_NAMES[best - 1] + " (surah ini mulai halaman " + bestPage + "). Membuka jalur baca bebas…";
+          setTimeout(function(){ openBebasAt(best, 1, "jelajah"); }, 450);
+        });
+      });
+
+      /* ============================================================
+         TANTANGAN BERTAHAP BERLENCANA: empat tahap huruf
+         hijaiyah, isinya hafalan anak, status dari data nyata.
+         ============================================================ */
+      var tantanganView = document.createElement("div");
+      tantanganView.className = "view";
+      tantanganView.setAttribute("data-view", "tantangan");
+      tantanganView.innerHTML =
+        '<div class="pad pad-nav">'
+        + '<div class="qr-head"><button type="button" class="qr-back" id="qrTantanganBack" aria-label="Kembali ke Beranda">‹</button>'
+        + '<div class="qr-grow"><h2>Tantangan Bertahap</h2><p class="qr-sub">Selesaikan tantangannya untuk membuka lencana tiap tahap.</p></div></div>'
+        + '<div id="qrTantanganList"></div></div>';
+      scrollA.appendChild(tantanganView);
+      $("#qrTantanganBack").addEventListener("click", function(){ go("home"); });
+
+      function totalAyatLog(){
+        var sum = 0;
+        Object.keys(plan.days).forEach(function(k){ sum += plan.days[k].ayat | 0; });
+        return sum;
+      }
+      function nightCount(){
+        var c = 0;
+        Object.keys(plan.night).forEach(function(k){
+          var rec = plan.night[k];
+          if(rec && rec.done && rec.done.length >= (rec.paket === "lengkap" ? 48 : 16)){ c++; }
+        });
+        return c;
+      }
+      function streakBestRun(){
+        var days = streakDays().slice().sort();
+        var best = 0, run = 0, prev = null;
+        days.forEach(function(k){
+          var p = k.split("-");
+          var num = Math.round(Date.UTC(+p[0], +p[1] - 1, +p[2]) / 86400000);
+          run = (prev !== null && num === prev + 1) ? run + 1 : 1;
+          prev = num;
+          if(run > best){ best = run; }
+        });
+        return best;
+      }
+      function doneInRange(a, b){
+        var c = 0;
+        for(var n = a; n <= b; n++){ if(surahPct(n) >= 100){ c++; } }
+        return c;
+      }
+      function tantanganData(){
+        var total = totalAyatLog();
+        var best = streakBestRun();
+        var malam = nightCount();
+        var fav = ayahMarks().bmk.length;
+        return [
+          { huruf:"ا", nama:"Tahap Alif", warna:"#F97316", desc:"Mulai dari perkara paling dasar", items:[
+            { label:"Hafal tiga Qul", detail:"Al-Ikhlas, Al-Falaq, dan An-Nas tuntas", done:doneInRange(112,114) >= 3, prog:doneInRange(112,114) + "/3 surah", act:function(){ openReader({ mode:"tantangan", list:rangeList(112,1,4).concat(rangeList(113,1,5), rangeList(114,1,6)), idx:0, title:"Tantangan Tiga Qul", returnTo:"tantangan" }); } },
+            { label:"Hafal Al-Fatihah", detail:"Surah pembuka, dibaca di setiap rakaat", done:surahPct(1) >= 100, prog:surahPct(1) + "%", act:function(){ openBebasAt(1, 1, "tantangan"); } },
+            { label:"Selesaikan 10 ayat harian", detail:"Dari jalur hafalan harian dan bacaan malam", done:total >= 10, prog:Math.min(total,10) + "/10 ayat", act:startHarian },
+            { label:"Streak 3 hari beruntun", detail:"Belajar tiga hari tanpa bolong", done:best >= 3, prog:Math.min(best,3) + "/3 hari", act:function(){ go("home"); } },
+            { label:"Satu bacaan malam ringan", detail:"16 ayat sebelum tidur", done:malam >= 1, prog:Math.min(malam,1) + "/1 malam", act:function(){ startNight("ringan"); } }
+          ]},
+          { huruf:"ل", nama:"Tahap Lam", warna:"#E11D48", desc:"Kuatkan hafalan dan kelancaranmu", items:[
+            { label:"Hafal Al-Mulk", detail:"Surah Tabarakalladzi yang dibaca sebelum tidur", done:surahPct(67) >= 100, prog:surahPct(67) + "%", act:function(){ openBebasAt(67, 1, "tantangan"); } },
+            { label:"Selesaikan 50 ayat", detail:"Ayat harian yang tercatat selesai", done:total >= 50, prog:Math.min(total,50) + "/50 ayat", act:startHarian },
+            { label:"Streak 7 hari beruntun", detail:"Satu pekan penuh belajar", done:best >= 7, prog:Math.min(best,7) + "/7 hari", act:function(){ go("home"); } },
+            { label:"Simpan 3 ayat penanda", detail:"Ayat kesayanganmu di penanda", done:fav >= 3, prog:Math.min(fav,3) + "/3 ayat", act:function(){ go("jelajah"); jelajahTab("permata"); } },
+            { label:"Tiga bacaan malam", detail:"Bacaan malam selesai tiga kali", done:malam >= 3, prog:Math.min(malam,3) + "/3 malam", act:function(){ startNight("ringan"); } }
+          ]},
+          { huruf:"م", nama:"Tahap Mim", warna:"#16A34A", desc:"Naik tingkat, hafalan makin kuat", items:[
+            { label:"10 surah Amma Yatasa'alun tuntas", detail:"Surah pendek di bagian akhir Al-Qur'an", done:doneInRange(78,114) >= 10, prog:doneInRange(78,114) + "/10 surah", act:function(){ go("home"); } },
+            { label:"Selesaikan 100 ayat", detail:"Ayat harian yang tercatat selesai", done:total >= 100, prog:Math.min(total,100) + "/100 ayat", act:startHarian },
+            { label:"Streak 14 hari beruntun", detail:"Dua pekan tanpa bolong", done:best >= 14, prog:Math.min(best,14) + "/14 hari", act:function(){ go("home"); } },
+            { label:"Satu bacaan malam lengkap", detail:"48 ayat termasuk Al-Mulk", done:Object.keys(plan.night).some(function(k){ var r = plan.night[k]; return r && r.paket === "lengkap" && r.done && r.done.length >= 48; }), prog:"paket lengkap", act:function(){ startNight("lengkap"); } },
+            { label:"Hafal Ya-Sin", detail:"Jantung Al-Qur'an", done:surahPct(36) >= 100, prog:surahPct(36) + "%", act:function(){ openBebasAt(36, 1, "tantangan"); } }
+          ]},
+          { huruf:"و", nama:"Tahap Waw", warna:"#7C3AED", desc:"Menuju hafiz cilik yang istiqamah", items:[
+            { label:"Amma Yatasa'alun tuntas", detail:"37 surah pendek tuntas semua", done:doneInRange(78,114) >= 37, prog:doneInRange(78,114) + "/37 surah", act:function(){ go("home"); } },
+            { label:"Selesaikan 250 ayat", detail:"Ayat harian yang tercatat selesai", done:total >= 250, prog:Math.min(total,250) + "/250 ayat", act:startHarian },
+            { label:"Streak 30 hari beruntun", detail:"Sebulan penuh belajar", done:best >= 30, prog:Math.min(best,30) + "/30 hari", act:function(){ go("home"); } },
+            { label:"Sepuluh bacaan malam", detail:"Kebiasaan malam yang terjaga", done:malam >= 10, prog:Math.min(malam,10) + "/10 malam", act:function(){ startNight("ringan"); } },
+            { label:"Mulai Tabarakalladzi", detail:"Satu surah di bagian itu tuntas", done:doneInRange(67,77) >= 1, prog:doneInRange(67,77) + "/1 surah", act:function(){ openBebasAt(67, 1, "tantangan"); } }
+          ]}
+        ];
+      }
+      function renderTantangan(){
+        loadPlan();
+        var host = $("#qrTantanganList");
+        if(!host){ return; }
+        var stages = tantanganData();
+        host.innerHTML = stages.map(function(st, si){
+          var doneCount = st.items.filter(function(i){ return i.done; }).length;
+          var allDone = doneCount === st.items.length;
+          return '<section class="qr-card qr-stage">'
+            + '<div class="qr-stage-head"><span class="qr-stage-letter" style="background:' + st.warna + '" lang="ar">' + st.huruf + '</span>'
+            + '<div class="qr-grow"><h3>' + esc(st.nama) + (allDone ? " · Lencana terbuka" : "") + '</h3>'
+            + '<p class="qr-sub">' + esc(st.desc) + ' · ' + doneCount + ' dari ' + st.items.length + ' selesai</p></div></div>'
+            + st.items.map(function(it, ii){
+                return '<button type="button" class="qr-chal' + (it.done ? " done" : "") + '" data-qr-chal="' + si + ':' + ii + '">'
+                  + '<span class="qr-check" aria-hidden="true">' + (it.done ? "✓" : "") + '</span>'
+                  + '<span class="qr-grow"><b>' + esc(it.label) + '</b><span>' + esc(it.detail) + ' · ' + esc(it.prog) + (it.done ? " · selesai" : " · belum selesai") + '</span></span></button>';
+              }).join("")
+            + '</section>';
+        }).join("");
+        $$("[data-qr-chal]", host).forEach(function(b){
+          b.addEventListener("click", function(){
+            var p = b.getAttribute("data-qr-chal").split(":");
+            var item = tantanganData()[Number(p[0])].items[Number(p[1])];
+            if(item && item.act){ item.act(); }
+          });
+        });
+      }
+
+      /* ============================================================
+         PENGATURAN TAMBAHAN di halaman Atur yang sudah ada:
+         penampilan, ukuran huruf dengan pratinjau, tampil atau
+         sembunyi pahala dan terjemahan, qari dan kecepatannya,
+         target dan jam pengingat, penanda, nota, dan ulangi
+         pengenalan rencana.
+         ============================================================ */
+      var setSection = document.createElement("section");
+      setSection.className = "qr-card";
+      setSection.id = "qrSettings";
+      setSection.setAttribute("aria-label", "Rencana harian dan bacaan");
+      setSection.innerHTML =
+        '<h3>Rencana Harian dan Bacaan</h3>'
+        + '<p class="qr-sub">Target ayat, qari, huruf, dan pengingat untuk jalur hafalan harian.</p>'
+        + '<div style="margin-top:8px">'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Target ayat per hari</b><span id="qrSetTargetSub"></span></div></div>'
+        + '<div class="qr-chips" id="qrSetTargetChips" role="group" aria-label="Target ayat per hari"></div>'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Jam mengaji</b><span>Pengingat muncul pada jam ini saat Qurra terbuka, atau lewat notifikasi bila diizinkan.</span></div>'
+        + '<input class="qr-input" id="qrSetJam" type="time" style="width:132px;flex:none" aria-label="Jam mengaji"></div>'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Pengingat hafalan</b><span>Ingatkan bila target hari ini belum selesai.</span></div>'
+        + '<button type="button" class="qr-switch" id="qrSetPengingat" aria-label="Pengingat hafalan"><i></i></button></div>'
+        + '<button type="button" class="qr-btn qr-btn-soft qr-btn-block" id="qrNotifBtn">Izinkan Notifikasi Pengingat</button>'
+        + '<div class="qr-set-row" style="margin-top:6px"><div class="qr-grow"><b>Tampilkan angka pahala</b><span>Pahala per ayat dari hitungan huruf. Matikan bila ingin tanpa angka.</span></div>'
+        + '<button type="button" class="qr-switch" id="qrSetPahala" aria-label="Tampilkan angka pahala"><i></i></button></div>'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Tampilkan terjemahan</b><span>Arti ayat di bawah teks Arab pada layar baca.</span></div>'
+        + '<button type="button" class="qr-switch" id="qrSetTerjemah" aria-label="Tampilkan terjemahan"><i></i></button></div>'
+        + '</div>'
+        + '<h3 style="margin-top:22px">Qari</h3>'
+        + '<p class="qr-sub">Hanya qari Qurra dari QUL. Ketuk untuk memilih, tombol dengar untuk pratinjau Al-Ikhlas ayat 1.</p>'
+        + '<div id="qrSetQari" style="margin-top:12px"></div>'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Kecepatan qari</b><span id="qrSetSpeedLbl"></span></div></div>'
+        + '<input class="qr-range" id="qrSetSpeed" type="range" min="0.5" max="1.5" step="0.05" aria-label="Kecepatan qari">'
+        + '<h3 style="margin-top:22px">Ukuran Huruf</h3>'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Huruf Arab</b><span id="qrSetFontArLbl"></span></div></div>'
+        + '<input class="qr-range" id="qrSetFontAr" type="range" min="24" max="44" step="1" aria-label="Ukuran huruf Arab">'
+        + '<div class="qr-set-row"><div class="qr-grow"><b>Terjemahan</b><span id="qrSetFontIdLbl"></span></div></div>'
+        + '<input class="qr-range" id="qrSetFontId" type="range" min="13" max="20" step="1" aria-label="Ukuran huruf terjemahan">'
+        + '<div class="qr-preview"><p class="qr-bismillah" lang="ar" style="margin:0">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>'
+        + '<p class="qr-ayat-id" id="qrFontPreviewId" style="margin-top:8px">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</p></div>'
+        + '<h3 style="margin-top:22px">Penampilan</h3>'
+        + '<p class="qr-sub">Terang untuk siang, Malam untuk bacaan sebelum tidur. Navbar oranye tetap sama.</p>'
+        + '<div class="qr-chips" id="qrSetTema" style="margin-top:12px" role="group" aria-label="Penampilan">'
+        + '<button type="button" class="qr-chip" data-qr-tema="terang">Terang</button>'
+        + '<button type="button" class="qr-chip" data-qr-tema="gelap">Gelap</button>'
+        + '<button type="button" class="qr-chip" data-qr-tema="sistem">Ikuti Sistem</button>'
+        + '<button type="button" class="qr-chip" data-qr-tema="malam">Malam</button></div>'
+        + '<h3 style="margin-top:22px">Penanda dan Nota</h3>'
+        + '<p class="qr-sub">Ayat penanda, favorit, dan nota pribadimu di perangkat ini.</p>'
+        + '<div id="qrSetFav" style="margin-top:12px"></div>'
+        + '<div id="qrSetNotes" style="margin-top:6px"></div>'
+        + '<button type="button" class="qr-btn qr-btn-ghost qr-btn-block" id="qrRedoOnboard" style="margin-top:18px">Ulangi Pengenalan Rencana</button>';
+      (function(){
+        var pad = $('.view[data-view="pengaturan"] .pad');
+        if(pad){ pad.appendChild(setSection); }
+      })();
+
+      function applyFonts(){
+        phoneA.style.setProperty("--qr-ar", plan.fontAr + "px");
+        phoneA.style.setProperty("--qr-id", plan.fontId + "px");
+        phoneA.style.setProperty("--ayat-size", plan.fontAr + "px");
+        try { window.localStorage.setItem("qurra-ayat-px-v1", String(plan.fontAr)); } catch(e){}
+      }
+      function applyTema(){
+        var tema = plan.tema;
+        if(tema === "sistem"){
+          tema = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "gelap" : "terang";
+        }
+        phoneA.classList.toggle("qr-gelap", tema === "gelap");
+        phoneA.classList.toggle("qr-malam", tema === "malam");
+      }
+      if(window.matchMedia){
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if(mq.addEventListener){ mq.addEventListener("change", function(){ if(plan.tema === "sistem"){ applyTema(); } }); }
+      }
+      function switchSync(el, on){
+        if(!el){ return; }
+        el.classList.toggle("on", !!on);
+        el.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      function renderSettings(){
+        loadPlan();
+        var sub = $("#qrSetTargetSub");
+        if(sub){ sub.textContent = plan.target + " ayat per hari berarti " + (plan.target * 30) + " ayat dalam 30 hari."; }
+        var chips = $("#qrSetTargetChips");
+        if(chips){
+          chips.innerHTML = [1, 3, 5, 10].map(function(n){
+            return '<button type="button" class="qr-chip' + (plan.target === n ? " on" : "") + '" data-qr-set-target="' + n + '">' + n + ' ayat</button>';
+          }).join("");
+          $$("[data-qr-set-target]", chips).forEach(function(b){
+            b.addEventListener("click", function(){
+              plan.target = Number(b.getAttribute("data-qr-set-target"));
+              savePlan(); renderSettings(); renderHome();
+            });
+          });
+        }
+        var jam = $("#qrSetJam");
+        if(jam && jam.value !== plan.jam){ jam.value = plan.jam; }
+        switchSync($("#qrSetPengingat"), plan.pengingat);
+        switchSync($("#qrSetPahala"), plan.showPahala);
+        switchSync($("#qrSetTerjemah"), plan.showTerjemah);
+        var qariHost = $("#qrSetQari");
+        if(qariHost){
+          qariHost.innerHTML = Object.keys(QARI).map(function(k){
+            return '<div class="qr-opt' + (plan.qari === k ? " on" : "") + '" role="button" tabindex="0" data-qr-qari="' + k + '">'
+              + '<span class="qr-grow"><b>' + esc(QARI[k].label) + '</b><span>' + esc(QARI[k].desc) + '</span></span>'
+              + '<button type="button" class="qr-chip" data-qr-qari-play="' + k + '">▶ Dengar</button></div>';
+          }).join("");
+          $$("[data-qr-qari]", qariHost).forEach(function(el){
+            el.addEventListener("click", function(e){
+              if(e.target.closest("[data-qr-qari-play]")){ return; }
+              plan.qari = el.getAttribute("data-qr-qari");
+              savePlan(); renderSettings();
+              toast("Qari diganti: " + QARI[plan.qari].label + ".");
+            });
+          });
+          $$("[data-qr-qari-play]", qariHost).forEach(function(b){
+            b.addEventListener("click", function(){
+              var keep = plan.qari;
+              plan.qari = b.getAttribute("data-qr-qari-play");
+              var url = audioUrl(112, 1);
+              plan.qari = keep;
+              readerAudio.src = url;
+              readerAudio.playbackRate = plan.speed || 1;
+              var p = readerAudio.play();
+              if(p && p.catch){ p.catch(function(){ toast("Audio pratinjau belum bisa diputar."); }); }
+            });
+          });
+        }
+        var speed = $("#qrSetSpeed");
+        if(speed){ speed.value = plan.speed; }
+        var speedLbl = $("#qrSetSpeedLbl");
+        if(speedLbl){ speedLbl.textContent = "Sekarang " + String(plan.speed).replace(".", ",") + " kali kecepatan biasa."; }
+        var fa = $("#qrSetFontAr"), fi = $("#qrSetFontId");
+        if(fa){ fa.value = plan.fontAr; }
+        if(fi){ fi.value = plan.fontId; }
+        var fal = $("#qrSetFontArLbl"), fil = $("#qrSetFontIdLbl");
+        if(fal){ fal.textContent = "Sekarang " + plan.fontAr + " piksel, berlaku juga di mushaf dan hafalan."; }
+        if(fil){ fil.textContent = "Sekarang " + plan.fontId + " piksel pada layar baca rencana."; }
+        $$("#qrSetTema [data-qr-tema]").forEach(function(b){
+          b.classList.toggle("on", b.getAttribute("data-qr-tema") === plan.tema);
+        });
+        var favHost = $("#qrSetFav");
+        if(favHost){
+          var marks = ayahMarks();
+          favHost.innerHTML = marks.bmk.length
+            ? marks.bmk.map(function(k){
+                var p = k.split(":");
+                return '<button type="button" class="qr-result" data-qr-fav-open="' + k + '"><b>★ QS. ' + esc(SURAH_NAMES[Number(p[0]) - 1]) + ' · Ayat ' + p[1] + '</b><span>Ketuk untuk membaca bebas.</span></button>';
+              }).join("")
+            : '<p class="qr-empty">Belum ada ayat penanda. Tandai ayat kesayanganmu dari layar baca ya.</p>';
+          $$("[data-qr-fav-open]", favHost).forEach(function(b){
+            b.addEventListener("click", function(){
+              var p = b.getAttribute("data-qr-fav-open").split(":");
+              openBebasAt(Number(p[0]), Number(p[1]), "pengaturan");
+            });
+          });
+        }
+        var notesHost = $("#qrSetNotes");
+        if(notesHost){
+          var keys = Object.keys(plan.notes);
+          notesHost.innerHTML = keys.length
+            ? keys.map(function(k){
+                var p = k.split(":");
+                return '<button type="button" class="qr-result" data-qr-note-open="' + k + '"><b>Nota QS. ' + esc(SURAH_NAMES[Number(p[0]) - 1]) + ' · Ayat ' + p[1] + '</b><span>' + esc(plan.notes[k]) + '</span></button>';
+              }).join("")
+            : '<p class="qr-empty">Belum ada nota. Tulis nota dari tombol Nota di layar baca.</p>';
+          $$("[data-qr-note-open]", notesHost).forEach(function(b){
+            b.addEventListener("click", function(){
+              var p = b.getAttribute("data-qr-note-open").split(":");
+              openBebasAt(Number(p[0]), Number(p[1]), "pengaturan");
+            });
+          });
+        }
+      }
+      $("#qrSetJam").addEventListener("change", function(){
+        if(this.value){ plan.jam = this.value; savePlan(); toast("Jam mengaji diatur pukul " + plan.jam.replace(":", ".") + "."); }
+      });
+      [["#qrSetPengingat", "pengingat"], ["#qrSetPahala", "showPahala"], ["#qrSetTerjemah", "showTerjemah"]].forEach(function(pair){
+        var el = $(pair[0]);
+        if(el){ el.addEventListener("click", function(){
+          plan[pair[1]] = !plan[pair[1]];
+          savePlan(); renderSettings(); renderHome();
+        }); }
+      });
+      $("#qrSetSpeed").addEventListener("input", function(){
+        plan.speed = parseFloat(this.value) || 1;
+        savePlan();
+        var lbl = $("#qrSetSpeedLbl");
+        if(lbl){ lbl.textContent = "Sekarang " + String(plan.speed).replace(".", ",") + " kali kecepatan biasa."; }
+      });
+      $("#qrSetFontAr").addEventListener("input", function(){
+        plan.fontAr = parseInt(this.value, 10) || 32;
+        savePlan(); applyFonts();
+        var lbl = $("#qrSetFontArLbl");
+        if(lbl){ lbl.textContent = "Sekarang " + plan.fontAr + " piksel, berlaku juga di mushaf dan hafalan."; }
+      });
+      $("#qrSetFontId").addEventListener("input", function(){
+        plan.fontId = parseInt(this.value, 10) || 15;
+        savePlan(); applyFonts();
+        var lbl = $("#qrSetFontIdLbl");
+        if(lbl){ lbl.textContent = "Sekarang " + plan.fontId + " piksel pada layar baca rencana."; }
+      });
+      $$("#qrSetTema [data-qr-tema]").forEach(function(b){
+        b.addEventListener("click", function(){
+          plan.tema = b.getAttribute("data-qr-tema");
+          savePlan(); applyTema(); renderSettings();
+        });
+      });
+      $("#qrNotifBtn").addEventListener("click", function(){
+        if(!("Notification" in window)){
+          toast("Notifikasi belum tersedia di perangkat ini. Pengingat tetap muncul saat Qurra terbuka.");
+          return;
+        }
+        Notification.requestPermission().then(function(perm){
+          toast(perm === "granted"
+            ? "Notifikasi pengingat diizinkan. Qurra mengingatkan pada jam mengajimu."
+            : "Notifikasi belum diizinkan. Pengingat tetap muncul saat Qurra terbuka.");
+        }).catch(function(){ toast("Notifikasi belum bisa diminta di perangkat ini."); });
+      });
+      /* Pengingat jam pilihan: dicek tiap menit selama Qurra
+         terbuka; tidak mengarang pengingat latar belakang. */
+      setInterval(function(){
+        loadPlan();
+        if(!plan.pengingat || !plan.jam){ return; }
+        var now = new Date();
+        var hhmm = (now.getHours() < 10 ? "0" : "") + now.getHours() + ":" + (now.getMinutes() < 10 ? "0" : "") + now.getMinutes();
+        if(hhmm !== plan.jam){ return; }
+        if(plan.notifiedDay === dayKey()){ return; }
+        if(todayLog().ayat >= plan.target){ return; }
+        plan.notifiedDay = dayKey();
+        savePlan();
+        var msg = "Target " + plan.target + " ayat hari ini menunggumu. Yuk hafal sedikit saja.";
+        if("Notification" in window && Notification.permission === "granted"){
+          try { new Notification("Waktunya mengaji", { body:msg }); return; } catch(e){}
+        }
+        toast(msg);
+      }, 60000);
+
+      /* ============================================================
+         ONBOARDING RENCANA: satu pertanyaan per layar untuk anak
+         dan orang tua. Tanpa bayar, tanpa akun wajib, tanpa klaim
+         unduhan atau ulasan. Jawaban tersimpan lokal dan bisa
+         diganti kapan saja di Atur.
+         ============================================================ */
+      var obView = document.createElement("div");
+      obView.className = "view";
+      obView.setAttribute("data-view", "rencana-awal");
+      obView.innerHTML =
+        '<div class="pad"><div class="qr-ob">'
+        + '<div class="qr-ob-top"><button type="button" class="qr-back" id="qrObBack" aria-label="Kembali">‹</button>'
+        + '<div class="qr-ob-prog" role="progressbar" aria-label="Kemajuan pengenalan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="qrObTrack"><i id="qrObFill" style="width:0%"></i></div>'
+        + '<button type="button" class="qr-ob-skip" id="qrObSkip">Lewati</button></div>'
+        + '<div id="qrObBody"></div>'
+        + '<div class="qr-ob-foot"><button type="button" class="qr-btn qr-btn-main qr-btn-block" id="qrObNext" style="min-height:60px;font-size:18px">Lanjut</button></div>'
+        + '</div></div>';
+      scrollA.appendChild(obView);
+
+      var obStep = 0;
+      var obDraft = {};
+      function obSteps(){
+        var name = activeChild().name || "teman kecil";
+        return [
+          { id:"sambutan", title:"Assalamualaikum, " + name, lead:"Qurra menemanimu hafal Al-Qur'an sedikit demi sedikit, ayat demi ayat, setiap hari.", body:function(){
+              return '<section class="qr-card" style="text-align:center"><p class="qr-ayat-ar" lang="ar" id="qrObAyat">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>'
+                + '<p class="qr-ayat-id" id="qrObAyatId">Hanya dengan mengingat Allah hati menjadi tenteram.</p>'
+                + '<p class="qr-ayat-ref">QS. Ar-Ra&rsquo;d · 28</p></section>'
+                + '<p class="qr-sub">Jawab beberapa pertanyaan singkat bersama Ayah dan Bunda. Rencananya bisa diganti kapan saja di Atur, dan tidak perlu membuat akun.</p>';
+            } },
+          { id:"sering", title:"Seberapa sering kamu mengaji?", lead:"Jawab jujur saja, tidak ada jawaban yang salah.", options:[
+            ["setiap-hari", "Setiap hari", "Sudah jadi kebiasaan baik"],
+            ["beberapa-kali", "Beberapa kali sepekan", "Masih belajar rutin"],
+            ["ramadan", "Kebanyakan saat Ramadan", "Mau mulai lagi pelan-pelan"],
+            ["lama", "Sudah lama tidak mengaji", "Tidak apa-apa, kita mulai dari kecil"]
+          ] },
+          { id:"halangan", title:"Apa yang biasanya menghalangi?", lead:"Supaya rencananya pas untuk harimu.", options:[
+            ["lupa", "Sering lupa atau sibuk bermain", "Pengingat jam pilihan bisa membantu"],
+            ["tidak-paham", "Belum paham artinya", "Terjemahan tampil di bawah tiap ayat"],
+            ["terlalu-besar", "Al-Qur'an terasa terlalu besar", "Target kecil tiap hari terasa ringan"],
+            ["cepat-berhenti", "Mulai semangat lalu berhenti", "Streak harian menjaga semangatmu"]
+          ] },
+          { id:"tujuan", title:"Apa tujuan terbesarmu?", lead:"Pilih yang paling kamu inginkan.", options:[
+            ["dekat", "Lebih dekat dengan Allah", "Mengaji dengan hati yang hadir"],
+            ["tenang", "Hati tenang dan damai", "Ayat-ayat penenang setiap hari"],
+            ["paham", "Paham isi Al-Qur'an", "Arti tiap ayat menemani bacaanmu"],
+            ["hafiz", "Jadi hafiz cilik", "Hafal surah demi surah sampai tuntas"],
+            ["orangtua", "Membuat Ayah dan Bunda bangga", "Hadiah terindah untuk orang tua"]
+          ] },
+          { id:"huruf", title:"Seberapa besar hurufnya?", lead:"Geser sampai nyaman dibaca. Pratinjaunya langsung berubah.", body:function(){
+              return '<input class="qr-range" id="qrObFont" type="range" min="24" max="44" step="1" value="' + plan.fontAr + '" aria-label="Ukuran huruf Arab">'
+                + '<div class="qr-preview"><p class="qr-bismillah" lang="ar" style="margin:0">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>'
+                + '<p class="qr-ayat-id" style="margin-top:8px">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</p></div>';
+            }, bind:function(){
+              var r = $("#qrObFont");
+              if(r){ r.addEventListener("input", function(){
+                plan.fontAr = parseInt(this.value, 10) || 32;
+                savePlan(); applyFonts();
+              }); }
+            } },
+          { id:"qari", title:"Suara siapa yang menemanimu?", lead:"Hanya qari Qurra dari QUL. Ketuk dengar untuk mencoba Al-Ikhlas ayat 1.", body:function(){
+              return Object.keys(QARI).map(function(k){
+                return '<div class="qr-opt' + (plan.qari === k ? " on" : "") + '" role="button" tabindex="0" data-qr-ob-qari="' + k + '">'
+                  + '<span class="qr-grow"><b>' + esc(QARI[k].label) + '</b><span>' + esc(QARI[k].desc) + '</span></span>'
+                  + '<button type="button" class="qr-chip" data-qr-ob-qari-play="' + k + '">▶ Dengar</button></div>';
+              }).join("");
+            }, bind:function(){
+              $$("[data-qr-ob-qari]").forEach(function(el){
+                el.addEventListener("click", function(e){
+                  if(e.target.closest("[data-qr-ob-qari-play]")){ return; }
+                  plan.qari = el.getAttribute("data-qr-ob-qari");
+                  savePlan(); renderObStep();
+                });
+              });
+              $$("[data-qr-ob-qari-play]").forEach(function(b){
+                b.addEventListener("click", function(){
+                  var keep = plan.qari;
+                  plan.qari = b.getAttribute("data-qr-ob-qari-play");
+                  var url = audioUrl(112, 1);
+                  plan.qari = keep;
+                  readerAudio.src = url;
+                  readerAudio.playbackRate = plan.speed || 1;
+                  var p = readerAudio.play();
+                  if(p && p.catch){ p.catch(function(){ toast("Audio pratinjau belum bisa diputar."); }); }
+                });
+              });
+            } },
+          { id:"target", title:"Berapa ayat setiap hari?", lead:"Target kecil yang dijaga setiap hari lebih kuat daripada target besar yang berhenti di tengah.", body:function(){
+              return [1, 3, 5, 10].map(function(n){
+                return '<button type="button" class="qr-opt' + (plan.target === n ? " on" : "") + '" data-qr-ob-target="' + n + '">'
+                  + '<span class="qr-grow"><b>' + n + ' ayat per hari</b><span>Kira-kira ' + Math.max(1, Math.round(n * 0.8)) + ' menit sehari · ' + (n * 30) + ' ayat dalam 30 hari</span></span></button>';
+              }).join("");
+            }, bind:function(){
+              $$("[data-qr-ob-target]").forEach(function(b){
+                b.addEventListener("click", function(){
+                  plan.target = Number(b.getAttribute("data-qr-ob-target"));
+                  savePlan(); renderObStep();
+                });
+              });
+            } },
+          { id:"jam", title:"Jam berapa kamu mengaji?", lead:"Pengingat muncul pada jam pilihanmu. Bisa diganti di Atur.", options:[
+            ["06:00", "Sesudah Subuh · 06.00", "Pagi yang segar sebelum sekolah"],
+            ["16:00", "Sore hari · 16.00", "Sesudah pulang dan istirahat"],
+            ["18:30", "Sesudah Magrib · 18.30", "Bersama keluarga di rumah"],
+            ["19:30", "Sebelum tidur · 19.30", "Ditutup bacaan malam yang tenang"]
+          ] },
+          { id:"streak", title:"Target streak pertamamu?", lead:"Streak adalah hari belajar beruntun tanpa bolong.", options:[
+            ["3", "3 hari · Langkah awal", "Mulai dari yang ringan"],
+            ["7", "7 hari · Awal yang kuat", "Satu pekan penuh, pilihan bagus"],
+            ["14", "14 hari · Sungguh-sungguh", "Dua pekan menjaga kebiasaan"],
+            ["30", "30 hari · Pantang menyerah", "Sebulan penuh masya Allah"]
+          ] },
+          { id:"niat", title:"Pasang niatmu", lead:"Baca niatnya, lalu tekan dan tahan lingkaran mushaf sampai penuh.", body:function(){
+              return '<section class="qr-card" style="text-align:center"><p style="margin:0;font-size:17px;line-height:1.65;color:#374151">Insya Allah, aku akan hafal <b>' + plan.target + ' ayat</b> setiap hari pukul <b>' + esc(plan.jam.replace(":", ".")) + '</b>, dan membaca arti setiap ayatnya.</p>'
+                + '<button type="button" class="qr-hold" id="qrObHold">Tekan dan tahan untuk berniat</button>'
+                + '<p class="qr-sub" id="qrObHoldLbl">Tahan sekitar satu detik ya.</p></section>';
+            }, bind:function(){
+              var btn = $("#qrObHold"), lbl = $("#qrObHoldLbl");
+              if(!btn){ return; }
+              if(obDraft.niat){ btn.classList.add("done"); btn.textContent = "Bismillah, niat terpasang"; if(lbl){ lbl.textContent = "Masya Allah. Ketuk Lanjut untuk melihat rencanamu."; } }
+              var timer = null;
+              function start(e){
+                e.preventDefault();
+                if(obDraft.niat){ return; }
+                btn.textContent = "Terus tahan…";
+                timer = setTimeout(function(){
+                  obDraft.niat = true;
+                  btn.classList.add("done");
+                  btn.textContent = "Bismillah, niat terpasang";
+                  if(lbl){ lbl.textContent = "Masya Allah. Ketuk Lanjut untuk melihat rencanamu."; }
+                }, 1100);
+              }
+              function cancel(){
+                if(timer){ clearTimeout(timer); timer = null; }
+                if(!obDraft.niat){ btn.textContent = "Tekan dan tahan untuk berniat"; }
+              }
+              btn.addEventListener("pointerdown", start);
+              btn.addEventListener("pointerup", cancel);
+              btn.addEventListener("pointerleave", cancel);
+              btn.addEventListener("pointercancel", cancel);
+              btn.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ start(e); } });
+              btn.addEventListener("keyup", cancel);
+            } },
+          { id:"siap", title:"Rencanamu siap", lead:"Ini rencana hafalan harianmu. Semua bisa diganti kapan saja di Atur.", body:function(){
+              var q = QARI[plan.qari];
+              return '<section class="qr-card">'
+                + '<div class="qr-set-row"><div class="qr-grow"><b>' + plan.target + ' ayat setiap hari</b><span>' + (plan.target * 30) + ' ayat dalam 30 hari, mulai dari ' + esc(SURAH_NAMES[plan.pos.s - 1]) + ' ayat ' + plan.pos.a + '</span></div></div>'
+                + '<div class="qr-set-row"><div class="qr-grow"><b>Jam mengaji ' + esc(plan.jam.replace(":", ".")) + '</b><span>Pengingat pada jam pilihanmu</span></div></div>'
+                + '<div class="qr-set-row"><div class="qr-grow"><b>Qari ' + esc(q.label) + '</b><span>Huruf Arab ' + plan.fontAr + ' piksel, terjemahan tampil di bawah ayat</span></div></div>'
+                + '<div class="qr-set-row"><div class="qr-grow"><b>Target streak ' + plan.streakGoal + ' hari</b><span>Hari belajar beruntun pertamamu</span></div></div>'
+                + '</section>'
+                + '<p class="qr-sub">Jalur hafalan harian menjaga targetmu. Tab Qur&rsquo;an tetap bebas dibaca kapan pun tanpa mengubah target.</p>';
+            } }
+        ];
+      }
+      function renderObStep(){
+        var steps = obSteps();
+        obStep = Math.max(0, Math.min(steps.length - 1, obStep));
+        var step = steps[obStep];
+        var fill = $("#qrObFill"), track = $("#qrObTrack");
+        var pct = Math.round((obStep + 1) / steps.length * 100);
+        if(fill){ fill.style.width = pct + "%"; }
+        if(track){ track.setAttribute("aria-valuenow", pct); }
+        $("#qrObBack").style.visibility = obStep === 0 ? "hidden" : "visible";
+        $("#qrObNext").textContent = obStep === steps.length - 1 ? "Mulai Mengaji" : (obStep === 0 ? "Mulai" : "Lanjut");
+        var body = $("#qrObBody");
+        var html = '<h2>' + esc(step.title) + '</h2><p class="qr-ob-lead">' + esc(step.lead) + '</p>';
+        if(step.options){
+          var current = step.id === "jam" ? plan.jam : (step.id === "streak" ? String(plan.streakGoal) : obDraft[step.id]);
+          html += step.options.map(function(o){
+            return '<button type="button" class="qr-opt' + (current === o[0] ? " on" : "") + '" data-qr-ob-opt="' + esc(o[0]) + '">'
+              + '<span class="qr-grow"><b>' + esc(o[1]) + '</b><span>' + esc(o[2]) + '</span></span></button>';
+          }).join("");
+        } else if(step.body){
+          html += step.body();
+        }
+        body.innerHTML = html;
+        if(step.options){
+          $$("[data-qr-ob-opt]", body).forEach(function(b){
+            b.addEventListener("click", function(){
+              var v = b.getAttribute("data-qr-ob-opt");
+              if(step.id === "jam"){ plan.jam = v; }
+              else if(step.id === "streak"){ plan.streakGoal = parseInt(v, 10) || 7; }
+              else { obDraft[step.id] = v; }
+              savePlan();
+              renderObStep();
+            });
+          });
+        }
+        if(step.bind){ step.bind(); }
+        if(step.id === "sambutan"){
+          loadSurah(13, function(d){
+            var ar = $("#qrObAyat"), id = $("#qrObAyatId");
+            if(d && d.ayat[27] && ar && id){
+              ar.textContent = d.ayat[27][0];
+              id.textContent = d.ayat[27][1];
+            }
+          });
+        }
+        scrollA.scrollTop = 0;
+      }
+      function finishOnboarding(){
+        plan.answers = {
+          sering:obDraft.sering || "", halangan:obDraft.halangan || "",
+          tujuan:obDraft.tujuan || "", niat:!!obDraft.niat
+        };
+        plan.onboardDone = true;
+        savePlan();
+        go("home");
+        toast("Rencana hafalanmu siap. Bismillah, mulai dari ayat pertama ya.");
+      }
+      function openOnboarding(){
+        loadPlan();
+        obStep = 0;
+        obDraft = {
+          sering:(plan.answers && plan.answers.sering) || "",
+          halangan:(plan.answers && plan.answers.halangan) || "",
+          tujuan:(plan.answers && plan.answers.tujuan) || "",
+          niat:!!(plan.answers && plan.answers.niat)
+        };
+        go("rencana-awal");
+        renderObStep();
+      }
+      $("#qrObNext").addEventListener("click", function(){
+        var steps = obSteps();
+        if(obStep >= steps.length - 1){ finishOnboarding(); return; }
+        obStep++;
+        renderObStep();
+      });
+      $("#qrObBack").addEventListener("click", function(){
+        if(obStep > 0){ obStep--; renderObStep(); }
+      });
+      $("#qrObSkip").addEventListener("click", function(){
+        plan.onboardDone = true;
+        savePlan();
+        go("home");
+      });
+      var redoBtn = $("#qrRedoOnboard");
+      if(redoBtn){ redoBtn.addEventListener("click", openOnboarding); }
+
+      /* Pengenalan rencana tampil sekali sesudah slide pembuka
+         yang sudah ada, saat Beranda pertama kali terbuka dan
+         rencana belum pernah diisi. Ada tombol Lewati, dan bisa
+         diulang dari Pengaturan. */
+      var obShownThisSession = false;
+      var homeView = $('.view[data-view="home"]');
+      if(homeView && window.MutationObserver){
+        var obObserver = new MutationObserver(function(){
+          if(obShownThisSession){ return; }
+          if(!homeView.classList.contains("on")){ return; }
+          loadPlan();
+          if(plan.onboardDone){ obShownThisSession = true; return; }
+          obShownThisSession = true;
+          setTimeout(openOnboarding, 350);
+        });
+        obObserver.observe(homeView, { attributes:true, attributeFilter:["class"] });
+      }
+
+      /* ---------- mulai ---------- */
+      applyFonts();
+      applyTema();
+      renderHome();
+      renderSettings();
+      /* Beranda dan Pengaturan digambar ulang tiap kali dibuka
+         supaya angka mengikuti data terbaru anak aktif. */
+      $$(".bottomnav button", phoneA).forEach(function(b){
+        b.addEventListener("click", function(){
+          var to = b.getAttribute("data-goto");
+          setTimeout(function(){
+            loadPlan(); applyTema();
+            if(to === "home"){ renderHome(); }
+            if(to === "pengaturan"){ renderSettings(); }
+          }, 60);
+        });
+      });
+      window.__qrRencana = { renderHome:renderHome, openOnboarding:openOnboarding, go:go };
     })();
     </script>
   </body>
