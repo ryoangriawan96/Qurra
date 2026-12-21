@@ -19919,7 +19919,7 @@
                           <button class="switch on" type="button" id="autoUpdateSwitch" data-set-lbl="Selalu update otomatis" aria-pressed="true" aria-label="Selalu update otomatis"></button>
                         </div>
                         <div class="update-row">
-                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v138 · Pemeriksaan otomatis aktif.</span>
+                          <span class="update-status" id="updateStatus" role="status">Versi saat ini v139 · Pemeriksaan otomatis aktif.</span>
                           <button class="set-dl-btn" type="button" id="updateCheckBtn">Periksa sekarang</button>
                         </div>
                       </div>
@@ -35599,9 +35599,9 @@
             : "Font ayat Digital Khatt V2 belum termuat; periksa koneksi lalu buka lagi mushaf.");
           total++;
           var keys = r[2];
-          var cacheOk = !!(keys && keys.indexOf("qurra-v138") !== -1);
+          var cacheOk = !!(keys && keys.indexOf("qurra-v139") !== -1);
           good += row(cacheOk || !!r[3], "Offline dan pembaruan", cacheOk
-            ? "Cache offline qurra-v138 aktif, Qurra siap dibuka tanpa internet."
+            ? "Cache offline qurra-v139 aktif, Qurra siap dibuka tanpa internet."
             : (r[3]
               ? "Service worker terdaftar; cache offline terbentuk saat Qurra dipakai di alamat resminya."
               : "Service worker tidak aktif di tampilan ini; ia aktif di alamat resmi Qurra (GitHub Pages) atau localhost."));
@@ -35723,6 +35723,7 @@
     #phoneA.screen .bottomnav button:focus-visible {
       outline: 3px solid #FFF7ED; outline-offset: -3px;
     }
+
     @media (prefers-reduced-motion: reduce) {
       #phoneA.screen .bottomnav button .nav-ic { transition: none; }
     }
@@ -38916,6 +38917,604 @@
         });
       });
       window.__qrRencana = { renderHome:renderHome, openOnboarding:openOnboarding, go:go };
+    })();
+    </script>
+    <style>
+    /* ============================================================
+       PERBAIKAN TERBERAT AUDIT v138 (v139) — lokal, belum push.
+       1) Tema Gelap/Malam/Sistem: permukaan lama ikut gelap,
+          teks utama/sekunder kontras >= 4,5:1. Kertas mushaf,
+          sertifikat, dan lima banner kepala surah tetap terang
+          dengan tinta gelap (sengaja, seperti kertas cetak).
+       2) Beranda satu fokus: target + lanjut hafalan digabung
+          satu kartu dengan satu CTA kuat terlihat tanpa gulir;
+          streak dobel dan misi bertabrakan dihilangkan dari
+          permukaan; blok sekunder dilipat.
+       3) Navbar: ruang aman bawah cukup di semua halaman
+          termasuk safe-area/gesture bar; warna oranye navbar
+          TIDAK diubah; ikon satu ukuran optik, tidak melompat
+          saat aktif.
+       4) Cacat sekelas: judul Bacaan Malam, banner Install,
+          pil Kurikulum, A-/A+ mushaf, kotak TTS, kontras
+          oranye teks kecil dan label hari.
+       Data belajar/rencana, qari QUL, aset hijaiyah kiriman,
+       dan alur langsung Beranda tidak disentuh.
+       ============================================================ */
+
+    /* ---------- 4a. Kontras teks kecil tema Terang ---------- */
+    #phoneA.screen { --purple-dark: #C2410C; --muted: #7A5F49; }
+    #phoneA.screen .qr-day span { color: #5F6B7A; font-size: 11.5px; }
+    #phoneA.screen .qr-day i { color: #9A3412; }
+    #phoneA.screen .qr-tabs button.on { color: #C2410C; min-height: 44px; }
+    #phoneA.screen .qr-tabs button { min-height: 44px; }
+    #phoneA.screen .qr-ayat-ref,
+    #phoneA.screen .qr-result b,
+    #phoneA.screen .qr-float { color: #C2410C; }
+    #phoneA.screen .cw-num { color: #C2410C; }
+    #phoneA.screen .cw-clues b { color: #C2410C; opacity: 1; }
+    #phoneA.screen .mushaf-choice { color: #7A4A21; }
+    #phoneA.screen .mushaf-choice.on { color: #9A3412; }
+    #phoneA.screen .haf-tj-info { color: #9A3412; }
+    #phoneA.screen .text-link, #phoneA.screen .link-btn { color: #C2410C; }
+    #phoneA.screen .qr-sub { color: #5F6B7A; }
+    #phoneA.screen .qr-night .qr-sub { color: #D9D2F5; }
+    #phoneA.screen .qr-night h3 { color: #FFFFFF; }
+
+    /* ---------- 3. Navbar + ruang aman bawah ---------- */
+    #phoneA.screen {
+      --nav-safe: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      --nav-clear: calc(104px + var(--nav-safe));
+    }
+    #phoneA.screen .bottomnav {
+      height: 78px; min-height: 78px;
+      padding: 8px 8px 10px;
+      bottom: calc(10px + var(--nav-safe));
+      background: linear-gradient(180deg, #FFC978 0%, #FFB03A 42%, #FF9A2E 76%, #F58A1F 100%);
+    }
+    #phoneA.screen .bottomnav button {
+      height: 60px; min-height: 60px; max-height: 60px; gap: 3px;
+    }
+    #phoneA.screen .bottomnav button .nav-ic {
+      width: 38px; height: 38px;
+      transform: scale(var(--ic, 1));
+    }
+    #phoneA.screen .bottomnav button.on .nav-ic { transform: scale(var(--ic, 1)); }
+    #phoneA.screen .bottomnav button[data-goto="home"] { --ic: .94; }
+    #phoneA.screen .bottomnav button[data-goto="surah"] { --ic: 1.06; }
+    #phoneA.screen .bottomnav button[data-goto="games"] { --ic: .9; }
+    #phoneA.screen .bottomnav button[data-goto="pencapaian"] { --ic: 1; }
+    #phoneA.screen .bottomnav button[data-goto="pengaturan"] { --ic: .95; }
+    #phoneA.screen .bottomnav .nav-lbl { line-height: 1.2; padding-bottom: 2px; }
+    #phoneA.screen .pad-nav,
+    #phoneA.screen .view > .pad,
+    #phoneA.screen .dt-view .pad {
+      padding-bottom: calc(var(--nav-clear) + 28px);
+    }
+    #scrollA { scroll-padding-bottom: calc(112px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+
+    /* ---------- 2. Beranda satu fokus ---------- */
+    #qrHome { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+    #qrHome > section { margin: 0; }
+    #qrHome .qr-focus { padding: 20px 18px 18px; }
+    #qrHome .qr-focus h3 { font-size: 15px; color: #C2410C; }
+    #qrHome .qr-focus .qr-target-num { font-size: 30px; }
+    #qrHome .qr-focus #qrLanjutTitle {
+      margin: 8px 0 2px !important; font-size: 30px !important;
+      line-height: 1.15; color: var(--ink);
+    }
+    #qrHome .qr-focus .qr-track { margin-top: 12px; }
+    #qrHome .qr-focus .qr-week { margin-top: 14px; }
+    #qrHome .qr-focus #qrLanjutBtn { margin-top: 16px; min-height: 60px; font-size: 17px; }
+    #qrHome .qr-focus .qr-chips {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px; margin-top: 12px;
+    }
+    #qrHome .qr-focus .qr-chip { justify-content: center; min-height: 46px; }
+    #qrHome .qr-hide-sub { display: none !important; }
+    /* Tawaran rencana: ringkas, bukan CTA saingan. */
+    #qrHome .qr-plan-offer { padding: 14px 16px; }
+    #qrHome .qr-plan-offer .qr-sub { display: none; }
+    #qrHome .qr-plan-offer h3 { font-size: 16px; }
+    #qrHome .qr-plan-offer #qrPlanOfferBtn {
+      margin-top: 10px !important; min-height: 48px; font-size: 15px;
+      background: #FFFFFF; color: #9A3412; box-shadow: inset 0 0 0 2px #F3E2CC;
+    }
+    /* Bacaan Malam tetap malam, tombolnya tidak menyaingi CTA utama. */
+    #qrHome .qr-night #qrNightBtn {
+      background: rgba(255,255,255,.16); color: #FFFFFF;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.45);
+    }
+    #qrHome .qr-night .qr-chip { min-height: 46px; }
+    .qr-home-fold { margin-top: 14px; }
+    .qr-home-fold .simple-group-body > section { margin-top: 12px; }
+    .qr-home-fold .simple-group-body > section:first-child { margin-top: 2px; }
+    /* Streak lama dobel dengan lingkaran sepekan di kartu fokus. */
+    #phoneA.screen .view[data-view="home"] #streakCard { display: none !important; }
+
+    /* ---------- 4b. Banner Install / Update ---------- */
+    #phoneA.screen .install-card { flex-wrap: wrap; }
+    #phoneA.screen .install-txt { flex: 1 1 150px; min-width: 150px; }
+    #phoneA.screen .install-btn {
+      order: 4; flex: 1 1 100%; justify-content: center; min-height: 48px;
+    }
+    #phoneA.screen .install-x { order: 3; width: 44px; height: 44px; flex: none; }
+    #phoneA.screen .bara-tip-next { min-height: 44px; }
+
+    /* ---------- 4c. Pil status Tangga Level tidak menimpa nama ---------- */
+    #phoneA.screen .lvl-step {
+      display: grid; grid-template-columns: 48px minmax(0, 1fr);
+      column-gap: 12px; row-gap: 6px; align-items: center;
+    }
+    #phoneA.screen .lvl-step b { white-space: normal; }
+    #phoneA.screen .lvl-step .ls-status {
+      grid-column: 2; justify-self: start; margin: 0; white-space: nowrap;
+    }
+    #phoneA.screen .view[data-view="pencapaian"] .lvl-step { grid-template-columns: 62px minmax(0, 1fr); }
+
+    /* ---------- 4d. A-/A+ mushaf bulat seimbang >= 44 ---------- */
+    #phoneA.screen .mushaf-tools { flex-wrap: wrap; }
+    #phoneA.screen .mushaf-fontsize {
+      flex: none; display: inline-flex; gap: 6px; margin-left: auto;
+    }
+    #phoneA.screen .mushaf-fontsize button {
+      width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+      border-radius: 50%; background: #FFF3E2; color: #9A3412;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0; flex: none;
+    }
+
+    /* ---------- 4e. Kotak TTS: 7 kolom >= 44, 9/10 kolom bisa diperbesar ---------- */
+    #phoneA.screen .cw-wrap { padding: 14px 8px; margin-left: -10px; margin-right: -10px; }
+    #phoneA.screen .cw-grid { gap: 3px; max-width: none; width: 100%; }
+    #phoneA.screen .cw-zoom-btn {
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; margin: 10px auto 0; padding: 8px 18px;
+      border: none; border-radius: 999px; background: #FFF3E2; color: #9A3412;
+      font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    #phoneA.screen .cw-wrap.cw-zoom { overflow: auto; max-height: 72dvh; }
+    #phoneA.screen .cw-wrap.cw-zoom .cw-grid { width: max-content; margin: 0 auto; }
+    #phoneA.screen .cw-wrap.cw-zoom .cw-cell { width: 46px; height: 46px; }
+    #phoneA.screen .cw-wrap.cw-zoom .cw-cell input { font-size: 17px; }
+
+    /* ============================================================
+       1. TEMA GELAP / MALAM / SISTEM — semua permukaan lama.
+       Variabel dibalik sekali, permukaan kartu digelapkan,
+       teks eksplisit lama diarahkan ke tinta/aksen terang.
+       Navbar oranye tidak disentuh sama sekali.
+       ============================================================ */
+    #phoneA.qr-gelap {
+      --dk-bg: #10141D; --dk-card: #1E2432; --dk-card2: #262E40;
+      --dk-line: #39415A; --dk-ink: #F3F4F6; --dk-muted: #B9C2D4;
+      --dk-soft: rgba(255,255,255,.07); --dk-accent: #FFB03A;
+    }
+    #phoneA.qr-malam {
+      --dk-bg: #120E2A; --dk-card: #221A45; --dk-card2: #2C2260;
+      --dk-line: #453A7A; --dk-ink: #F3F0FF; --dk-muted: #C4BCE8;
+      --dk-soft: rgba(255,255,255,.08); --dk-accent: #FFB03A;
+    }
+    #phoneA.qr-gelap, #phoneA.qr-malam {
+      --ink: var(--dk-ink); --muted: var(--dk-muted);
+      --purple-dark: var(--dk-accent);
+      --solid-bg: var(--dk-card); --page-bg: var(--dk-bg);
+      --page-panel: var(--dk-card); --page-ink: var(--dk-ink);
+      --page-muted: var(--dk-muted); --cream: var(--dk-card);
+      --lav: #3A2E1C; --lav-soft: var(--dk-soft);
+      --yellow-soft: #3A2F14;
+      --simple-soft: var(--dk-soft); --simple-line: var(--dk-line);
+      --glass-bg: var(--dk-card); --glass-border: 1px solid var(--dk-line);
+      --glass-light: var(--dk-card); --glass-lav: var(--dk-card);
+      --cg-oranye: linear-gradient(135deg, #3A2A18, #2E2113);
+      --cg-kuning: linear-gradient(135deg, #3A3014, #2E2710);
+      --cg-hijau: linear-gradient(135deg, #1E3320, #16281A);
+      --cg-biru: linear-gradient(135deg, #1B2A3D, #14202F);
+      --cg-pink: linear-gradient(135deg, #38222E, #2C1A24);
+      --soft: 0 6px 20px rgba(0,0,0,.35);
+      --soft-lg: 0 12px 32px rgba(0,0,0,.45);
+      color: var(--dk-ink);
+    }
+    #phoneA.qr-gelap.screen, #phoneA.qr-malam.screen { background: var(--dk-bg) !important; }
+    /* Permukaan kartu lama */
+    #phoneA.qr-gelap :is(.card,.row-card,.book-card,.ws-sec,.dash-sec,.dt-text,.today-card,.level-line,.simple-group,.set-group,.install-card,.parent-msg-card,.resume-card,.vod-card,.list-card,.ach-card,.badge-card,.hj-card,.doa-card,.offline-card,.ikuti-card,.lvl-ladder-card,.lvl-block,.star-vault,.opt-card,.pic-card,.stat-box,.speech,.setoran,.match-cell,.mode-btn,.field-row,.searchbar,.dt-search,.seg,.chip-soft,.btn-soft,.chip-btn,.round-btn,.listen-btn,.social-btn,.pager-btn,.pager-count,.reader-body,.qx-last,.qx-stat,.qx-entry,.qx-bacaku,.mushaf-tools,.mushaf-top,.mset-panel,.cw-wrap,.cw-clues,.ht-stage,.back-row,.lesson-top,.ws-head,.qr-menu-btn,.qr-stat,.qr-chal,.qr-preview,.qr-note,.qr-btn-ghost,.qr-result,.qr-opt,.wordbank button,.transport button,.try-list li,.node small,.pick-avatar .face,.sheet .panel,.ayah-sheet-panel,.map-cert-panel,.pin-wrap,.alert-pop,.diag-list li,.update-box,.profil-target,.profil-ladder,.menu-row,.parent-gate,.fitur-hero,.home-hero-card),
+    #phoneA.qr-malam :is(.card,.row-card,.book-card,.ws-sec,.dash-sec,.dt-text,.today-card,.level-line,.simple-group,.set-group,.install-card,.parent-msg-card,.resume-card,.vod-card,.list-card,.ach-card,.badge-card,.hj-card,.doa-card,.offline-card,.ikuti-card,.lvl-ladder-card,.lvl-block,.star-vault,.opt-card,.pic-card,.stat-box,.speech,.setoran,.match-cell,.mode-btn,.field-row,.searchbar,.dt-search,.seg,.chip-soft,.btn-soft,.chip-btn,.round-btn,.listen-btn,.social-btn,.pager-btn,.pager-count,.reader-body,.qx-last,.qx-stat,.qx-entry,.qx-bacaku,.mushaf-tools,.mushaf-top,.mset-panel,.cw-wrap,.cw-clues,.ht-stage,.back-row,.lesson-top,.ws-head,.qr-menu-btn,.qr-stat,.qr-chal,.qr-preview,.qr-note,.qr-btn-ghost,.qr-result,.qr-opt,.wordbank button,.transport button,.try-list li,.node small,.pick-avatar .face,.sheet .panel,.ayah-sheet-panel,.map-cert-panel,.pin-wrap,.alert-pop,.diag-list li,.update-box,.profil-target,.profil-ladder,.menu-row,.parent-gate,.fitur-hero,.home-hero-card) {
+      background: var(--dk-card) !important;
+      border-color: var(--dk-line);
+      color: var(--dk-ink);
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    /* Kartu rencana baru tetap seperti sebelumnya, plan-offer ikut gelap */
+    #phoneA.qr-gelap .qr-plan-offer, #phoneA.qr-malam .qr-plan-offer { background: #2A2118; }
+    #phoneA.qr-gelap .qr-plan-offer #qrPlanOfferBtn,
+    #phoneA.qr-malam .qr-plan-offer #qrPlanOfferBtn {
+      background: var(--dk-soft); color: var(--dk-accent);
+      box-shadow: inset 0 0 0 2px var(--dk-line);
+    }
+    /* Kepala lengket dan bilah atas */
+    #phoneA.qr-gelap :is(.home-sticky,.q-head-band,.scr-head,.dt-head,.haf-banner),
+    #phoneA.qr-malam :is(.home-sticky,.q-head-band,.scr-head,.dt-head,.haf-banner) {
+      background: var(--dk-bg) !important; border-color: var(--dk-line);
+    }
+    /* Teks utama eksplisit lama */
+    #phoneA.qr-gelap :is(h1,h2,h3,h4,h5,b,strong,label,summary,.scr-title,.ft-name,.ft-name-big,.hj-name,.doa-title,.kisah-title,.ebook-title,.story-title,.qx-entry-name,.qx-last-name,.resume-title,.home-top b,.set-title,.profil-name,.ach-title,.cert-sec-head,.lvl-step b,.kuri-head b,.row-card b,.menu-row b,.qr-card h3,.qr-head h2,.qr-ob h2,.qr-menu-btn b,.qr-chal b,.qr-opt b,.qr-set-row b,.qr-stat b,.qr-ayat-ar,.qr-result .qr-result-ar,.sheet-head h3,.ayah-sheet-title,.map-sec-title,.unit-txt b,.hero-streak-txt b,.vault-num,.pd-name),
+    #phoneA.qr-malam :is(h1,h2,h3,h4,h5,b,strong,label,summary,.scr-title,.ft-name,.ft-name-big,.hj-name,.doa-title,.kisah-title,.ebook-title,.story-title,.qx-entry-name,.qx-last-name,.resume-title,.home-top b,.set-title,.profil-name,.ach-title,.cert-sec-head,.lvl-step b,.kuri-head b,.row-card b,.menu-row b,.qr-card h3,.qr-head h2,.qr-ob h2,.qr-menu-btn b,.qr-chal b,.qr-opt b,.qr-set-row b,.qr-stat b,.qr-ayat-ar,.qr-result .qr-result-ar,.sheet-head h3,.ayah-sheet-title,.map-sec-title,.unit-txt b,.hero-streak-txt b,.vault-num,.pd-name) {
+      color: var(--dk-ink);
+    }
+    /* Teks sekunder */
+    #phoneA.qr-gelap :is(.scr-sub,.qr-sub,.qr-ob-lead,.qr-ayat-id,.qr-result span,.qr-menu-btn span,.qr-chal span,.qr-opt span,.qr-set-row span,.qr-empty,.resume-meta,.resume-sub,.ls-req,.ll-sub,.kuri-sub,.kuri-note,.install-txt span,.update-status,.parent-msg-txt p,.vod-id,.dt-text p,.doa-body,.kisah-body,.field-hint,.set-hint,.diag-list span,.hero-streak-txt small,.qx-last-meta,.qx-entry-sub,.map-end-note,.map-load-status,.install-steps,.qr-note,.haf-coach-hint,.today-card span,.stat-box span,.qx-stat span,.menu-row span,.ach-sub,.cert-sub),
+    #phoneA.qr-malam :is(.scr-sub,.qr-sub,.qr-ob-lead,.qr-ayat-id,.qr-result span,.qr-menu-btn span,.qr-chal span,.qr-opt span,.qr-set-row span,.qr-empty,.resume-meta,.resume-sub,.ls-req,.ll-sub,.kuri-sub,.kuri-note,.install-txt span,.update-status,.parent-msg-txt p,.vod-id,.dt-text p,.doa-body,.kisah-body,.field-hint,.set-hint,.diag-list span,.hero-streak-txt small,.qx-last-meta,.qx-entry-sub,.map-end-note,.map-load-status,.install-steps,.qr-note,.haf-coach-hint,.today-card span,.stat-box span,.qx-stat span,.menu-row span,.ach-sub,.cert-sub) {
+      color: var(--dk-muted);
+    }
+    #phoneA.qr-gelap .qr-note, #phoneA.qr-malam .qr-note { color: #F5D9B8; }
+    #phoneA.qr-gelap .qr-night .qr-sub, #phoneA.qr-malam .qr-night .qr-sub { color: #D9D2F5; }
+    #phoneA.qr-gelap .qr-night h3, #phoneA.qr-malam .qr-night h3 { color: #FFFFFF; }
+    /* Aksen oranye teks kecil di atas gelap */
+    #phoneA.qr-gelap :is(.text-link,.link-btn,.qr-ayat-ref,.qr-result b,.qr-tabs button,.qr-chip,.qr-act,.qr-pill,.qr-stat span,.qr-back,.qr-ob-skip,.cw-num,.cw-clues b,.ll-now,.ls-status,.kuri-tag,.haf-tj-info,.mushaf-choice,.mushaf-tool,.qr-focus h3,.resume-head b,.qx-last-label,.q-note-title,.vod-ref,.home-target-pill,.sg-count,.forgot,.set-link),
+    #phoneA.qr-malam :is(.text-link,.link-btn,.qr-ayat-ref,.qr-result b,.qr-tabs button,.qr-chip,.qr-act,.qr-pill,.qr-stat span,.qr-back,.qr-ob-skip,.cw-num,.cw-clues b,.ll-now,.ls-status,.kuri-tag,.haf-tj-info,.mushaf-choice,.mushaf-tool,.qr-focus h3,.resume-head b,.qx-last-label,.q-note-title,.vod-ref,.home-target-pill,.sg-count,.forgot,.set-link) {
+      color: var(--dk-accent);
+    }
+    #phoneA.qr-gelap :is(.qr-chip,.qr-act,.qr-pill,.qr-back,.ls-status,.kuri-tag,.home-target-pill,.sg-count),
+    #phoneA.qr-malam :is(.qr-chip,.qr-act,.qr-pill,.qr-back,.ls-status,.kuri-tag,.home-target-pill,.sg-count) {
+      background: var(--dk-soft);
+    }
+    #phoneA.qr-gelap .qr-tabs, #phoneA.qr-malam .qr-tabs { background: var(--dk-soft); }
+    #phoneA.qr-gelap .qr-tabs button.on, #phoneA.qr-malam .qr-tabs button.on {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    #phoneA.qr-gelap .qr-chip.on, #phoneA.qr-malam .qr-chip.on,
+    #phoneA.qr-gelap .qr-act.on, #phoneA.qr-malam .qr-act.on {
+      background: linear-gradient(135deg,#FFB03A,#EA580C); color: #FFFFFF;
+    }
+    #phoneA.qr-gelap .qr-day span, #phoneA.qr-malam .qr-day span { color: var(--dk-muted); }
+    #phoneA.qr-gelap .qr-day i, #phoneA.qr-malam .qr-day i {
+      background: var(--dk-soft); color: var(--dk-accent);
+    }
+    #phoneA.qr-gelap .qr-day.done i, #phoneA.qr-malam .qr-day.done i { color: #FFFFFF; }
+    #phoneA.qr-gelap .qr-track, #phoneA.qr-malam .qr-track { background: var(--dk-soft); }
+    #phoneA.qr-gelap .track, #phoneA.qr-malam .track { background: var(--dk-soft); }
+    /* Tombol pendamping dan isian */
+    #phoneA.qr-gelap :is(.btn-soft,.btn-small,.chip-btn,.qr-btn-soft,.mset-opts button,.qx-fav-list button,.maudio-seg button,.ayah-sheet-panel button,.surah-empty button,.stack-more,.mushaf-nav button,.picker-arrow,.install-x,.qr-offer-x,.parent-msg-x,.map-cert-x),
+    #phoneA.qr-malam :is(.btn-soft,.btn-small,.chip-btn,.qr-btn-soft,.mset-opts button,.qx-fav-list button,.maudio-seg button,.ayah-sheet-panel button,.surah-empty button,.stack-more,.mushaf-nav button,.picker-arrow,.install-x,.qr-offer-x,.parent-msg-x,.map-cert-x) {
+      background: var(--dk-card2) !important; color: var(--dk-accent);
+      border-color: var(--dk-line); box-shadow: none;
+    }
+    #phoneA.qr-gelap :is(input,select,textarea,.qr-input,.qr-textarea,.qx-page-form input,.cw-cell input,.field input,.searchbar input),
+    #phoneA.qr-malam :is(input,select,textarea,.qr-input,.qr-textarea,.qx-page-form input,.cw-cell input,.field input,.searchbar input) {
+      background: var(--dk-card2) !important; color: var(--dk-ink) !important;
+      border-color: var(--dk-line);
+    }
+    #phoneA.qr-gelap ::placeholder, #phoneA.qr-malam ::placeholder { color: var(--dk-muted); }
+    #phoneA.qr-gelap .cw-cell.ok input, #phoneA.qr-malam .cw-cell.ok input {
+      background: #1E3320 !important; color: #8FE388 !important;
+    }
+    #phoneA.qr-gelap .cw-cell.no input, #phoneA.qr-malam .cw-cell.no input {
+      background: #3A1F24 !important;
+    }
+    #phoneA.qr-gelap .mushaf-fontsize button, #phoneA.qr-malam .mushaf-fontsize button {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    #phoneA.qr-gelap .cw-zoom-btn, #phoneA.qr-malam .cw-zoom-btn {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    /* Sakelar dan pemilih segmen */
+    #phoneA.qr-gelap .qr-switch, #phoneA.qr-malam .qr-switch { background: var(--dk-line); }
+    #phoneA.qr-gelap .qr-switch.on, #phoneA.qr-malam .qr-switch.on {
+      background: linear-gradient(135deg,#FFB03A,#EA580C);
+    }
+    #phoneA.qr-gelap .switch::before, #phoneA.qr-malam .switch::before { background: var(--dk-line); }
+    #phoneA.qr-gelap .switch.on::before, #phoneA.qr-malam .switch.on::before { background: var(--qurra-grad); }
+    #phoneA.qr-gelap .seg button, #phoneA.qr-malam .seg button { color: var(--dk-muted); }
+    #phoneA.qr-gelap .seg button.on, #phoneA.qr-malam .seg button.on {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    /* Kertas mushaf + sertifikat: tetap terang, tinta gelap */
+    #phoneA.qr-gelap :is(.mushaf-paper,.cert-card,.certificate),
+    #phoneA.qr-malam :is(.mushaf-paper,.cert-card,.certificate) {
+      background: #FFFEF9 !important; color: #1F2937;
+    }
+    #phoneA.qr-gelap .mushaf-paper :is(b,strong,h2,h3,h4,p,span,small),
+    #phoneA.qr-malam .mushaf-paper :is(b,strong,h2,h3,h4,p,span,small) { color: inherit; }
+    #phoneA.qr-gelap .cert-card :is(b,strong,h2,h3,h4,p,span,small),
+    #phoneA.qr-malam .cert-card :is(b,strong,h2,h3,h4,p,span,small) { color: #431407; }
+    /* Kepala surah ornamen/banner: nama surah tetap tinta gelap di atas banner terang */
+    #phoneA.qr-gelap .haf-banner, #phoneA.qr-malam .haf-banner {
+      background: var(--dk-card) !important; color: var(--dk-ink);
+    }
+    /* Onboarding dan layar masuk lama */
+    #phoneA.qr-gelap :is(.onboard,.login-body,.pick,.dt-view),
+    #phoneA.qr-malam :is(.onboard,.login-body,.pick,.dt-view) {
+      background: var(--dk-bg) !important; color: var(--dk-ink);
+    }
+    #phoneA.qr-gelap .ob-skip, #phoneA.qr-malam .ob-skip {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    /* Peta hafalan: label surah terbaca, bola tetap berwarna */
+    #phoneA.qr-gelap #mapZone .node small, #phoneA.qr-malam #mapZone .node small {
+      background: var(--dk-card) !important; color: var(--dk-ink);
+    }
+    /* Umpan balik permainan */
+    #phoneA.qr-gelap .feedback, #phoneA.qr-malam .feedback {
+      background: var(--dk-card2); color: var(--dk-ink);
+    }
+    #phoneA.qr-gelap .qr-reader-bar, #phoneA.qr-gelap .qr-ob-foot {
+      background: linear-gradient(180deg, rgba(16,20,29,0), #10141D 36%);
+    }
+    #phoneA.qr-malam .qr-reader-bar, #phoneA.qr-malam .qr-ob-foot {
+      background: linear-gradient(180deg, rgba(18,14,42,0), #120E2A 36%);
+    }
+    /* v139 putaran 2: sisa permukaan putih di tema gelap dan
+       target sentuh sekelas dari pengukuran render. */
+    #qrHome .qr-track:has(#qrLanjutFill) { display: none; }
+    #phoneA.screen .view[data-view="mushaf"] .mushaf-tools { flex-wrap: wrap; }
+    #phoneA.screen .view[data-view="mushaf"] .mushaf-fontsize {
+      flex: none; margin-left: auto; align-items: center;
+    }
+    #phoneA.screen .view[data-view="mushaf"] .mushaf-fontsize button {
+      flex: none; width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+      border-radius: 50%; padding: 0;
+    }
+    #phoneA.screen .resume-head b { color: #C2410C; }
+    #phoneA.screen .parent-msg-txt small { color: #8A5A00; }
+    #phoneA.screen #mapZone .node small { color: #5F6B7A; }
+    #phoneA.screen #mapZone .node .ball-glyph { color: #5F6B7A; }
+    #phoneA.screen .row-card .num { color: #9A3412; }
+    #phoneA.screen .kuri-badge.lock { color: #7A6A5C; }
+    #phoneA.screen .cert-sec-count { color: #8A5A00; }
+    #phoneA.screen .cert-status, #phoneA.screen .cert-ribbon,
+    #phoneA.screen .cert-lang-ar { color: #7A6A5C; }
+    #phoneA.screen .cert-quote-ref { color: #C2410C; }
+    #phoneA.screen .mushaf-choice.on { background: #C2410C; color: #FFFFFF; }
+    #phoneA.screen .child-add-btn { color: #C2410C; min-height: 44px; }
+    #phoneA.screen .qr-switch { height: 44px; }
+    #phoneA.screen .qr-switch i { top: 8px; }
+    #phoneA.screen .set-dl-btn { min-height: 44px; }
+    #phoneA.screen .cam-badge { width: 44px; height: 44px; }
+    #phoneA.screen .cert-lang button { min-height: 44px; }
+    #phoneA.qr-gelap #qrLanjutTitle, #phoneA.qr-malam #qrLanjutTitle {
+      color: var(--dk-ink) !important;
+    }
+    #phoneA.qr-gelap .qr-focus h3, #phoneA.qr-malam .qr-focus h3 { color: var(--dk-accent); }
+    #phoneA.qr-gelap .qr-night, #phoneA.qr-malam .qr-night {
+      background: linear-gradient(150deg,#2B2350,#43307A 60%,#5B3E9E) !important;
+    }
+    #phoneA.qr-gelap :is(.ayat-card,.story-card,.theme-opt,.lvl-step,.profil-hero,.profil-streak-card,.streak-reward,.fitur-grid .row-card,.simple-tabs,.dt-cat .c-bowl,.haf-tj-info,.child-add-btn,.set-child-btn,.star-slot,.ach-row,.journey-row,.mdir-row,.vault-note,.psc-day i),
+    #phoneA.qr-malam :is(.ayat-card,.story-card,.theme-opt,.lvl-step,.profil-hero,.profil-streak-card,.streak-reward,.fitur-grid .row-card,.simple-tabs,.dt-cat .c-bowl,.haf-tj-info,.child-add-btn,.set-child-btn,.star-slot,.ach-row,.journey-row,.mdir-row,.vault-note,.psc-day i) {
+      background: var(--dk-card) !important; border-color: var(--dk-line); color: var(--dk-ink);
+    }
+    #phoneA.qr-gelap .view[data-view="pencapaian"] .lvl-step,
+    #phoneA.qr-malam .view[data-view="pencapaian"] .lvl-step { background: var(--dk-card) !important; }
+    #phoneA.qr-gelap .link-btn, #phoneA.qr-malam .link-btn { background: transparent; }
+    #phoneA.qr-gelap :is(.soon-tag,.lvl-emblem-name,.menu-badge,.ft-lvl),
+    #phoneA.qr-malam :is(.soon-tag,.lvl-emblem-name,.menu-badge,.ft-lvl) {
+      background: var(--dk-card2) !important; color: var(--dk-accent);
+    }
+    #phoneA.qr-gelap .ft-hi, #phoneA.qr-malam .ft-hi { color: var(--dk-accent); }
+    #phoneA.qr-gelap .simple-tabs button, #phoneA.qr-malam .simple-tabs button { color: var(--dk-muted); }
+    #phoneA.qr-gelap .simple-tabs button.on, #phoneA.qr-malam .simple-tabs button.on {
+      background: #C2410C; color: #FFFFFF;
+    }
+    #phoneA.screen .simple-tabs button.on { background: #C2410C; }
+    #phoneA.qr-gelap .theme-opt b, #phoneA.qr-malam .theme-opt b { color: var(--dk-ink); }
+    #phoneA.qr-gelap .theme-opt small, #phoneA.qr-malam .theme-opt small { color: var(--dk-muted); }
+    #phoneA.qr-gelap .story-card .s-meta, #phoneA.qr-malam .story-card .s-meta { color: var(--dk-muted); }
+    #phoneA.qr-gelap .vault-lbl, #phoneA.qr-malam .vault-lbl { color: var(--dk-muted); }
+    #phoneA.qr-gelap .mushaf-pager-info, #phoneA.qr-malam .mushaf-pager-info { color: var(--dk-muted); }
+    #phoneA.qr-gelap .ayat-lat, #phoneA.qr-malam .ayat-lat { color: var(--dk-muted); }
+
+    /* v139 putaran 3: selektor mushaf yang benar (mushaf bukan
+       view sendiri) dan permukaan bandel berkekuatan spesifik. */
+    #phoneA.screen .mushaf-tools { flex-wrap: wrap; }
+    #phoneA.screen .mushaf-fontsize { flex: none; margin-left: auto; align-items: center; }
+    #phoneA.screen .mushaf-fontsize button {
+      flex: none; width: 48px; height: 48px; min-width: 48px; min-height: 48px;
+      border-radius: 50%; padding: 0;
+    }
+    #phoneA.screen .mushaf-choice.on { background: #C2410C; border-color: #C2410C; }
+    #phoneA.screen .simple-tabs button.on { background: #C2410C; color: #FFFFFF; }
+    #phoneA.screen.qr-gelap .view .fitur-grid .row-card,
+    #phoneA.screen.qr-malam .view .fitur-grid .row-card {
+      background: var(--dk-card) !important; border-color: var(--dk-line); color: var(--dk-ink);
+    }
+    #phoneA.screen.qr-gelap .simple-tabs button, #phoneA.screen.qr-malam .simple-tabs button { color: var(--dk-muted); }
+    #phoneA.screen.qr-gelap .simple-tabs button.on, #phoneA.screen.qr-malam .simple-tabs button.on {
+      background: #C2410C; color: #FFFFFF;
+    }
+    #phoneA.screen.qr-gelap .ft-lvl, #phoneA.screen.qr-malam .ft-lvl {
+      background: var(--dk-card2); color: var(--dk-accent);
+    }
+    #phoneA.screen.qr-gelap .view[data-view="home"] .resume-card,
+    #phoneA.screen.qr-malam .view[data-view="home"] .resume-card {
+      background: var(--dk-card) !important; color: var(--dk-ink);
+    }
+    #phoneA.screen.qr-gelap .resume-head b, #phoneA.screen.qr-malam .resume-head b { color: var(--dk-accent); }
+    #phoneA.screen.qr-gelap .vod-id, #phoneA.screen.qr-malam .vod-id { color: var(--dk-muted); }
+    #phoneA.screen.qr-gelap .parent-msg-txt small, #phoneA.screen.qr-malam .parent-msg-txt small { color: var(--dk-accent); }
+    #phoneA.screen.qr-gelap .view[data-view="pencapaian"],
+    #phoneA.screen.qr-malam .view[data-view="pencapaian"] { background: var(--dk-bg); }
+    #phoneA.screen.qr-gelap .card.star-vault, #phoneA.screen.qr-malam .card.star-vault {
+      background: var(--dk-card) !important; color: var(--dk-ink);
+    }
+    #phoneA.screen.qr-gelap .view[data-view="pencapaian"] .lvl-step b,
+    #phoneA.screen.qr-malam .view[data-view="pencapaian"] .lvl-step b { color: var(--dk-ink); }
+    #phoneA.screen.qr-gelap .child-chip, #phoneA.screen.qr-malam .child-chip {
+      background: var(--dk-card2) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    #phoneA.screen.qr-gelap .child-chip.on, #phoneA.screen.qr-malam .child-chip.on {
+      background: var(--dk-soft) !important; box-shadow: inset 0 0 0 2px var(--dk-accent);
+    }
+    #phoneA.screen.qr-gelap .hj-prog-wrap, #phoneA.screen.qr-malam .hj-prog-wrap {
+      background: var(--dk-card) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    #phoneA.screen.qr-gelap .doa-ar, #phoneA.screen.qr-malam .doa-ar {
+      background: var(--dk-card2) !important; color: var(--dk-ink);
+    }
+    #phoneA.screen.qr-gelap .doa-prog, #phoneA.screen.qr-malam .doa-prog { color: #4ADE80; }
+    #phoneA.screen.qr-gelap .ayat-id, #phoneA.screen.qr-malam .ayat-id {
+      background: var(--dk-card2) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    #phoneA.screen.qr-gelap .map-dir-btn, #phoneA.screen.qr-malam .map-dir-btn {
+      background: var(--dk-card2) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    #phoneA.screen.qr-gelap .kuri-badge.lock, #phoneA.screen.qr-malam .kuri-badge.lock { color: var(--dk-muted); }
+    #phoneA.screen.qr-gelap .map-end-note, #phoneA.screen.qr-malam .map-end-note {
+      background: var(--dk-card2) !important; color: var(--dk-muted);
+    }
+    #phoneA.screen.qr-gelap .endmark, #phoneA.screen.qr-malam .endmark { color: var(--dk-accent); }
+    #phoneA.screen.qr-gelap .streak-reward, #phoneA.screen.qr-malam .streak-reward {
+      background: var(--dk-card) !important; color: var(--dk-ink);
+    }
+
+    /* v139: tiga aturan yang kalah dari lapisan lama. */
+    #phoneA.screen .mushaf-choice.on { background: #C2410C !important; color: #FFFFFF !important; }
+    #phoneA.screen.qr-gelap .ft-lvl, #phoneA.screen.qr-malam .ft-lvl {
+      background: var(--dk-card2) !important; color: var(--dk-accent) !important;
+    }
+    #phoneA.screen.qr-gelap .vod-id, #phoneA.screen.qr-malam .vod-id { color: var(--dk-muted) !important; }
+
+    /* v139: sisa kontras dari pengukuran putaran 3. */
+    #phoneA.screen .resume-head b { color: #C2410C !important; }
+    #phoneA.screen.qr-gelap .resume-head b, #phoneA.screen.qr-malam .resume-head b { color: var(--dk-accent) !important; }
+    #phoneA.screen.qr-gelap .link-btn, #phoneA.screen.qr-malam .link-btn { color: var(--dk-accent) !important; }
+    #phoneA.screen.qr-gelap .node small, #phoneA.screen.qr-malam .node small,
+    #phoneA.screen.qr-gelap .node .start, #phoneA.screen.qr-malam .node .start { color: var(--dk-muted) !important; }
+    #phoneA.screen.qr-gelap .scr-title, #phoneA.screen.qr-malam .scr-title { color: var(--dk-ink) !important; }
+    #phoneA.screen.qr-gelap .streak-reward b, #phoneA.screen.qr-malam .streak-reward b { color: #E8B34B; }
+    #phoneA.screen .doa-search input, #phoneA.screen input[type="search"] { min-height: 44px; }
+
+    #phoneA.screen.qr-gelap :is(.pd-node-row,.rep-item,.ach-row,.badge-row),
+    #phoneA.screen.qr-malam :is(.pd-node-row,.rep-item,.ach-row,.badge-row) {
+      background: var(--dk-card2) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+
+    #phoneA.screen.qr-gelap :is(.level-line,.rep-item .set-line,.pd-panel .set-line),
+    #phoneA.screen.qr-malam :is(.level-line,.rep-item .set-line,.pd-panel .set-line) {
+      background: var(--dk-card) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    #phoneA.screen.qr-gelap #stickerRewardSub, #phoneA.screen.qr-malam #stickerRewardSub { color: #E8B34B !important; }
+
+    #phoneA.screen.qr-gelap .list-card, #phoneA.screen.qr-malam .list-card {
+      background: var(--dk-card) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+
+    #phoneA.screen.qr-gelap .set-line, #phoneA.screen.qr-malam .set-line {
+      background: var(--dk-card) !important; color: var(--dk-ink); border-color: var(--dk-line);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #phoneA.screen .bottomnav button .nav-ic { transition: none; }
+    }
+    </style>
+    <script>
+    /* v139: penataan Beranda satu fokus + tombol perbesar TTS.
+       Hanya memindah elemen yang sudah ada; id, handler, dan
+       data belajar/rencana tidak berubah. */
+    (function () {
+      "use strict";
+      function $(s, r) { return (r || document).querySelector(s); }
+      function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+      var home = $("#qrHome");
+      if (home) {
+        var sections = $$(":scope > section", home);
+        var offer = $("#qrPlanOffer");
+        var target = null, lanjut = null, night = null, rest = [];
+        sections.forEach(function (sec) {
+          if (sec === offer) { return; }
+          if ($("#qrTargetNum", sec)) { target = sec; }
+          else if ($("#qrLanjutBtn", sec)) { lanjut = sec; }
+          else if (sec.classList.contains("qr-night")) { night = sec; }
+          else { rest.push(sec); }
+        });
+        if (lanjut && target) {
+          lanjut.classList.add("qr-focus");
+          var head = $("h3", lanjut);
+          if (head) { head.textContent = "Hafalan Hari Ini"; }
+          /* Gabung angka target, batang, lingkaran sepekan, dan
+             pilihan target ke kartu fokus; kartu target lama
+             disembunyikan (elemennya tetap ada untuk render). */
+          var num = $("#qrTargetNum", target);
+          var headRow = document.createElement("div");
+          headRow.className = "qr-row";
+          var grow = document.createElement("div");
+          grow.className = "qr-grow";
+          if (head) { grow.appendChild(head); }
+          headRow.appendChild(grow);
+          if (num) { headRow.appendChild(num); }
+          lanjut.insertBefore(headRow, lanjut.firstChild);
+          var track = $("#qrTargetTrack", target);
+          var week = $("#qrWeek", target);
+          var chips = $("#qrTargetChips", target);
+          var btn = $("#qrLanjutBtn", lanjut);
+          if (track) { lanjut.insertBefore(track, btn); }
+          if (week) { lanjut.insertBefore(week, btn); }
+          if (chips) { lanjut.appendChild(chips); }
+          target.hidden = true;
+          target.classList.add("qr-hide-sub");
+          /* Tulisan penjelasan panjang disembunyikan dari kartu fokus. */
+          ["#qrLanjutSub", "#qrLanjutMeta"].forEach(function (sel) {
+            var el = $(sel, lanjut);
+            if (el) { el.classList.add("qr-hide-sub"); }
+          });
+          $$(".qr-sub", lanjut).forEach(function (el) { el.classList.add("qr-hide-sub"); });
+          /* Urutan: fokus, tawaran rencana ringkas, bacaan malam,
+             lalu lipatan Lainnya. */
+          home.appendChild(lanjut);
+          if (offer) { home.appendChild(offer); }
+          if (night) { home.appendChild(night); }
+          if (rest.length) {
+            var details = document.createElement("details");
+            details.className = "simple-group qr-home-fold";
+            var summary = document.createElement("summary");
+            var label = document.createElement("span");
+            label.textContent = "Lainnya";
+            summary.appendChild(label);
+            var body = document.createElement("div");
+            body.className = "simple-group-body";
+            details.appendChild(summary);
+            details.appendChild(body);
+            rest.forEach(function (sec) { body.appendChild(sec); });
+            home.appendChild(details);
+          }
+          home.appendChild(target);
+        }
+        /* Kartu misi lama (surah berikutnya) dilipat supaya tidak
+           bertabrakan dengan tugas utama hari ini. */
+        var resume = $("#resumeCard");
+        if (resume && !resume.closest("details")) {
+          var det2 = document.createElement("details");
+          det2.className = "simple-group qr-home-fold";
+          var sum2 = document.createElement("summary");
+          var lab2 = document.createElement("span");
+          lab2.textContent = "Latihan surah lain";
+          sum2.appendChild(lab2);
+          var body2 = document.createElement("div");
+          body2.className = "simple-group-body";
+          det2.appendChild(sum2);
+          det2.appendChild(body2);
+          resume.parentNode.insertBefore(det2, resume);
+          body2.appendChild(resume);
+          var rhead = $(".resume-head b", resume);
+          if (rhead) { rhead.textContent = "Lanjutkan Belajar"; }
+        }
+      }
+
+      /* Kotak TTS 9/10 kolom tidak muat 44px sebaris di ponsel;
+         tombol ini memperbesar kotak jadi 46px dan grid bisa
+         digeser di dalam kartunya. */
+      $$(".cw-wrap").forEach(function (wrap) {
+        if ($(".cw-zoom-btn", wrap)) { return; }
+        var grid = $(".cw-grid", wrap);
+        if (!grid || !(grid.classList.contains("g9") || grid.classList.contains("g10"))) { return; }
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cw-zoom-btn";
+        b.textContent = "Perbesar kotak";
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          var on = wrap.classList.toggle("cw-zoom");
+          b.textContent = on ? "Kecilkan kotak" : "Perbesar kotak";
+          b.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        wrap.appendChild(b);
+      });
     })();
     </script>
   </body>
