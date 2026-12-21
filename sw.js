@@ -25,7 +25,7 @@
    isinya dengan nama berkas yang sama (mis. book.png
    buku biru), supaya ikon baru langsung tampil dan
    tidak tertahan salinan lama di HP. */
-var CACHE = "qurra-v138";
+var CACHE = "qurra-v139";
 /* Basis aplikasi: root situs. Bila berkas ini terdaftar dari
    assets/, basisnya satu tingkat di atasnya. */
 var BASE = new URL(
